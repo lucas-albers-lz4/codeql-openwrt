@@ -295,9 +295,11 @@ class CanonicalSourcePreflightTests(unittest.TestCase):
                         policy=self.policy, direct_git_fetch=wrong_tree, home=home, tmp=tmp)
 
     def test_tree_pair_applies_reviewed_exact_entries_and_rejects_drift(self):
-        path = "include/rust-values.mk"
-        old = ("100644", "blob", "7493c0d9e8e66d712212fbaae6631d7773012305")
-        new = ("100644", "blob", "dbd015a3df192efcc3216ba5d85f3bd0153c55b2")
+        pairs = {
+            "include/image.mk": ("dbb355e0e01c595c17bf5e12942ff8855c96c755", "28e18ca318f386d9b9389090b4fb299ce61b7b8c"),
+            "include/rootfs.mk": ("f1840e972a325d81e08e584af95fcbd73c9bc892", "081c7641b209f2056c563dd9f967645d183c00df"),
+            "include/rust-values.mk": ("7493c0d9e8e66d712212fbaae6631d7773012305", "dbd015a3df192efcc3216ba5d85f3bd0153c55b2"),
+        }
         base_commit, head_commit = preflight.POLICY_BASE_COMMIT, "a" * 40
         base_tree, head_tree = preflight.POLICY_BASE_TREE, "b" * 40
         documents = [{"sha": base_commit, "tree": {"sha": base_tree}}, {},
@@ -314,17 +316,23 @@ class CanonicalSourcePreflightTests(unittest.TestCase):
                     return preflight._canonical_tree_pair(
                         base_commit, head_commit, api_dir=root, token="t",
                         policy=self.policy, direct_git_fetch={}, home=root, tmp=root)[0]
-        result = run({path: old}, {path: new})
-        self.assertEqual(result["status"], "canonical_api_tree_delta_verified")
-        self.assertEqual(result["reviewed_recipe_transitions"], [path])
-        self.assertEqual(result["relevant_recipe_changes"], [path])
-        self.assertEqual(result["unreviewed_recipe_changes"], [])
-        for before, after in [(("100755", "blob", old[2]), new),
-                              (old, ("160000", "commit", new[2])),
-                              (old, ("100644", "blob", "0" * 40)), (old, None)]:
-            self.assertEqual(run({path: before}, {path: after})["unreviewed_recipe_changes"], [path])
-        self.assertEqual(run({path: old}, {path: new, "include/new.mk":
-            ("100644", "blob", "1" * 40)})["unreviewed_recipe_changes"], ["include/new.mk"])
+        for path, (old_blob, new_blob) in pairs.items():
+            old, new = ("100644", "blob", old_blob), ("100644", "blob", new_blob)
+            with self.subTest(path=path):
+                result = run({path: old}, {path: new})
+                self.assertEqual(result["status"], "canonical_api_tree_delta_verified")
+                self.assertEqual(result["reviewed_recipe_transitions"], [path])
+                self.assertEqual(result["unreviewed_recipe_changes"], [])
+                mixed = run({path: old}, {path: new, "include/new.mk": ("100644", "blob", "1" * 40)})
+                self.assertEqual(mixed["reviewed_recipe_transitions"], [path])
+                self.assertEqual(mixed["unreviewed_recipe_changes"], ["include/new.mk"])
+                with mock.patch.dict(preflight.route_oracle.OPENWRT_REVIEWED_RECIPE_BLOBS, {path: None}):
+                    self.assertEqual(run({path: old}, {path: new})["unreviewed_recipe_changes"], [path])
+                for before, after in [(old, ("100755", "blob", new_blob)),
+                                      (old, ("160000", "commit", new_blob)),
+                                      (old, ("100644", "blob", "0" * 40)), (old, None),
+                                      (("100755", "blob", old_blob), new)]:
+                    self.assertEqual(run({path: before}, {path: after})["unreviewed_recipe_changes"], [path])
 
     def test_offline_run_wiring_keeps_source_verifier_partial_separate_from_fetch(self):
         work_layout = tempfile.TemporaryDirectory(prefix="preflight-work-layout-")
