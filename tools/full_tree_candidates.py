@@ -4,10 +4,17 @@ from __future__ import annotations
 import argparse, hashlib, json, re, subprocess, sys
 from pathlib import Path, PurePosixPath
 
+# Direct script invocations set sys.path[0] to tools/, while the LuCI
+# migration verifier imports sibling project modules through the package name.
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 EXPECTED_MANIFESTS = {
     "mvp-bounded-corpus-v0.4": "1e25cf9c2adc40c854502fed8d1ccc0977a3c4825d6ee4a1c0a543ffe0a76699",
     "mvp-bounded-corpus-v0.5-source-staged": "70ba39e2307b7c5c9905d572d85b0cca320214e48c0dc64065bad668cddb08fc",
     "mvp-bounded-corpus-v0.6": "9c004ed477665f6567a071eac45051445c61019af927bfa4e51bae4c50ebd490",
+    "mvp-bounded-corpus-v0.8-luci-event": "4aa6689fbd03ea414487e29adf0d818ed9e78747cf3f4f17ec6404de54d54441",
     "mvp-openvpn-historical-source-v0.1": "16d372ac21d87576c3ed3cd90036059e54f3cb0d8082f3094a032bd33190403a",
 }
 ROOTS = ("usr/share/ucode/", "usr/share/rpcd/ucode/", "usr/lib/ucode/")
@@ -108,6 +115,11 @@ def compare(root, base, head, policy, raw_manifest, repository="openwrt"):
     if expected_digest is None: raise SelectorError("unsupported policy schema")
     if hashlib.sha256(raw_manifest).hexdigest() != expected_digest: raise SelectorError(f"{schema} manifest digest mismatch")
     if json.loads(raw_manifest) != policy: raise SelectorError("parsed policy differs from pinned manifest bytes")
+    if schema == "mvp-bounded-corpus-v0.8-luci-event":
+        if repository != "luci":
+            raise SelectorError("v0.8 LuCI event policy cannot select another repository")
+        from tools.luci_event_policy import verify_luci_policy_migration
+        verify_luci_policy_migration(policy, root)
     for rev in (base, head):
         if not re.fullmatch(r"[0-9a-f]{40}", rev) or git(root,"rev-parse","--verify",f"{rev}^{{commit}}") != rev: raise SelectorError(f"revision must resolve as exact full SHA: {rev}")
     bi, hi = make_inventory(root, base, policy, repository), make_inventory(root, head, policy, repository)
@@ -187,5 +199,5 @@ def main():
         raw=a.manifest.read_bytes(); result=compare(a.checkout,a.base_sha,a.head_sha,json.loads(raw),raw,a.repository)
         a.output.parent.mkdir(parents=True,exist_ok=True); a.output.write_text(json.dumps(result,indent=2)+"\n")
         print(json.dumps({k:v for k,v in result.items() if k!="events"},indent=2)); return 1 if result["fail_closed"] else 0
-    except (OSError,json.JSONDecodeError,SelectorError) as e: print(f"full-tree selector failed closed: {e}",file=sys.stderr); return 2
+    except (OSError, ValueError) as e: print(f"full-tree selector failed closed: {e}",file=sys.stderr); return 2
 if __name__=="__main__": raise SystemExit(main())

@@ -11,7 +11,8 @@ from unittest.mock import patch
 
 from tools import event_corpus_manifest as generator
 from tools.event_corpus_manifest import (POLICY_SHA256, build, changed_paths,
-                                         relevant_recipe_changes, source_route)
+                                         event_policy_for, relevant_recipe_changes,
+                                         source_route)
 from tools.full_tree_candidates import SelectorError
 
 
@@ -248,7 +249,7 @@ class EventCorpusManifestTests(unittest.TestCase):
 
     def test_cli_pins_policy_and_rechecks_candidate_report(self):
         root = Path(self.temp.name)
-        policy_path, receipt_path = root / "policy.json", root / "receipt.json"
+        policy_path, receipt_path = root / "copied-policy.json", root / "receipt.json"
         inventory_path, output_path = root / "inventory.json", root / "out.json"
         policy_bytes = json.dumps(self.policy).encode()
         policy_digest = hashlib.sha256(policy_bytes).hexdigest()
@@ -258,7 +259,8 @@ class EventCorpusManifestTests(unittest.TestCase):
         inventory_path.write_text(json.dumps(self.inventory))
         arguments = ["event_corpus_manifest.py", str(policy_path), str(receipt_path),
                      str(inventory_path), str(self.repo), str(output_path)]
-        with patch.object(generator, "POLICY_SHA256", policy_digest), \
+        with patch.object(generator, "event_policy_for", return_value=(root / "canonical.json", policy_bytes, self.policy, policy_digest)), \
+             patch.object(generator, "EXPECTED_MANIFESTS", {**generator.EXPECTED_MANIFESTS, self.policy["schema"]: policy_digest}), \
              patch.object(generator, "compare", return_value=self.inventory), \
              patch("sys.argv", arguments):
             self.assertEqual(generator.main(), 0)
@@ -266,7 +268,8 @@ class EventCorpusManifestTests(unittest.TestCase):
         self.assertEqual(output["event"]["candidate_inventory_sha256"],
                          hashlib.sha256(inventory_path.read_bytes()).hexdigest())
         output_path.unlink()
-        with patch.object(generator, "POLICY_SHA256", "0" * 64), \
+        with patch.object(generator, "event_policy_for", side_effect=SelectorError("frozen v0.6 event policy digest drift")), \
+             patch.object(generator, "EXPECTED_MANIFESTS", {**generator.EXPECTED_MANIFESTS, self.policy["schema"]: "0" * 64}), \
              patch.object(generator, "compare", return_value=self.inventory), \
              patch("sys.argv", arguments):
             self.assertEqual(generator.main(), 2)
@@ -274,11 +277,27 @@ class EventCorpusManifestTests(unittest.TestCase):
         changed = json.loads(inventory_path.read_text())
         changed["head_candidate_count"] = 999
         inventory_path.write_text(json.dumps(changed))
-        with patch.object(generator, "POLICY_SHA256", policy_digest), \
+        with patch.object(generator, "event_policy_for", return_value=(root / "canonical.json", policy_bytes, self.policy, policy_digest)), \
+             patch.object(generator, "EXPECTED_MANIFESTS", {**generator.EXPECTED_MANIFESTS, self.policy["schema"]: policy_digest}), \
              patch.object(generator, "compare", return_value=self.inventory), \
              patch("sys.argv", arguments):
             self.assertEqual(generator.main(), 2)
         self.assertFalse(output_path.exists())
+
+    def test_pr_event_policy_for_luci_is_exact_v06_and_rejects_v05_substitution(self):
+        _path, raw, policy, digest = event_policy_for("luci")
+        self.assertEqual(policy["schema"], "mvp-bounded-corpus-v0.6")
+        self.assertEqual(digest, POLICY_SHA256)
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), POLICY_SHA256)
+        root = Path(self.temp.name) / "consumer-copy"
+        docs = root / "docs"
+        docs.mkdir(parents=True)
+        (docs / "current-corpus-source-v0.6.json").write_bytes(
+            (Path(__file__).resolve().parents[1] /
+             "docs/current-corpus-source-v0.5.json").read_bytes())
+        with patch.object(generator, "ROOT", root):
+            with self.assertRaisesRegex(SelectorError, "digest drift"):
+                event_policy_for("luci")
 
 
 if __name__ == "__main__":

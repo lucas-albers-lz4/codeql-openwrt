@@ -9,7 +9,9 @@ artifacts, verifies their digests, replays the gap and resolves the selected
 commit against canonical Git objects. A commit outside the bounded linked
 interval fails before source selection or CodeQL. Pull requests run only the
 contract tests; their checkout cannot produce a released scan receipt. The
-scan itself remains a manual dispatch; scheduled discovery does not trigger it.
+CI-first scheduled-tip dispatcher can request this workflow for the latest
+changed upstream tip after a successful linked discovery pair. It does not
+select every commit in the gap or maintain a durable backlog.
 
 The manual inputs also accept an optional all-or-none `queue_id`,
 `reservation_sequence`, and `reservation_sha256` triplet. After linked-gap replay,
@@ -68,15 +70,18 @@ metadata is run-bound rather than job-bound, and the local action, policy and
 operator fields remain unkeyed claims; reconciliation does not write a start,
 completion, scan outcome or coverage state.
 
-`tools/default_branch_corpus_manifest.py` applies frozen v0.6 candidate
-policy to the exact first-parent-to-commit interval. It stages the full
-selected corpus at the commit and retains the other repositories at their
+`tools/default_branch_corpus_manifest.py` selects an exact repository-scoped
+policy for the first-parent-to-commit interval: OpenWrt remains on frozen v0.6,
+while LuCI uses the independently pinned v0.8 source migration. It stages the
+full selected corpus at the commit and retains the other repositories at their
 policy pins. It compares the source-first manifest with fresh Git objects,
 routes and selected/excluded identities, including relevant recipe drift
 from the policy pin. The distinct `mvp-default-branch-commit-corpus-v1`
 schema includes linked checkpoint/gap digests and contains no PR number.
 A new candidate, changed excluded source or unreviewed recipe drift fails
-closed for policy review.
+closed for policy review. LuCI source-stage projections still do not establish
+installed package bytes; the existing private `default_branch_source_truth`
+replay remains v0.6-only and cannot independently verify a v0.8 LuCI manifest.
 
 After a same-job immutable R3 handoff, `tools/default_branch_corpus_linux.py`
 rebuilds that input oracle, snapshots its bytes in a run-owned directory and
@@ -87,12 +92,11 @@ schemas are separate from PR and historical OpenVPN runs. A clean result is
 only a bounded result for the selected source-staged files; the control SHA
 is an identity reference and is not asserted as a clean or fixed scan.
 
-This manual path exercises a real linked upstream direct commit. The daily
-read-only discovery schedule does not dispatch it or create a durable commit
-backlog. Each gap is tied to one predecessor/successor pair; if a later
-discovery advances the checkpoint, unscanned commits from the older gap are
-not carried into the next gap. Scan only from the exact retained gap, and do
-not describe scheduled discovery as per-commit scan coverage. A durable
+The CI-first dispatcher requests scans only for the latest observed upstream
+tip per changed repository when the linked discovery pair is valid. Each gap
+is tied to one predecessor/successor pair; if a later discovery advances the
+checkpoint, unscanned commits from the older gap are not carried into the next
+gap. This is latest-tip dispatch, not per-commit scan coverage. A durable
 one-item-per-cycle scan needs a bounded backlog with completion and retry
 receipts before it can advance across gaps. GitHub discovery artifacts expire
 after 30 days. Source paths are projected to reviewed installed paths; actual

@@ -32,9 +32,11 @@ class DefaultBranchRunnerTests(unittest.TestCase):
                       'base_commit': 'a' * 40, 'first_parent_commit': 'a' * 40,
                       'policy_sha256': runner.branch_manifest.POLICY_SHA256}}
         self.files[0].write_text(json.dumps(self.expected))
+        self.files[4].write_text(json.dumps({'repository': 'openwrt/openwrt'}))
 
     def validate(self):
-        with patch.object(runner.branch_manifest, 'build',
+        with patch.object(runner, 'policy_for', return_value=(runner.branch_manifest.POLICY, runner.branch_manifest.POLICY.read_bytes(), json.loads(runner.branch_manifest.POLICY.read_text()), runner.branch_manifest.POLICY_SHA256)), \
+             patch.object(runner.branch_manifest, 'build',
                           return_value=copy.deepcopy(self.expected)):
             return runner.validate_default_branch_manifest(
                 *self.files, self.source, self.control)

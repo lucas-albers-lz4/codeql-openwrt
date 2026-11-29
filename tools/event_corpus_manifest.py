@@ -18,10 +18,23 @@ import sys
 from tools.full_tree_candidates import (EXPECTED_MANIFESTS, SelectorError,
                                         blob_contents, compare, git, tree)
 
+ROOT = Path(__file__).resolve().parents[1]
 POLICY_SCHEMA = "mvp-bounded-corpus-v0.6"
 POLICY_SHA256 = EXPECTED_MANIFESTS[POLICY_SCHEMA]
 ROUTE_PRODUCER_PR_HEAD = "d39b1e19eb3c9cb63b493f44f2be2e95d89c17f4"
 ROUTE_EXTRACTOR_SOURCE_SHA256 = "bc54d2fc6e4dfba095977053d92275c3474bb01ff7e6da7c5301002bde701a11"
+
+
+def event_policy_for(repository: str) -> tuple[Path, bytes, dict, str]:
+    """Return frozen v0.6 for PR-event lanes, independent of repo identity."""
+    need(repository in ("openwrt", "luci"), "unsupported event repository")
+    path = ROOT / "docs/current-corpus-source-v0.6.json"
+    raw = path.read_bytes()
+    need(hashlib.sha256(raw).hexdigest() == POLICY_SHA256,
+         "frozen v0.6 event policy digest drift")
+    policy = json.loads(raw)
+    need(policy.get("schema") == POLICY_SCHEMA, "frozen v0.6 event policy schema drift")
+    return path, raw, policy, POLICY_SHA256
 RUST_WHITESPACE = frozenset("\t\n\v\f\r \u0085\u00a0\u1680\u2028\u2029\u202f\u205f\u3000" +
                            "".join(chr(code) for code in range(0x2000, 0x200b)))
 
@@ -166,7 +179,10 @@ def build(policy: dict, receipt: dict, inventory: dict, checkout: Path,
           admitted_additions: tuple[str, ...] = (),
           accepted_identity_statuses: tuple[str, ...] = ('identities_resolved_only',)) -> dict:
     if policy_sha256 is None:
-        policy_sha256 = POLICY_SHA256
+        policy_sha256 = EXPECTED_MANIFESTS.get(policy.get("schema"))
+    expected_policy_sha256 = EXPECTED_MANIFESTS.get(policy.get("schema"))
+    need(expected_policy_sha256 is not None and policy_sha256 == expected_policy_sha256,
+         "event policy schema/digest is not allowlisted")
     repo = receipt.get("repository")
     need(repo in ("openwrt", "luci"), "unsupported event repository")
     head = receipt.get("source", {})
@@ -188,6 +204,9 @@ def build(policy: dict, receipt: dict, inventory: dict, checkout: Path,
     need(git(checkout, "rev-parse", "HEAD") == head["commit"] and
          git(checkout, "rev-parse", f"{head['commit']}^{{tree}}") == head["tree"] and
          not git(checkout, "status", "--porcelain=v1"), "event checkout changed")
+    if policy.get("schema") == "mvp-bounded-corpus-v0.8-luci-event":
+        from tools.luci_event_policy import verify_luci_policy_migration
+        verify_luci_policy_migration(policy, checkout)
     base_entries = git_tree_entries(checkout, policy["pins"][repo])
     head_entries = git_tree_entries(checkout, head["commit"])
     paths = sorted(path for path in base_entries.keys() | head_entries.keys()
@@ -248,11 +267,16 @@ def build(policy: dict, receipt: dict, inventory: dict, checkout: Path,
         "pins": {**policy["pins"], repo: head["commit"]},
         "selected": selected,
         "excluded": excluded,
-        "event": {"repository": repo, "base_commit": base["commit"],
+        "event": {"repository": repo, "policy_schema": policy["schema"],
+                  "base_commit": base["commit"],
                   "base_tree": base["tree"],
                   "head_commit": head["commit"], "head_tree": head["tree"],
                   "pr_number": receipt.get("pr_number"),
                   "policy_sha256": policy_sha256,
+                  "policy_migration_sha256": hashlib.sha256(json.dumps(
+                      policy.get("migration", {}), sort_keys=True,
+                      separators=(",", ":")).encode()).hexdigest()
+                  if policy.get("migration") else None,
                   "reviewed_recipe_transitions": reviewed_recipes,
                   "route_oracle_basis": {"producer_pr_head": ROUTE_PRODUCER_PR_HEAD,
                                          "extractor_source_sha256": ROUTE_EXTRACTOR_SOURCE_SHA256,
@@ -263,8 +287,8 @@ def build(policy: dict, receipt: dict, inventory: dict, checkout: Path,
                                                 for row in selected))},
         "selection_scope": policy.get("selection_scope"),
         "baseline_source_evidence": policy.get("source_evidence", []),
-        "boundaries": ["Reviewed installation projections and package conditions are frozen v0.6 policy assumptions; selected-owner and shared recipe/config changes fail closed except exact reviewed OpenWrt transitions, but arbitrary upstream build effects are not proven absent.",
-                       "Other repositories remain at their frozen v0.6 source pins.",
+        "boundaries": [f"Reviewed installation projections and package conditions are source-stage assumptions in {policy['schema']}; selected-owner and shared recipe/config changes fail closed except exact reviewed transitions, but arbitrary upstream build effects are not proven absent.",
+                       "Other repositories remain at their policy-pinned source commits.",
                        "Selected source hashes and routes are derived from event-head Git blobs before extraction; no actual installed bytes are verified.",
                        "The route oracle mirrors a producer PR source revision; equivalence to an eventual immutable release is not established.",
                        "No released CodeQL scan or consumer handoff has run."],
@@ -283,15 +307,18 @@ def main() -> int:
     args = parser.parse_args()
     try:
         raw = args.policy.read_bytes()
-        need(hashlib.sha256(raw).hexdigest() == POLICY_SHA256, "frozen v0.6 policy digest drift")
         policy = json.loads(raw)
-        need(policy.get("schema") == POLICY_SCHEMA, "frozen v0.6 policy schema drift")
         receipt = json.loads(args.event_receipt.read_bytes())
+        policy_path, expected_raw, expected_policy, policy_sha256 = event_policy_for(
+            receipt.get("repository"))
+        need(raw == expected_raw and policy == expected_policy,
+             "event policy bytes differ from frozen v0.6 selection")
         inventory = json.loads(args.candidate_inventory.read_bytes())
         fresh = compare(args.head_checkout, inventory["base_commit"],
                         inventory["head_commit"], policy, raw, receipt["repository"])
         need(fresh == inventory, "candidate report differs from fresh Git inventory")
-        result = build(policy, receipt, inventory, args.head_checkout)
+        result = build(policy, receipt, inventory, args.head_checkout,
+                       policy_sha256=policy_sha256)
         result["event"]["identity_receipt_sha256"] = hashlib.sha256(args.event_receipt.read_bytes()).hexdigest()
         result["event"]["candidate_inventory_sha256"] = hashlib.sha256(args.candidate_inventory.read_bytes()).hexdigest()
         result["event"]["route_oracle_script_sha256"] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()

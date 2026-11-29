@@ -1,0 +1,693 @@
+{
+  "schema": "mvp-luci-event-policy-delta-v0.1",
+  "status": "source-reviewed policy delta proposal; not a full corpus manifest or CI allowlist",
+  "provenance": {
+    "issue": 274,
+    "inventory_artifact_id": "15271225502",
+    "inventory_sha256": "61394c558c168dbaae43ebce0c3ade4f9dffaee5bcac02e57e73ff331b712113",
+    "policy_schema": "mvp-bounded-corpus-v0.6",
+    "policy_sha256": "9c004ed477665f6567a071eac45051445c61019af927bfa4e51bae4c50ebd490",
+    "source_base": "3ec49a92108d1f43dbe05c65311a04c05d090325",
+    "source_base_tree": "786d364cda567e1ea4d13d1f778e23dd932181e3",
+    "source_head": "2969beb51d64bef71ac17351c8393c099f37082c",
+    "source_head_tree": "4204583638f7dfbdf4b9bf4cc49662f27c33aaa1",
+    "source_repository": "openwrt/luci",
+    "control": "3ec49a92108d1f43dbe05c65311a04c05d090325",
+    "policy_transition": "v0.6 frozen LuCI pin b2e0be4b46ec0fd43394c081fa7c50657af14011 to reviewed source head 2969beb51d64bef71ac17351c8393c099f37082c"
+  },
+  "counts": {
+    "new_selected_source_projections": 13,
+    "retired_missing_baseline_identities": 9,
+    "new_excluded": 0,
+    "unsupported": 0,
+    "reviewed_recipe_transitions": 17
+  },
+  "resulting_luci_inventory": {
+    "selected": 69,
+    "excluded": 4,
+    "candidate_paths": 73,
+    "unreviewed": 0,
+    "missing_baseline_identities": 0
+  },
+  "selected_additions": [
+    {
+      "decision": "selected_source_projection",
+      "repo": "luci",
+      "source_path": "applications/luci-app-sfp-info/root/usr/share/rpcd/ucode/sfp-info.uc",
+      "source_commit": "2969beb51d64bef71ac17351c8393c099f37082c",
+      "git_blob": "96fbaaf387e68dc2992569b0f9df44c2cfee946f",
+      "mode": "100755",
+      "source_sha256": "969cef7b8ac7f926c58472d1cbdcf6f9a8d18814ccd8dd4d4ce34a031f563286",
+      "signals": [
+        "ucode_suffix",
+        "first_line_ucode_shebang",
+        "installed_ucode_root"
+      ],
+      "package_owner": "luci-app-sfp-info",
+      "proposed_installed_path": "usr/share/rpcd/ucode/sfp-info.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "rpcd_raw_mode_full_path"
+      },
+      "condition": "package-conditional source staging; package configuration/build/IPK/image not inspected",
+      "installed_bytes_verified": false
+    },
+    {
+      "decision": "selected_source_projection",
+      "repo": "luci",
+      "source_path": "applications/luci-app-strongswan-swanctl/root/usr/share/rpcd/ucode/luci.swanctl",
+      "source_commit": "2969beb51d64bef71ac17351c8393c099f37082c",
+      "git_blob": "0e6d0e9f4c3b82963f0a9cf4882572618d71e4ca",
+      "mode": "100644",
+      "source_sha256": "de137a663b70b4f72d98f1f90065ef1bb7cd1a3689b59078d32c55436515a777",
+      "signals": [
+        "first_line_ucode_shebang",
+        "installed_ucode_root"
+      ],
+      "package_owner": "luci-app-strongswan-swanctl",
+      "proposed_installed_path": "usr/share/rpcd/ucode/luci.swanctl",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "rpcd_raw_mode_full_path"
+      },
+      "condition": "package-conditional source staging; package configuration/build/IPK/image not inspected",
+      "installed_bytes_verified": false
+    },
+    {
+      "decision": "selected_source_projection",
+      "repo": "luci",
+      "source_path": "modules/luci-base/ucode/authplugins.uc",
+      "source_commit": "2969beb51d64bef71ac17351c8393c099f37082c",
+      "git_blob": "468ae1cdce93e2ccc546fcb0c2fd58f4ec6f87d2",
+      "mode": "100644",
+      "source_sha256": "4b42c62f4dae0a5c1b0f8bfaa1b20fc6f1511767563eade29eedf5f1dc83bb86",
+      "signals": [
+        "ucode_suffix"
+      ],
+      "package_owner": "luci-base",
+      "proposed_installed_path": "usr/share/ucode/luci/authplugins.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "condition": "package-conditional source staging; package configuration/build/IPK/image not inspected",
+      "installed_bytes_verified": false
+    },
+    {
+      "decision": "selected_source_projection",
+      "repo": "luci",
+      "source_path": "modules/luci-base/ucode/luciplugins.uc",
+      "source_commit": "2969beb51d64bef71ac17351c8393c099f37082c",
+      "git_blob": "364c839b04256e4ad4dc308a78c5dcae3a7838a9",
+      "mode": "100644",
+      "source_sha256": "d254620b852f72fe21202b1c95f487bd60cfe203afb52506efc5857912efe991",
+      "signals": [
+        "ucode_suffix"
+      ],
+      "package_owner": "luci-base",
+      "proposed_installed_path": "usr/share/ucode/luci/luciplugins.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "condition": "package-conditional source staging; package configuration/build/IPK/image not inspected",
+      "installed_bytes_verified": false
+    },
+    {
+      "decision": "selected_source_projection",
+      "repo": "luci",
+      "source_path": "modules/luci-mod-dashboard/root/usr/share/ucode/luci/dashboard/temperature.uc",
+      "source_commit": "2969beb51d64bef71ac17351c8393c099f37082c",
+      "git_blob": "d397d94630158409e2a1dd2f97644a9b870a94b3",
+      "mode": "100644",
+      "source_sha256": "e2318b8e5742d9c1c6d0856098782bbe3bc42d1a8e764155d3e8e3740256d485",
+      "signals": [
+        "ucode_suffix",
+        "installed_ucode_root"
+      ],
+      "package_owner": "luci-mod-dashboard",
+      "proposed_installed_path": "usr/share/ucode/luci/dashboard/temperature.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "condition": "package-conditional source staging; package configuration/build/IPK/image not inspected",
+      "installed_bytes_verified": false
+    },
+    {
+      "decision": "selected_source_projection",
+      "repo": "luci",
+      "source_path": "plugins/luci-plugin-2fa/root/usr/libexec/generate_otp.uc",
+      "source_commit": "2969beb51d64bef71ac17351c8393c099f37082c",
+      "git_blob": "006e65d5b9ce52f8c2ffdfba5c3094abfa7c58c5",
+      "mode": "100755",
+      "source_sha256": "269595a496a453f6b4865a6f7dc677f3528d8d35c3910e29b26fee286795b396",
+      "signals": [
+        "ucode_suffix",
+        "first_line_ucode_shebang"
+      ],
+      "package_owner": "luci-plugin-2fa",
+      "proposed_installed_path": "usr/libexec/generate_otp.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      },
+      "condition": "package-conditional source staging; package configuration/build/IPK/image not inspected",
+      "installed_bytes_verified": false
+    },
+    {
+      "decision": "selected_source_projection",
+      "repo": "luci",
+      "source_path": "plugins/luci-plugin-2fa/root/usr/share/ucode/luci/plugins/auth/login/bb4ea47fcffb44ec9bb3d3673c9b4ed2.uc",
+      "source_commit": "2969beb51d64bef71ac17351c8393c099f37082c",
+      "git_blob": "5b46381a5a529684714b8dfe4bcb6bcff4a8cf97",
+      "mode": "100644",
+      "source_sha256": "9be19fed030d4a1cd94455a942e634935d5ca14584777d2a46b0a84404897e13",
+      "signals": [
+        "ucode_suffix",
+        "installed_ucode_root"
+      ],
+      "package_owner": "luci-plugin-2fa",
+      "proposed_installed_path": "usr/share/ucode/luci/plugins/auth/login/bb4ea47fcffb44ec9bb3d3673c9b4ed2.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "condition": "package-conditional source staging; package configuration/build/IPK/image not inspected",
+      "installed_bytes_verified": false
+    },
+    {
+      "decision": "selected_source_projection",
+      "repo": "luci",
+      "source_path": "plugins/luci-plugin-auth-example/ucode/plugins/auth/login/d0ecde1b009d44ff82faa8b0ff219cef.uc",
+      "source_commit": "2969beb51d64bef71ac17351c8393c099f37082c",
+      "git_blob": "0f8397b17a5fc651956869b90c37886b89b8a49d",
+      "mode": "100644",
+      "source_sha256": "58414614d2103030586a7ba4fc599e3c56811ceeeafaa47f855edfadadf76a56",
+      "signals": [
+        "ucode_suffix"
+      ],
+      "package_owner": "luci-plugin-auth-example",
+      "proposed_installed_path": "usr/share/ucode/luci/plugins/auth/login/d0ecde1b009d44ff82faa8b0ff219cef.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "condition": "package-conditional source staging; package configuration/build/IPK/image not inspected",
+      "installed_bytes_verified": false
+    },
+    {
+      "decision": "selected_source_projection",
+      "repo": "luci",
+      "source_path": "plugins/luci-plugin-csp/ucode/plugins/http/headers/c0ffee2cf63e160c091224d95d69cdff.uc",
+      "source_commit": "2969beb51d64bef71ac17351c8393c099f37082c",
+      "git_blob": "5faae38f521293a7cbcb2313ac5eab38b464d83e",
+      "mode": "100644",
+      "source_sha256": "f4c9d59f0d3abd8b3cc436832571b05b4146410b6a71b68a5a4324542f2fd92e",
+      "signals": [
+        "ucode_suffix"
+      ],
+      "package_owner": "luci-plugin-csp",
+      "proposed_installed_path": "usr/share/ucode/luci/plugins/http/headers/c0ffee2cf63e160c091224d95d69cdff.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "condition": "package-conditional source staging; package configuration/build/IPK/image not inspected",
+      "installed_bytes_verified": false
+    },
+    {
+      "decision": "selected_source_projection",
+      "repo": "luci",
+      "source_path": "plugins/luci-plugin-examples/ucode/plugins/http/headers/0aef1fa8f9a045bdaf51a35ce99eb5c5.uc",
+      "source_commit": "2969beb51d64bef71ac17351c8393c099f37082c",
+      "git_blob": "24aed34d107ccb87772e90881433dfe889ae65ac",
+      "mode": "100644",
+      "source_sha256": "fba16d65c2c90ccd5bdac83897d51d5ef153905117d0d08a1458a97164047ced",
+      "signals": [
+        "ucode_suffix"
+      ],
+      "package_owner": "luci-plugin-examples",
+      "proposed_installed_path": "usr/share/ucode/luci/plugins/http/headers/0aef1fa8f9a045bdaf51a35ce99eb5c5.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "condition": "package-conditional source staging; package configuration/build/IPK/image not inspected",
+      "installed_bytes_verified": false
+    },
+    {
+      "decision": "selected_source_projection",
+      "repo": "luci",
+      "source_path": "plugins/luci-plugin-examples/ucode/plugins/http/headers/263fe72d7e834fa99a82639ed0d9e3bd.uc",
+      "source_commit": "2969beb51d64bef71ac17351c8393c099f37082c",
+      "git_blob": "06cfb44e4a5e1708b6fc067cadcb2554d5e588ec",
+      "mode": "100644",
+      "source_sha256": "a4cb39fda09717ad172ecda13dcf33a9f790da30da4ed10b4dd764b9d9b94db4",
+      "signals": [
+        "ucode_suffix"
+      ],
+      "package_owner": "luci-plugin-examples",
+      "proposed_installed_path": "usr/share/ucode/luci/plugins/http/headers/263fe72d7e834fa99a82639ed0d9e3bd.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "condition": "package-conditional source staging; package configuration/build/IPK/image not inspected",
+      "installed_bytes_verified": false
+    },
+    {
+      "decision": "selected_source_projection",
+      "repo": "luci",
+      "source_path": "protocols/luci-proto-batman-adv/root/usr/share/rpcd/ucode/luci.batadv",
+      "source_commit": "2969beb51d64bef71ac17351c8393c099f37082c",
+      "git_blob": "d382b239581b1ae3b3cfdc22a81b4bd3ba910ab7",
+      "mode": "100644",
+      "source_sha256": "670129946b3a908594663ee47037efb04729e9ec41a09dfd5b35a7255c20659d",
+      "signals": [
+        "installed_ucode_root"
+      ],
+      "package_owner": "luci-proto-batman-adv",
+      "proposed_installed_path": "usr/share/rpcd/ucode/luci.batadv",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "rpcd_raw_mode_full_path"
+      },
+      "condition": "package-conditional source staging; package configuration/build/IPK/image not inspected",
+      "installed_bytes_verified": false
+    },
+    {
+      "decision": "selected_source_projection",
+      "repo": "luci",
+      "source_path": "protocols/luci-proto-openvpn/root/usr/share/rpcd/ucode/luci.openvpn.uc",
+      "source_commit": "2969beb51d64bef71ac17351c8393c099f37082c",
+      "git_blob": "eb3b418f855d24ae0a34d5d09a289b9342098129",
+      "mode": "100644",
+      "source_sha256": "6593792678951fd500c2b090d17d9e500a05a642cfb996ee02c1649473152410",
+      "signals": [
+        "ucode_suffix",
+        "first_line_ucode_shebang",
+        "installed_ucode_root"
+      ],
+      "package_owner": "luci-proto-openvpn",
+      "proposed_installed_path": "usr/share/rpcd/ucode/luci.openvpn.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "rpcd_raw_mode_full_path"
+      },
+      "condition": "package-conditional source staging; package configuration/build/IPK/image not inspected",
+      "installed_bytes_verified": false
+    }
+  ],
+  "retired_identities": [
+    {
+      "decision": "retired_missing_source_identity",
+      "repo": "luci",
+      "source_path": "themes/luci-theme-footstrap/ucode/template/themes/footstrap/partials/brand.ut",
+      "baseline_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "baseline_git_blob": "835a2cebdd8378c8f716f690e9150ca0e8e5118e",
+      "baseline_sha256": "97213de5baf09a12d65fd65dfa6df2f65ac619a23df9e7b2a83f124e39413387",
+      "proposed_installed_path": "usr/share/ucode/luci/template/themes/footstrap/partials/brand.ut",
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "reason": "Removed in LuCI commit a1407626fd11ddeda5a5b4b7f1da7d0b8307e721; source history says single-use partials were inlined. No one-to-one replacement is asserted."
+    },
+    {
+      "decision": "retired_missing_source_identity",
+      "repo": "luci",
+      "source_path": "themes/luci-theme-footstrap/ucode/template/themes/footstrap/partials/icon.ut",
+      "baseline_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "baseline_git_blob": "20288acac0a70469ccfa3a8486320241bc0d4616",
+      "baseline_sha256": "c9d806d43871227ed6164a1c55aaf8d4c48627cb2a8ef427da122ddc6a3e1735",
+      "proposed_installed_path": "usr/share/ucode/luci/template/themes/footstrap/partials/icon.ut",
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "reason": "Removed in LuCI commit a1407626fd11ddeda5a5b4b7f1da7d0b8307e721; source history says single-use partials were inlined. No one-to-one replacement is asserted."
+    },
+    {
+      "decision": "retired_missing_source_identity",
+      "repo": "luci",
+      "source_path": "themes/luci-theme-footstrap/ucode/template/themes/footstrap/partials/logout.ut",
+      "baseline_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "baseline_git_blob": "4477f31c6858dfe87210742c33a894ae96818107",
+      "baseline_sha256": "01cbe49c9098a749fa92e5d2332614344967c80d5c7d0912495aeb65f772fe9a",
+      "proposed_installed_path": "usr/share/ucode/luci/template/themes/footstrap/partials/logout.ut",
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "reason": "Removed in LuCI commit a1407626fd11ddeda5a5b4b7f1da7d0b8307e721; source history says single-use partials were inlined. No one-to-one replacement is asserted."
+    },
+    {
+      "decision": "retired_missing_source_identity",
+      "repo": "luci",
+      "source_path": "themes/luci-theme-footstrap/ucode/template/themes/footstrap/partials/notices.ut",
+      "baseline_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "baseline_git_blob": "e643c7c4cf58cdd7c211aa644e133c4a0c99e4c3",
+      "baseline_sha256": "6ada593c435f0064da58974668ec3e0688843ac657171397686f5c58f52505f5",
+      "proposed_installed_path": "usr/share/ucode/luci/template/themes/footstrap/partials/notices.ut",
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "reason": "Removed in LuCI commit a1407626fd11ddeda5a5b4b7f1da7d0b8307e721; source history says single-use partials were inlined. No one-to-one replacement is asserted."
+    },
+    {
+      "decision": "retired_missing_source_identity",
+      "repo": "luci",
+      "source_path": "themes/luci-theme-footstrap/ucode/template/themes/footstrap/partials/search.ut",
+      "baseline_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "baseline_git_blob": "dda1fd168b197d81a69f8743196bb5a2ffd3c7ef",
+      "baseline_sha256": "785656c054b02cd8539ad805860cf498c939a404884a582519edefe48109d956",
+      "proposed_installed_path": "usr/share/ucode/luci/template/themes/footstrap/partials/search.ut",
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "reason": "Removed in LuCI commit a1407626fd11ddeda5a5b4b7f1da7d0b8307e721; source history says single-use partials were inlined. No one-to-one replacement is asserted."
+    },
+    {
+      "decision": "retired_missing_source_identity",
+      "repo": "luci",
+      "source_path": "themes/luci-theme-openwrt-2020/ucode/template/themes/openwrt2020/footer.ut",
+      "baseline_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "baseline_git_blob": "6d165f15021f82b649e667ce27f84316b038767f",
+      "baseline_sha256": "9a9bcb8168db705f5d1816943b58cbfdacb2bae2dbb46fe2bf66bffad5429316",
+      "proposed_installed_path": "usr/share/ucode/luci/template/themes/openwrt2020/footer.ut",
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "reason": "Owner theme tree was removed in LuCI commit d5d31d83c166319bf87737ea7a41b981ac37b66c. No source path remains. A PKG_PROVIDES alias is not proof of replacement behavior."
+    },
+    {
+      "decision": "retired_missing_source_identity",
+      "repo": "luci",
+      "source_path": "themes/luci-theme-openwrt-2020/ucode/template/themes/openwrt2020/header.ut",
+      "baseline_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "baseline_git_blob": "17734e487e6b3527d55794ff05d9161f71e72d7c",
+      "baseline_sha256": "61c541f0bcac66a60d132975f78d7368a683753e72e2b430607d2e804f938a5e",
+      "proposed_installed_path": "usr/share/ucode/luci/template/themes/openwrt2020/header.ut",
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "reason": "Owner theme tree was removed in LuCI commit d5d31d83c166319bf87737ea7a41b981ac37b66c. No source path remains. A PKG_PROVIDES alias is not proof of replacement behavior."
+    },
+    {
+      "decision": "retired_missing_source_identity",
+      "repo": "luci",
+      "source_path": "themes/luci-theme-openwrt/ucode/template/themes/openwrt.org/footer.ut",
+      "baseline_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "baseline_git_blob": "12249ed75e50cc93c6581146bcce001086ae7ca1",
+      "baseline_sha256": "26a157017e3d7afe52486760b737e590e98ac3faf52659a4b413d68e1c4c37a7",
+      "proposed_installed_path": "usr/share/ucode/luci/template/themes/openwrt.org/footer.ut",
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "reason": "Owner theme tree was removed in LuCI commit 59b4e336d732f493f51e77563ae4f73251983b8f. No source path remains. A PKG_PROVIDES alias is not proof of replacement behavior."
+    },
+    {
+      "decision": "retired_missing_source_identity",
+      "repo": "luci",
+      "source_path": "themes/luci-theme-openwrt/ucode/template/themes/openwrt.org/header.ut",
+      "baseline_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "baseline_git_blob": "8cc6cc02553d4879e0f966b3f33350f2d35700de",
+      "baseline_sha256": "e637d00a1ad5efc15d2f54a0e296775edf1175a4c49f73521b2dd86cb05f8844",
+      "proposed_installed_path": "usr/share/ucode/luci/template/themes/openwrt.org/header.ut",
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "reason": "Owner theme tree was removed in LuCI commit 59b4e336d732f493f51e77563ae4f73251983b8f. No source path remains. A PKG_PROVIDES alias is not proof of replacement behavior."
+    }
+  ],
+  "recipe_inputs": [
+    {
+      "path": "applications/luci-app-ddns/Makefile",
+      "from_policy_pin": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "to_source_head": "2969beb51d64bef71ac17351c8393c099f37082c",
+      "policy_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "176a3ffb8092b54873fb32e29d70dbe08fa3e50f"
+      },
+      "source_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "2844cd4ba7daebc63f1491d4691fbe07bd4155b4"
+      },
+      "disposition": "adds +ucode-mod-math dependency; selected-owner transition reviewed by exact source delta"
+    },
+    {
+      "path": "applications/luci-app-sfp-info/Makefile",
+      "from_policy_pin": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "to_source_head": "2969beb51d64bef71ac17351c8393c099f37082c",
+      "policy_entry": null,
+      "source_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "11af235c616c603a3a02a5968d88ee715f9234af"
+      },
+      "disposition": "new owner Makefile addition, exact blob pinned"
+    },
+    {
+      "path": "applications/luci-app-tailscale-community/Makefile",
+      "from_policy_pin": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "to_source_head": "2969beb51d64bef71ac17351c8393c099f37082c",
+      "policy_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "d448315a1a2f9e388b5932037b94082c06b3a068"
+      },
+      "source_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "9a8ab86a23e18e199aa1d75f882be866c8fe0ac1"
+      },
+      "disposition": "changes +ip dependency to +ip-full; selected-owner transition reviewed by exact source delta"
+    },
+    {
+      "path": "luci.mk",
+      "from_policy_pin": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "to_source_head": "2969beb51d64bef71ac17351c8393c099f37082c",
+      "policy_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "429f79da7923a39fc7c43428290c8b204eac2542"
+      },
+      "source_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "e95d73e38de1494017ed233cbf2b6ab18e211003"
+      },
+      "disposition": "adds conditional UtMin compilation for .ut; installed template bytes remain unverified"
+    },
+    {
+      "path": "modules/luci-base/Makefile",
+      "from_policy_pin": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "to_source_head": "2969beb51d64bef71ac17351c8393c099f37082c",
+      "policy_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "7f5d1809fbc4df656da11644c1d57bda8a2068cd"
+      },
+      "source_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "952c993be589128f2908e522ee7384525f948d68"
+      },
+      "disposition": "drops +ucode-mod-math dependency; selected-owner transition reviewed by exact source delta"
+    },
+    {
+      "path": "modules/luci-mod-dashboard/Makefile",
+      "from_policy_pin": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "to_source_head": "2969beb51d64bef71ac17351c8393c099f37082c",
+      "policy_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "35c9ddf4d8c2ed2634440d9ea58bc6480fe1492f"
+      },
+      "source_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "fc3461d72edab091b0f519de67be73e4979687c2"
+      },
+      "disposition": "adds maintainer metadata only in observed diff"
+    },
+    {
+      "path": "modules/luci-mod-status/Makefile",
+      "from_policy_pin": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "to_source_head": "2969beb51d64bef71ac17351c8393c099f37082c",
+      "policy_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "6b86e8472ca3aa2863ae036168e142026a2ae331"
+      },
+      "source_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "0269fc72e1a7511823d1bc33d6ec381c5d200e28"
+      },
+      "disposition": "PKG_RELEASE 4 to 5"
+    },
+    {
+      "path": "plugins/luci-plugin-2fa/Makefile",
+      "from_policy_pin": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "to_source_head": "2969beb51d64bef71ac17351c8393c099f37082c",
+      "policy_entry": null,
+      "source_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "993dbc122402e033eda457f5ecf014e809b7f35c"
+      },
+      "disposition": "new owner Makefile addition, exact blob pinned"
+    },
+    {
+      "path": "plugins/luci-plugin-auth-example/Makefile",
+      "from_policy_pin": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "to_source_head": "2969beb51d64bef71ac17351c8393c099f37082c",
+      "policy_entry": null,
+      "source_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "3a54004b8cfba8b30278e9926138cd3fefac28a5"
+      },
+      "disposition": "new owner Makefile addition, exact blob pinned"
+    },
+    {
+      "path": "plugins/luci-plugin-csp/Makefile",
+      "from_policy_pin": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "to_source_head": "2969beb51d64bef71ac17351c8393c099f37082c",
+      "policy_entry": null,
+      "source_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "2665847ea3e3e1e6b70202993e6c8c625a317ba2"
+      },
+      "disposition": "new owner Makefile addition, exact blob pinned"
+    },
+    {
+      "path": "plugins/luci-plugin-examples/Makefile",
+      "from_policy_pin": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "to_source_head": "2969beb51d64bef71ac17351c8393c099f37082c",
+      "policy_entry": null,
+      "source_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "1cb9555855708ff586873fb1e1383df54f4c8625"
+      },
+      "disposition": "new owner Makefile addition, exact blob pinned"
+    },
+    {
+      "path": "protocols/luci-proto-openvpn/Makefile",
+      "from_policy_pin": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "to_source_head": "2969beb51d64bef71ac17351c8393c099f37082c",
+      "policy_entry": null,
+      "source_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "cbfade398a81419b7f40bb9646e009faa0a548cb"
+      },
+      "disposition": "new owner Makefile addition, exact blob pinned"
+    },
+    {
+      "path": "themes/luci-theme-bootstrap/Makefile",
+      "from_policy_pin": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "to_source_head": "2969beb51d64bef71ac17351c8393c099f37082c",
+      "policy_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "5d47ccea215bafb39bac0066d59de97a8caba739"
+      },
+      "source_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "c9a293c1c84cfb86290273d8cc40b9c2f4e92c32"
+      },
+      "disposition": "adds PKG_PROVIDES alias luci-theme-openwrt; not product replacement evidence"
+    },
+    {
+      "path": "themes/luci-theme-footstrap/Makefile",
+      "from_policy_pin": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "to_source_head": "2969beb51d64bef71ac17351c8393c099f37082c",
+      "policy_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "327e45f8fb0ee9e7915e1a40b0807c50df5f9977"
+      },
+      "source_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "50f554fab3439367a7a00befe8f68621dc044cfc"
+      },
+      "disposition": "adds alias and changes install/removal script; historical partials retired separately"
+    },
+    {
+      "path": "themes/luci-theme-material/Makefile",
+      "from_policy_pin": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "to_source_head": "2969beb51d64bef71ac17351c8393c099f37082c",
+      "policy_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "8e2ca6f7906a576e54d797a32ba2ecd87364dd34"
+      },
+      "source_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "68027fe666b5962e961d1ec3ea5dfb1689566806"
+      },
+      "disposition": "adds UCI cleanup for MaterialDark and MaterialLight"
+    },
+    {
+      "path": "themes/luci-theme-openwrt-2020/Makefile",
+      "from_policy_pin": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "to_source_head": "2969beb51d64bef71ac17351c8393c099f37082c",
+      "policy_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "3fab0136726f86f48344bc868fe185fda3cf6822"
+      },
+      "source_entry": null,
+      "disposition": "old owner Makefile removed from source tree"
+    },
+    {
+      "path": "themes/luci-theme-openwrt/Makefile",
+      "from_policy_pin": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "to_source_head": "2969beb51d64bef71ac17351c8393c099f37082c",
+      "policy_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "git_blob": "f61ce4a98e11ec1a097ba08e94fa2921176e9c3f"
+      },
+      "source_entry": null,
+      "disposition": "old owner Makefile removed from source tree"
+    }
+  ],
+  "boundaries": [
+    "v0.6 remains immutable and stays mapped to OpenWrt and other frozen lanes.",
+    "The full candidate policy is separately versioned at docs/current-corpus-source-v0.8-luci.json and is pinned by its own exact digest.",
+    "This source-stage policy does not prove package configuration, build, IPK, image membership, installed bytes, runtime behavior, or security coverage.",
+    "The 13 additions include 11 .uc files and two extensionless RPCd Ucode paths; route decisions are source-route oracle outputs.",
+    "The nine missing baseline identities are retired from the new version, not reclassified as exclusions; product replacement is not asserted.",
+    "All 17 relevant recipe tree-entry transitions are from the frozen v0.6 LuCI pin to the reviewed source head, filtered with the union of old/new selected owner roots.",
+    "luci.mk adds conditional UtMin compilation of .ut sources; no configuration or installed bytes were observed.",
+    "The proposal requires independent review and does not execute or authorize a CodeQL scan."
+  ],
+  "resulting_full_corpus": {
+    "selected": 132,
+    "excluded": 13,
+    "luci_selected": 69,
+    "openwrt_selected": 51,
+    "packages_selected": 12,
+    "route_classes": {
+      "plain": 106,
+      "markup": 26
+    }
+  }
+}
