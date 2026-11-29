@@ -168,11 +168,20 @@ class EventCorpusManifestTests(unittest.TestCase):
     def test_exact_reviewed_recipe_transitions_and_fail_closed_controls(self):
         policy = json.loads(json.dumps(self.policy))
         policy["pins"]["openwrt"] = generator.OPENWRT_RECIPE_BASE
-        pairs = generator.OPENWRT_REVIEWED_RECIPE_BLOBS
+        pairs = {
+            "include/image.mk": ("dbb355e0e01c595c17bf5e12942ff8855c96c755", "28e18ca318f386d9b9389090b4fb299ce61b7b8c"),
+            "include/rootfs.mk": ("f1840e972a325d81e08e584af95fcbd73c9bc892", "081c7641b209f2056c563dd9f967645d183c00df"),
+            "include/rust-values.mk": ("7493c0d9e8e66d712212fbaae6631d7773012305", "dbd015a3df192efcc3216ba5d85f3bd0153c55b2"),
+            "include/toplevel.mk": ("a8a57647f9a91e7ecd2c27103d14b96beec44a28", "c92366b9a6fbd204bd9b5e4125e587d593a4080a"),
+            "package/base-files/Makefile": ("910a3daa3fa545453e72423b463c1781078d9e8b", "19451a6a7e5b9f44d9f6c8259e18afaf09a08a9e"),
+            "package/boot/uboot-tools/Makefile": ("0219fc25f28806e9fa8968c876f49e441ba5c695", "11d8064dc271a9fc76401fed0b2bda6503e31d98"),
+            "package/network/services/hostapd/Makefile": ("b54dfa99b80c5ec1dda48d44c9be54734829a914", "827f6c2ca053bca3f9094211ba055633fb7343c6"),
+        }
+        self.assertEqual(generator.OPENWRT_REVIEWED_RECIPE_BLOBS, pairs)
         paths = list(pairs)
         base = {p: ("100644", "blob", pair[0]) for p, pair in pairs.items()}
         head = {p: ("100644", "blob", pair[1]) for p, pair in pairs.items()}
-        # Include the three selected-owner roots so all five paths qualify.
+        # Include the three selected-owner roots so all seven paths qualify.
         for owner in ("package/base-files", "package/boot/uboot-tools", "package/network/services/hostapd"):
             policy["selected"].append({"repo": "openwrt", "source_path": owner + "/files/a.uc"})
         rejected, reviewed = generator.unreviewed_recipe_changes(policy, "openwrt", paths, base, head)
@@ -198,6 +207,7 @@ class EventCorpusManifestTests(unittest.TestCase):
         pairs = {
             "include/image.mk": ("dbb355e0e01c595c17bf5e12942ff8855c96c755", "28e18ca318f386d9b9389090b4fb299ce61b7b8c"),
             "include/rootfs.mk": ("f1840e972a325d81e08e584af95fcbd73c9bc892", "081c7641b209f2056c563dd9f967645d183c00df"),
+            "include/rust-values.mk": ("7493c0d9e8e66d712212fbaae6631d7773012305", "dbd015a3df192efcc3216ba5d85f3bd0153c55b2"),
         }
         with patch.object(generator, "OPENWRT_RECIPE_BASE", self.base):
             def run(base, head):
@@ -207,6 +217,8 @@ class EventCorpusManifestTests(unittest.TestCase):
                 old, new = ("100644", "blob", old_blob), ("100644", "blob", new_blob)
                 with self.subTest(path=path):
                     self.assertEqual(run({path: old}, {path: new})["event"]["reviewed_recipe_transitions"], [path])
+                    with self.assertRaisesRegex(SelectorError, "include/new.mk"):
+                        run({path: old}, {path: new, "include/new.mk": ("100644", "blob", "1" * 40)})
                     with patch.dict(generator.OPENWRT_REVIEWED_RECIPE_BLOBS, {path: None}):
                         with self.assertRaisesRegex(SelectorError, "reviewed recipe/config input changed"):
                             run({path: old}, {path: new})

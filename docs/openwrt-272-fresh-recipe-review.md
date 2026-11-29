@@ -8,3 +8,10 @@ The scheduled [run 46283687389](https://github.com/lucas-albers-lz4/codeql-openw
 | `include/rootfs.mk` | `f1840e972a325d81e08e584af95fcbd73c9bc892` → `081c7641b209f2056c563dd9f967645d183c00df` | `d174c8776c0c08e11ed4ec0611df1b875667764d6a48451d267a1ed8a3a9b867` | Adds a package manifest helper using APK or opkg according to configuration. Admit this exact transition for source-staged projections. |
 
 These changes can affect package selection and image construction. The decisions do not establish package selection, installed bytes, image behavior, extraction, or security coverage. The source inventory reported 51 selected and one excluded; admission preserves their independent source-based checks and projections. Each exception is limited to the exact frozen-pin old and new mode/type/blob tuple. Other changes still fail closed and future source and control pins require inspection. No scan is claimed here.
+
+A local source-first oracle check against the exact source and control commits
+above verified the seven recipe tuples, all 51 selected source route and
+proposed destination projections, and the excluded source digest against the
+frozen policy. This oracle reads pinned Git blobs and fixed policy paths; it
+does not execute `image.mk`, `rootfs.mk`, or any other Make recipe. The check
+therefore says nothing about which packages or bytes a built image contains.

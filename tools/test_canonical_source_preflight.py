@@ -298,6 +298,7 @@ class CanonicalSourcePreflightTests(unittest.TestCase):
         pairs = {
             "include/image.mk": ("dbb355e0e01c595c17bf5e12942ff8855c96c755", "28e18ca318f386d9b9389090b4fb299ce61b7b8c"),
             "include/rootfs.mk": ("f1840e972a325d81e08e584af95fcbd73c9bc892", "081c7641b209f2056c563dd9f967645d183c00df"),
+            "include/rust-values.mk": ("7493c0d9e8e66d712212fbaae6631d7773012305", "dbd015a3df192efcc3216ba5d85f3bd0153c55b2"),
         }
         base_commit, head_commit = preflight.POLICY_BASE_COMMIT, "a" * 40
         base_tree, head_tree = preflight.POLICY_BASE_TREE, "b" * 40
@@ -322,6 +323,9 @@ class CanonicalSourcePreflightTests(unittest.TestCase):
                 self.assertEqual(result["status"], "canonical_api_tree_delta_verified")
                 self.assertEqual(result["reviewed_recipe_transitions"], [path])
                 self.assertEqual(result["unreviewed_recipe_changes"], [])
+                mixed = run({path: old}, {path: new, "include/new.mk": ("100644", "blob", "1" * 40)})
+                self.assertEqual(mixed["reviewed_recipe_transitions"], [path])
+                self.assertEqual(mixed["unreviewed_recipe_changes"], ["include/new.mk"])
                 with mock.patch.dict(preflight.route_oracle.OPENWRT_REVIEWED_RECIPE_BLOBS, {path: None}):
                     self.assertEqual(run({path: old}, {path: new})["unreviewed_recipe_changes"], [path])
                 for before, after in [(old, ("100755", "blob", new_blob)),
