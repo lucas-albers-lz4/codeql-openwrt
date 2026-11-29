@@ -132,3 +132,5 @@ in this candidate preparation.
 - The packages-feed candidate census is bounded. Its shebang search omits
   binary blobs and its suffix/root/shebang signals do not establish full feed
   completeness, installability, image membership, reachability or safety.
+
+The v0.7 verifier retains a byte-for-byte snapshot of its historical route-oracle implementation in `tools/v07_frozen_event_corpus_manifest.py`; its pinned SHA-256 and route semantics remain unchanged as the live event oracle evolves. The historical policy names its original location.

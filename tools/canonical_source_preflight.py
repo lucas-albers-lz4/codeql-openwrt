@@ -679,8 +679,10 @@ def _canonical_tree_pair(policy_base: str, event_head: str, *, api_dir: Path,
     head_entries, head_tree_count = _checked_tree_document(
         trees["head"], commits["head"]["tree_sha"])
     changed = _changed_paths(base_entries, head_entries)
+    unreviewed, reviewed = route_oracle.unreviewed_recipe_changes(
+        policy, "openwrt", changed, base_entries, head_entries)
     relevant = route_oracle.relevant_recipe_changes(policy, "openwrt", changed)
-    no_recipe_drift = not relevant
+    no_recipe_drift = not unreviewed
     result = {
         "status": ("canonical_api_tree_delta_verified" if no_recipe_drift
                    else "recipe_delta_requires_review"),
@@ -705,7 +707,9 @@ def _canonical_tree_pair(policy_base: str, event_head: str, *, api_dir: Path,
         "changed_paths_sha256": hashlib.sha256(
             ("\n".join(changed) + "\n").encode("utf-8")).hexdigest(),
         "relevant_recipe_changes": relevant,
-        "recipe_delta_clear_under_frozen_policy": not relevant,
+        "unreviewed_recipe_changes": unreviewed,
+        "reviewed_recipe_transitions": reviewed,
+        "recipe_delta_clear_under_frozen_policy": not unreviewed,
         "policy_base_git_commit_object_acquired": _policy_base_git_object_verified(
             direct_git_fetch, policy_base, commits["base"]["tree_sha"]),
         "direct_git_fetch": direct_git_fetch,
@@ -714,7 +718,7 @@ def _canonical_tree_pair(policy_base: str, event_head: str, *, api_dir: Path,
         "limits": [
             "This API check establishes canonical GitHub commit/tree identities, not advertised branch reachability; the exact Git object acquisition receipt is recorded independently, and only an advertised-ref fallback proves reachability.",
             "Recursive Trees responses must be complete and each listed tree hash is recomputed; no source blob bytes are fetched by this API delta step.",
-            "This recipe-path delta is checked against frozen v0.6 path policy; it does not prove package build effects or installed bytes.",
+            "This recipe-path delta uses frozen v0.6 path policy and exact reviewed transitions; it does not prove package build effects or installed bytes.",
         ],
     }
     return result, raw_responses

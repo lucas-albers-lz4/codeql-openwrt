@@ -16,7 +16,7 @@ import subprocess
 import sys
 
 from tools.full_tree_candidates import (EXPECTED_MANIFESTS, SelectorError,
-                                        blob_contents, compare, git)
+                                        blob_contents, compare, git, tree)
 
 POLICY_SCHEMA = "mvp-bounded-corpus-v0.6"
 POLICY_SHA256 = EXPECTED_MANIFESTS[POLICY_SCHEMA]
@@ -92,6 +92,36 @@ def relevant_recipe_changes(policy: dict, repo: str, changed_paths: list[str]) -
     return sorted(set(relevant))
 
 
+
+# Reviewed source-only recipe transitions, tied to the frozen corpus policy pin.
+# Exact Git tree entries include mode and type; later changes require review.
+OPENWRT_RECIPE_BASE = "bce40f6a15c273778061e8fceced7b9e0f58d99b"
+OPENWRT_REVIEWED_RECIPE_BLOBS = {
+    "include/rust-values.mk": ("7493c0d9e8e66d712212fbaae6631d7773012305", "dbd015a3df192efcc3216ba5d85f3bd0153c55b2"),
+    "include/toplevel.mk": ("a8a57647f9a91e7ecd2c27103d14b96beec44a28", "c92366b9a6fbd204bd9b5e4125e587d593a4080a"),
+    "package/base-files/Makefile": ("910a3daa3fa545453e72423b463c1781078d9e8b", "19451a6a7e5b9f44d9f6c8259e18afaf09a08a9e"),
+    "package/boot/uboot-tools/Makefile": ("0219fc25f28806e9fa8968c876f49e441ba5c695", "11d8064dc271a9fc76401fed0b2bda6503e31d98"),
+    "package/network/services/hostapd/Makefile": ("b54dfa99b80c5ec1dda48d44c9be54734829a914", "827f6c2ca053bca3f9094211ba055633fb7343c6"),
+}
+
+
+def unreviewed_recipe_changes(policy: dict, repo: str, paths: list[str],
+                              base_entries: dict, head_entries: dict) -> tuple[list[str], list[str]]:
+    """Separate exact reviewed transitions from all other relevant recipe changes."""
+    relevant = relevant_recipe_changes(policy, repo, paths)
+    reviewed = []
+    if repo == "openwrt" and policy.get("pins", {}).get(repo) == OPENWRT_RECIPE_BASE:
+        for path in relevant:
+            pair = OPENWRT_REVIEWED_RECIPE_BLOBS.get(path)
+            if pair and base_entries.get(path) == ("100644", "blob", pair[0]) and head_entries.get(path) == ("100644", "blob", pair[1]):
+                reviewed.append(path)
+    return [path for path in relevant if path not in reviewed], reviewed
+
+
+def git_tree_entries(checkout: Path, rev: str) -> dict:
+    return {path: (entry["mode"], entry["kind"], entry["git_blob"])
+            for path, entry in tree(checkout, rev).items()}
+
 def changed_paths(checkout: Path, base: str, head: str) -> list[str]:
     raw = subprocess.check_output(["git", "-C", str(checkout), "diff", "--no-renames", "--name-only", "-z",
                                    base, head], stderr=subprocess.PIPE)
@@ -158,8 +188,12 @@ def build(policy: dict, receipt: dict, inventory: dict, checkout: Path,
     need(git(checkout, "rev-parse", "HEAD") == head["commit"] and
          git(checkout, "rev-parse", f"{head['commit']}^{{tree}}") == head["tree"] and
          not git(checkout, "status", "--porcelain=v1"), "event checkout changed")
-    recipe_changes = relevant_recipe_changes(
-        policy, repo, changed_paths(checkout, policy["pins"][repo], head["commit"]))
+    base_entries = git_tree_entries(checkout, policy["pins"][repo])
+    head_entries = git_tree_entries(checkout, head["commit"])
+    paths = sorted(path for path in base_entries.keys() | head_entries.keys()
+                   if base_entries.get(path) != head_entries.get(path))
+    recipe_changes, reviewed_recipes = unreviewed_recipe_changes(
+        policy, repo, paths, base_entries, head_entries)
     need(not recipe_changes, "reviewed recipe/config input changed: " + ", ".join(recipe_changes))
     historical_fields = {"prior_claims", "prior_local_extraction", "route_support", "source_oracle"}
     selected = [{key: value for key, value in row.items() if key not in historical_fields}
@@ -219,6 +253,7 @@ def build(policy: dict, receipt: dict, inventory: dict, checkout: Path,
                   "head_commit": head["commit"], "head_tree": head["tree"],
                   "pr_number": receipt.get("pr_number"),
                   "policy_sha256": policy_sha256,
+                  "reviewed_recipe_transitions": reviewed_recipes,
                   "route_oracle_basis": {"producer_pr_head": ROUTE_PRODUCER_PR_HEAD,
                                          "extractor_source_sha256": ROUTE_EXTRACTOR_SOURCE_SHA256,
                                          "release_equivalence_verified": False}},
@@ -228,7 +263,7 @@ def build(policy: dict, receipt: dict, inventory: dict, checkout: Path,
                                                 for row in selected))},
         "selection_scope": policy.get("selection_scope"),
         "baseline_source_evidence": policy.get("source_evidence", []),
-        "boundaries": ["Reviewed installation projections and package conditions are frozen v0.6 policy assumptions; selected-owner and shared recipe/config changes fail closed, but arbitrary upstream build effects are not proven absent.",
+        "boundaries": ["Reviewed installation projections and package conditions are frozen v0.6 policy assumptions; selected-owner and shared recipe/config changes fail closed except exact reviewed OpenWrt transitions, but arbitrary upstream build effects are not proven absent.",
                        "Other repositories remain at their frozen v0.6 source pins.",
                        "Selected source hashes and routes are derived from event-head Git blobs before extraction; no actual installed bytes are verified.",
                        "The route oracle mirrors a producer PR source revision; equivalence to an eventual immutable release is not established.",
