@@ -72,7 +72,7 @@ nine old source paths are absent from both event endpoints.
   one-to-one replacement mapping.
 - `luci-theme-openwrt-2020` `footer.ut` and `header.ut` are absent with their
   owner tree; the tree removal is commit
-  `d5d31d83c166319bf87737ea7a41b981ac37b66`.
+  `d5d31d83c166319bf87737ea7a41b981ac37b66c`.
 - `luci-theme-openwrt` `footer.ut` and `header.ut` are absent with their owner
   tree; the tree removal is commit
   `59b4e336d732f493f51e77563ae4f73251983b8f`.
