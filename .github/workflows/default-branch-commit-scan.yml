@@ -66,6 +66,8 @@ on:
       - '.github/workflows/default-branch-commit-scan.yml'
       - 'tools/**'
       - 'docs/current-corpus-source-v0.6.json'
+      - 'docs/current-corpus-source-v0.8-luci.json'
+      - 'docs/luci-event-policy-delta-v0.1.json'
       - 'docs/r3-release-lock.json'
       - 'docs/default-branch-commit-scan.md'
       - 'docs/default-branch-live-observation.md'
@@ -82,7 +84,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Test default-branch and released corpus contracts
-        run: python3 -B -m unittest tools.test_default_branch_gap tools.test_default_branch_event tools.test_default_branch_corpus_manifest tools.test_default_branch_corpus_linux tools.test_default_branch_reservation_claim tools.test_default_branch_start_artifact tools.test_default_branch_reservation_reconcile tools.test_default_branch_live_observation tools.test_default_branch_private_start tools.test_default_branch_final_proof tools.test_default_branch_consumer_replay tools.test_event_corpus_manifest tools.test_direct_commit_corpus_linux policy.tests.test_current_corpus_linux -v
+        run: python3 -B -m unittest tools.test_default_branch_gap tools.test_default_branch_event tools.test_default_branch_corpus_manifest tools.test_default_branch_corpus_linux tools.test_default_branch_reservation_claim tools.test_default_branch_start_artifact tools.test_default_branch_reservation_reconcile tools.test_default_branch_live_observation tools.test_default_branch_private_start tools.test_default_branch_final_proof tools.test_default_branch_consumer_replay tools.test_event_corpus_manifest tools.test_luci_event_policy tools.test_luci_event_policy_delta tools.test_direct_commit_corpus_linux policy.tests.test_current_corpus_linux -v
       - name: Test private terminal capture custody and identity
         run: python3 -B -m unittest tools.test_default_branch_private_final_capture -v
       - name: Test authenticated private sequence-one start preflight
@@ -176,15 +178,23 @@ jobs:
             git -C "$checkout" remote add origin "$url"
           done
           git -C "$source_checkout" fetch --depth=2 origin "$SOURCE_SHA"
-          policy_pin=$(python3 -c 'import json,sys; print(json.load(open("docs/current-corpus-source-v0.6.json"))["pins"][sys.argv[1]])' "$short")
+          policy_choice=$(python3 -B -m tools.luci_event_policy "$short")
+          policy_path=$(jq -er '.policy_path' <<<"$policy_choice")
+          policy_pin=$(jq -er --arg repo "$short" '.pins[$repo]' <<<"$policy_choice")
+          migration_pin=$(python3 -B -m tools.luci_event_policy --migration-pin "$short")
           [[ "$policy_pin" =~ ^[0-9a-f]{40}$ ]]
-          git -C "$source_checkout" fetch --depth=1 origin "$policy_pin"
+          [[ -z "$migration_pin" || "$migration_pin" =~ ^[0-9a-f]{40}$ ]]
+          if [[ -n "$migration_pin" ]]; then
+            git -C "$source_checkout" fetch --depth=1 origin "$policy_pin" "$migration_pin"
+          else
+            git -C "$source_checkout" fetch --depth=1 origin "$policy_pin"
+          fi
           git -C "$source_checkout" checkout --detach "$SOURCE_SHA"
           git -C "$control_checkout" fetch --depth=1 origin "$CONTROL_SHA"
           git -C "$control_checkout" checkout --detach "$CONTROL_SHA"
           python3 -B -m tools.default_branch_event --previous "$inputs/previous/decisions.json" --current "$inputs/current/decisions.json" --gap "$inputs/current/gap/gap.json" --repository "$REPOSITORY" --source-sha "$SOURCE_SHA" --source-checkout "$source_checkout" --control-sha "$CONTROL_SHA" --control-checkout "$control_checkout" --receipt "$inputs/identity.json"
           base_sha=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["base"]["commit"])' "$inputs/identity.json")
-          python3 -B tools/full_tree_candidates.py docs/current-corpus-source-v0.6.json "$short" "$source_checkout" "$base_sha" "$SOURCE_SHA" "$inputs/inventory.json"
+          python3 -B tools/full_tree_candidates.py "$policy_path" "$short" "$source_checkout" "$base_sha" "$SOURCE_SHA" "$inputs/inventory.json"
           python3 -B -m tools.default_branch_corpus_manifest --previous "$inputs/previous/decisions.json" --current "$inputs/current/decisions.json" --gap "$inputs/current/gap/gap.json" --identity "$inputs/identity.json" --inventory "$inputs/inventory.json" --source-checkout "$source_checkout" --control-checkout "$control_checkout" --output "$inputs/manifest.json"
       - name: Retain same-job default-branch reservation claim
         shell: bash

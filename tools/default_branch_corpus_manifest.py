@@ -13,6 +13,7 @@ from tools import default_branch_gap as gap
 from tools import event_corpus_manifest as corpus
 from tools import full_tree_candidates as candidates
 from tools import incoming_poll as poll
+from tools.luci_event_policy import policy_for
 
 ROOT = Path(__file__).resolve().parents[1]
 POLICY = ROOT / 'docs/current-corpus-source-v0.6.json'
@@ -39,9 +40,13 @@ def build(previous: Path, current: Path, gap_path: Path, identity_path: Path,
     poll.check(not branch_event.safe_git(ROOT, 'status', '--porcelain=v1',
                                          '--untracked-files=all'),
                'consumer checkout is dirty')
-    poll.check(digest(POLICY) == POLICY_SHA256, 'frozen v0.6 policy digest differs')
-    policy_raw, policy = read_small(POLICY)
     identity_raw, identity = read_small(identity_path)
+    poll.check(identity.get('repository') in poll.REPOS,
+               'default-branch event repository is invalid')
+    repository = identity['repository'].removeprefix('openwrt/')
+    policy_path, policy_raw, policy, policy_sha256 = policy_for(repository)
+    poll.check(digest(policy_path) == policy_sha256,
+               'repository-scoped default-branch policy digest differs')
     inventory_raw, inventory = read_small(inventory_path)
     current_doc, current_sha, observed, prior_sha, _ = poll.verify_checkpoint_decisions(
         current, previous)
@@ -67,7 +72,6 @@ def build(previous: Path, current: Path, gap_path: Path, identity_path: Path,
         intervals, identity['repository'], source['commit'], source_checkout,
         control['commit'], control_checkout, digest(gap_path), previous_sha, current_sha)
     poll.check(identity == fresh_identity, 'default-branch event differs from fresh Git resolution')
-    repository = identity['repository'].removeprefix('openwrt/')
     fresh_inventory = candidates.compare(source_checkout, base['commit'],
                                          source['commit'], policy, policy_raw,
                                          repository)
@@ -75,7 +79,7 @@ def build(previous: Path, current: Path, gap_path: Path, identity_path: Path,
                'default-branch candidate inventory differs from fresh Git objects')
     derived = dict(identity, repository=repository)
     manifest = corpus.build(policy, derived, inventory, source_checkout,
-                            policy_sha256=POLICY_SHA256)
+                            policy_sha256=policy_sha256)
     manifest['schema'] = 'mvp-default-branch-commit-corpus-v1'
     manifest['event'].pop('pr_number', None)
     manifest['event'].update(
@@ -86,7 +90,7 @@ def build(previous: Path, current: Path, gap_path: Path, identity_path: Path,
         candidate_inventory_sha256=hashlib.sha256(inventory_raw).hexdigest(),
         gap_sha256=digest(gap_path), previous_checkpoint_sha256=previous_sha,
         current_checkpoint_sha256=current_sha,
-        policy_sha256=POLICY_SHA256,
+        policy_sha256=policy_sha256,
         route_oracle_script_sha256=digest(ROOT / 'tools/event_corpus_manifest.py'),
         selector_script_sha256=digest(ROOT / 'tools/full_tree_candidates.py'),
         default_branch_resolver_script_sha256=digest(ROOT / 'tools/default_branch_event.py'),
@@ -96,7 +100,7 @@ def build(previous: Path, current: Path, gap_path: Path, identity_path: Path,
         'The linked gap establishes a bounded first-parent discovery interval; it does not approve a scan or prove that the commit was observed as a tip.',
         'The full selected corpus is staged from source at reviewed installed-path projections; actual installed package bytes are unverified.',
         'The control commit is a distinct Git object, not an asserted clean or fixed scan result.',
-        'The frozen v0.6 policy governs candidate selection and recipe drift; a new or unreviewed path fails closed.',
+        f'The repository-scoped {policy["schema"]} policy governs candidate selection and recipe drift; a new or unreviewed path fails closed.',
         'This is an input oracle; no released CodeQL scan, SARIF or consumer result was produced by this builder.',
     ]
     manifest['status'] = 'source_first_default_branch_oracle_only'

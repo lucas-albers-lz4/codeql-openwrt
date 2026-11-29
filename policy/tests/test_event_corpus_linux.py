@@ -48,9 +48,14 @@ class EventCorpusLinuxTests(unittest.TestCase):
                                   "route_oracle_script_sha256": hashlib.sha256(
                                       (ROOT / "tools/event_corpus_manifest.py").read_bytes()).hexdigest()}}
             output.write_text(json.dumps(expected))
+            def fake_event_builder(*_args, policy_sha256=None):
+                self.assertEqual(policy_sha256, expected["event"]["policy_sha256"])
+                return {"schema": expected["schema"],
+                        "event": {"policy_sha256": policy_sha256}}
+
             with patch("tools.current_corpus_linux.compare_candidates", return_value=report), \
-                 patch("tools.current_corpus_linux.build_event_manifest", side_effect=lambda *_: {
-                     "schema": expected["schema"], "event": {"policy_sha256": expected["event"]["policy_sha256"]}}):
+                 patch("tools.current_corpus_linux.build_event_manifest",
+                       side_effect=fake_event_builder):
                 self.assertEqual(validate_event_manifest(output, receipt, inventory, root), expected)
                 control_expected = json.loads(json.dumps(expected))
                 control_expected["event"]["source_role"] = "clean_control"

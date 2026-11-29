@@ -17,12 +17,14 @@ import sys
 
 from tools.r3_linux_handoff import (EXPECTED_QUERIES, ROOT, Run, digest,
                                     file_rows, need, pinned, query_id, write_json)
-from tools.event_corpus_manifest import build as build_event_manifest
+from tools.event_corpus_manifest import (build as build_event_manifest,
+                                         event_policy_for)
 from tools.event_corpus_manifest import POLICY_SHA256 as EVENT_POLICY_SHA256
 from tools.full_tree_candidates import compare as compare_candidates
 from tools import direct_commit_corpus_manifest as direct_manifest
 from tools import default_branch_corpus_manifest as branch_manifest
 from tools import direct_commit_admission as direct_admission
+from tools.luci_event_policy import POLICY_BY_REPOSITORY, policy_for
 
 MANIFEST_SHA256 = "9c004ed477665f6567a071eac45051445c61019af927bfa4e51bae4c50ebd490"
 PINS = {
@@ -50,10 +52,23 @@ def relative_path(value: object) -> str:
 
 
 def validate_manifest(manifest: dict) -> None:
-    need(manifest.get("schema") == "mvp-bounded-corpus-v0.6", "unreviewed corpus schema")
-    need(manifest.get("pins") == PINS, "unreviewed source pins")
+    schema = manifest.get("schema")
+    if schema == "mvp-bounded-corpus-v0.6":
+        pins = PINS
+        selected_count = 128
+        repo_counts = Counter({"luci": 65, "openwrt": 51, "packages": 12})
+        route_counts = Counter({"plain": 93, "markup": 35})
+    elif schema == "mvp-bounded-corpus-v0.8-luci-event":
+        policy = json.loads(POLICY_BY_REPOSITORY["luci"]["path"].read_bytes())
+        pins = policy["pins"]
+        selected_count = 132
+        repo_counts = Counter({"luci": 69, "openwrt": 51, "packages": 12})
+        route_counts = Counter({"plain": 106, "markup": 26})
+    else:
+        need(False, "unreviewed corpus schema")
+    need(manifest.get("pins") == pins, "unreviewed source pins")
     selected, excluded = manifest.get("selected"), manifest.get("excluded")
-    need(isinstance(selected, list) and len(selected) == 128 and
+    need(isinstance(selected, list) and len(selected) == selected_count and
          isinstance(excluded, list) and len(excluded) == 13, "corpus denominator changed")
     identities, staged = [], []
     routes = Counter()
@@ -61,7 +76,7 @@ def validate_manifest(manifest: dict) -> None:
     for row in selected:
         need(isinstance(row, dict), "invalid selected row")
         repo = row.get("repo")
-        need(repo in PINS and row.get("source_commit") == PINS[repo], "selected source pin mismatch")
+        need(repo in pins and row.get("source_commit") == pins[repo], "selected source pin mismatch")
         source = relative_path(row.get("source_path"))
         stage = relative_path(row.get("proposed_installed_path"))
         need(isinstance(row.get("source_sha256"), str) and HEX64.fullmatch(row["source_sha256"]) and
@@ -74,12 +89,12 @@ def validate_manifest(manifest: dict) -> None:
         staged.append(stage)
         repos[repo] += 1
         routes[route["classification"]] += 1
-    need(len(set(identities)) == 128 and len(set(staged)) == 128, "duplicate selected identity/stage")
-    need(repos == Counter({"luci": 65, "openwrt": 51, "packages": 12}) and
-         routes == Counter({"plain": 93, "markup": 35}), "corpus selection/route count drift")
+    need(len(set(identities)) == selected_count and len(set(staged)) == selected_count,
+         "duplicate selected identity/stage")
+    need(repos == repo_counts and routes == route_counts, "corpus selection/route count drift")
     excluded_ids = []
     for row in excluded:
-        need(isinstance(row, dict) and row.get("repo") in PINS, "invalid excluded row")
+        need(isinstance(row, dict) and row.get("repo") in pins, "invalid excluded row")
         source = relative_path(row.get("source_path"))
         need(isinstance(row.get("sha256"), str) and HEX64.fullmatch(row["sha256"]),
              "missing excluded source digest")
@@ -108,19 +123,19 @@ def validate_event_manifest(manifest_path: Path, receipt_path: Path,
                             inventory_path: Path, source_checkout: Path,
                             *, source_role: str = "incoming_pr_head") -> dict:
     need(source_role in ("incoming_pr_head", "clean_control"), "invalid event source role")
-    baseline_path = ROOT / "docs/current-corpus-source-v0.6.json"
-    need(digest(baseline_path) == MANIFEST_SHA256 == EVENT_POLICY_SHA256,
-         "event baseline policy digest drift")
-    baseline_bytes = baseline_path.read_bytes()
-    baseline = json.loads(baseline_bytes)
-    validate_manifest(baseline)
     receipt = json.loads(receipt_path.read_text())
+    repository = receipt.get("repository")
+    baseline_path, baseline_bytes, baseline, baseline_sha256 = event_policy_for(repository)
+    need(digest(baseline_path) == MANIFEST_SHA256 == baseline_sha256,
+         "frozen v0.6 event policy digest drift")
+    validate_manifest(baseline)
     inventory = json.loads(inventory_path.read_text())
     fresh = compare_candidates(source_checkout, inventory["base_commit"],
                                inventory["head_commit"], baseline, baseline_bytes,
                                receipt["repository"])
     need(fresh == inventory, "event candidate inventory differs from fresh Git objects")
-    expected = build_event_manifest(baseline, receipt, inventory, source_checkout)
+    expected = build_event_manifest(baseline, receipt, inventory, source_checkout,
+                                    policy_sha256=baseline_sha256)
     expected["event"].update(identity_receipt_sha256=digest(receipt_path),
                              candidate_inventory_sha256=digest(inventory_path),
                              route_oracle_script_sha256=digest(ROOT / "tools/event_corpus_manifest.py"))
@@ -129,7 +144,7 @@ def validate_event_manifest(manifest_path: Path, receipt_path: Path,
     manifest = json.loads(manifest_path.read_text())
     need(manifest == expected, "event corpus manifest differs from source-first oracle")
     need(manifest.get("schema") == "mvp-incoming-event-corpus-v1" and
-         manifest["event"].get("policy_sha256") == MANIFEST_SHA256,
+         manifest["event"].get("policy_sha256") == baseline_sha256,
          "invalid event corpus contract")
     return manifest
 
@@ -163,6 +178,10 @@ def validate_default_branch_manifest(manifest_path: Path, previous_path: Path,
                                      identity_path: Path, inventory_path: Path,
                                      source_checkout: Path,
                                      control_checkout: Path) -> tuple[dict, bytes]:
+    identity_raw, identity = branch_manifest.read_small(identity_path)
+    repository = identity.get("repository", "").removeprefix("openwrt/")
+    _policy_path, _policy_raw, policy, policy_sha256 = policy_for(repository)
+    validate_manifest(policy)
     manifest_raw, actual = branch_manifest.read_small(manifest_path)
     expected = branch_manifest.build(previous_path, current_path, gap_path,
                                      identity_path, inventory_path,
@@ -170,12 +189,13 @@ def validate_default_branch_manifest(manifest_path: Path, previous_path: Path,
     need(actual == expected, 'default-branch manifest differs from fresh linked oracle')
     need(actual.get('schema') == 'mvp-default-branch-commit-corpus-v1' and
          actual.get('status') == 'source_first_default_branch_oracle_only' and
-         len(actual['selected']) == 128 and len(actual['excluded']) == 13 and
+         len(actual['selected']) == len(policy['selected']) and
+         len(actual['excluded']) == len(policy['excluded']) and
          actual['event'].get('kind') == 'default_branch_commit' and
          actual['event'].get('source_role') == 'incoming_default_branch_first_parent' and
          actual['event'].get('base_commit') == actual['event'].get('first_parent_commit') and
          'pr_number' not in actual['event'] and
-         actual['event'].get('policy_sha256') == branch_manifest.POLICY_SHA256,
+         actual['event'].get('policy_sha256') == policy_sha256,
          'default-branch corpus contract differs')
     return actual, manifest_raw
 

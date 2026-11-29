@@ -21,7 +21,7 @@ class DefaultBranchManifestTests(unittest.TestCase):
         self.source.mkdir()
         self.control.mkdir()
         self.previous_sha, self.current_sha = 'a' * 64, 'b' * 64
-        self.policy = {'pins': {'openwrt': 'd' * 40}}
+        self.policy = {'schema': 'mvp-bounded-corpus-v0.6', 'pins': {'openwrt': 'd' * 40}}
         self.identity = {
             'schema': 'default-branch-event-identity-v1',
             'status': 'identities_resolved_only', 'repository': 'openwrt/openwrt',
@@ -50,6 +50,7 @@ class DefaultBranchManifestTests(unittest.TestCase):
             self.paths['inventory'].write_text(json.dumps(inventory))
         with patch.object(branch, 'POLICY', self.paths['policy']), \
              patch.object(branch, 'POLICY_SHA256', branch.digest(self.paths['policy'])), \
+             patch.object(branch, 'policy_for', return_value=(self.paths['policy'], self.paths['policy'].read_bytes(), self.policy, branch.digest(self.paths['policy']))), \
              patch.object(branch.poll, 'verify_checkpoint_decisions',
                           return_value=({}, self.current_sha, [], self.previous_sha, None)), \
              patch.object(branch.poll, 'load_checkpoint',
