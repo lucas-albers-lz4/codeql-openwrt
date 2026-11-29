@@ -53,8 +53,8 @@ commit response and 32 MiB/100,000 entries for a recursive tree response.
 Each response must be complete; the commit SHA/tree relation is checked, every
 listed Git tree object (including empty trees) is reconstructed and hashed,
 and all non-tree path/mode/type/object-ID tuples are compared. The frozen
-recipe-path policy is then applied to the resulting delta. A nonempty
-relevant recipe delta requires review. The API delta itself does not fetch
+recipe-path policy is then applied to the resulting delta. The five exact
+OpenWrt old/new mode, type and blob transitions in the [recipe review](openwrt-273-recipe-review.md) are admitted; any other relevant recipe delta requires review. The API delta itself does not fetch
 source blob contents or prove build effects or installed package bytes.
 
 GitHub API authentication uses `GH_TOKEN`, `GITHUB_TOKEN`, or `gh auth token`

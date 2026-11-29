@@ -13,7 +13,7 @@ fails closed before extraction. A changed Makefile, Config.in, Kconfig or `.mk`
 input under a selected owner's root (or a shared `include/` build file) also
 requires review, comparing the frozen policy's repository pin to the event
 head so a recipe change already present at the PR base is still detected.
-This bounded rule does not prove all possible build-system
+Five exact OpenWrt tree-entry transitions have a separate [source review](openwrt-273-recipe-review.md); only those exact old and new mode, type and blob identities are admitted, while later drift still fails closed. This bounded rule does not prove all possible build-system
 effects absent.
 
 The output records the upstream PR number, base and head commits, their trees,

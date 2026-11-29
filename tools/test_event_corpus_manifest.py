@@ -165,6 +165,53 @@ class EventCorpusManifestTests(unittest.TestCase):
         with self.assertRaisesRegex(SelectorError, "reviewed recipe/config input changed"):
             build(self.policy, self.receipt, self.inventory, self.repo)
 
+    def test_exact_reviewed_recipe_transitions_and_fail_closed_controls(self):
+        policy = json.loads(json.dumps(self.policy))
+        policy["pins"]["openwrt"] = generator.OPENWRT_RECIPE_BASE
+        pairs = generator.OPENWRT_REVIEWED_RECIPE_BLOBS
+        paths = list(pairs)
+        base = {p: ("100644", "blob", pair[0]) for p, pair in pairs.items()}
+        head = {p: ("100644", "blob", pair[1]) for p, pair in pairs.items()}
+        # Include the three selected-owner roots so all five paths qualify.
+        for owner in ("package/base-files", "package/boot/uboot-tools", "package/network/services/hostapd"):
+            policy["selected"].append({"repo": "openwrt", "source_path": owner + "/files/a.uc"})
+        rejected, reviewed = generator.unreviewed_recipe_changes(policy, "openwrt", paths, base, head)
+        self.assertEqual(rejected, [])
+        self.assertEqual(reviewed, sorted(paths))
+        for path in paths:
+            for mutation in (("100755", "blob", pairs[path][1]),
+                             ("100644", "blob", "0" * 40), None):
+                changed = dict(head)
+                changed[path] = mutation
+                rejected, _ = generator.unreviewed_recipe_changes(policy, "openwrt", paths, base, changed)
+                self.assertEqual(rejected, [path])
+        extra = "include/new.mk"
+        rejected, _ = generator.unreviewed_recipe_changes(policy, "openwrt", paths + [extra], base, head)
+        self.assertEqual(rejected, [extra])
+        policy["pins"]["openwrt"] = "0" * 40
+        rejected, reviewed = generator.unreviewed_recipe_changes(policy, "openwrt", paths, base, head)
+        self.assertEqual(rejected, sorted(paths))
+        self.assertEqual(reviewed, [])
+
+    def test_build_checks_full_tree_entries_and_records_reviewed_transition(self):
+        path = "include/rust-values.mk"
+        old = ("100644", "blob", "7493c0d9e8e66d712212fbaae6631d7773012305")
+        new = ("100644", "blob", "dbd015a3df192efcc3216ba5d85f3bd0153c55b2")
+        with patch.object(generator, "OPENWRT_RECIPE_BASE", self.base):
+            def run(base, head):
+                with patch.object(generator, "git_tree_entries", side_effect=[base, head]):
+                    return build(self.policy, self.receipt, self.inventory, self.repo)
+            result = run({path: old}, {path: new})
+            self.assertEqual(result["event"]["reviewed_recipe_transitions"], [path])
+            for before, after in [(("100755", "blob", old[2]), new),
+                                  (old, ("160000", "commit", new[2])),
+                                  (old, ("100644", "blob", "0" * 40)),
+                                  (old, None)]:
+                with self.assertRaisesRegex(SelectorError, "reviewed recipe/config input changed"):
+                    run({path: before}, {path: after})
+            with self.assertRaisesRegex(SelectorError, "include/new.mk"):
+                run({path: old}, {path: new, "include/new.mk": ("100644", "blob", "1" * 40)})
+
     def test_recipe_rename_exposes_old_and_new_paths(self):
         self.put("package/example/Makefile", b"# owner recipe\n")
         self.commit()

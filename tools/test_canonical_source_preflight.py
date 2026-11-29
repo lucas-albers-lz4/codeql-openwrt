@@ -294,6 +294,38 @@ class CanonicalSourcePreflightTests(unittest.TestCase):
                         base_commit, head_commit, api_dir=api_dir, token="t" * 32,
                         policy=self.policy, direct_git_fetch=wrong_tree, home=home, tmp=tmp)
 
+    def test_tree_pair_applies_reviewed_exact_entries_and_rejects_drift(self):
+        path = "include/rust-values.mk"
+        old = ("100644", "blob", "7493c0d9e8e66d712212fbaae6631d7773012305")
+        new = ("100644", "blob", "dbd015a3df192efcc3216ba5d85f3bd0153c55b2")
+        base_commit, head_commit = preflight.POLICY_BASE_COMMIT, "a" * 40
+        base_tree, head_tree = preflight.POLICY_BASE_TREE, "b" * 40
+        documents = [{"sha": base_commit, "tree": {"sha": base_tree}}, {},
+                     {"sha": head_commit, "tree": {"sha": head_tree}}, {}]
+        def run(base, head):
+            replies = iter(documents)
+            def fake_get(url, token, *, limit, home, tmp):
+                raw = json.dumps(next(replies)).encode()
+                return raw, {"url": url, "status": 200}
+            with tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                with mock.patch.object(preflight, "_api_get", side_effect=fake_get), \
+                     mock.patch.object(preflight, "_checked_tree_document", side_effect=[(base, 1), (head, 1)]):
+                    return preflight._canonical_tree_pair(
+                        base_commit, head_commit, api_dir=root, token="t",
+                        policy=self.policy, direct_git_fetch={}, home=root, tmp=root)[0]
+        result = run({path: old}, {path: new})
+        self.assertEqual(result["status"], "canonical_api_tree_delta_verified")
+        self.assertEqual(result["reviewed_recipe_transitions"], [path])
+        self.assertEqual(result["relevant_recipe_changes"], [path])
+        self.assertEqual(result["unreviewed_recipe_changes"], [])
+        for before, after in [(("100755", "blob", old[2]), new),
+                              (old, ("160000", "commit", new[2])),
+                              (old, ("100644", "blob", "0" * 40)), (old, None)]:
+            self.assertEqual(run({path: before}, {path: after})["unreviewed_recipe_changes"], [path])
+        self.assertEqual(run({path: old}, {path: new, "include/new.mk":
+            ("100644", "blob", "1" * 40)})["unreviewed_recipe_changes"], ["include/new.mk"])
+
     def test_offline_run_wiring_keeps_source_verifier_partial_separate_from_fetch(self):
         work_layout = tempfile.TemporaryDirectory(prefix="preflight-work-layout-")
         self.addCleanup(work_layout.cleanup)

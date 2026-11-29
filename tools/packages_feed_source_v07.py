@@ -17,7 +17,7 @@ import subprocess
 import sys
 from typing import Any
 
-from tools import event_corpus_manifest as route_oracle
+from tools import v07_frozen_event_corpus_manifest as route_oracle
 from tools import full_tree_candidates as candidates
 
 
@@ -466,7 +466,7 @@ def load_policy() -> tuple[dict[str, Any], bytes, dict[str, Any]]:
         "release_equivalence_verified": False,
     }
     need(policy.get("route_expectation_basis") == expected_route_basis and
-         sha256((ROOT / "tools/event_corpus_manifest.py").read_bytes()) == ROUTE_ORACLE_SHA256,
+         sha256(Path(route_oracle.__file__).read_bytes()) == ROUTE_ORACLE_SHA256,
          "v0.7 source route oracle basis differs")
     return policy, policy_raw, json.loads(baseline_raw)
 
