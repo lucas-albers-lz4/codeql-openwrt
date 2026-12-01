@@ -135,6 +135,19 @@ class ArchivedEnvelopeTests(SetblockFixture, unittest.TestCase):
         with patch('sys.platform', 'linux'), patch('policy.oracle.evaluate_call', side_effect=OSError('unavailable')):
             with self.assertRaisesRegex(ResolutionError, 'evidence byte identity'): self.assess()
 
+    def test_session_acl_first_libc_failure_is_unknown(self):
+        from unittest.mock import patch
+        # On Linux the first fnmatch may occur in session_acls, before evaluate_call.
+        # Force that real path independently of any prior cached libc handle.
+        with patch('sys.platform', 'linux'), patch('policy.oracle._LIBC', None), \
+             patch('policy.oracle._libc', side_effect=OSError('libc unavailable')) as load:
+            result = self.assess()['claim']
+            self.assertTrue(load.called)
+            self.assertEqual((result['gate'], result['modeled_gate'], result['policy']['status']),
+                             ('unknown', 'unknown', 'unassessed'))
+            with self.assertRaisesRegex(OSError, 'libc unavailable'):
+                self.run_adapter()
+
     def test_api_and_cli_read_only(self):
         import subprocess
         import tempfile

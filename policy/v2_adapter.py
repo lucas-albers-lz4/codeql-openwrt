@@ -401,9 +401,9 @@ def assess_setblock(*, selection, envelope_raw, policy_raw, corpus_raw, profile_
             for scope_name, scope_value in body.get(perm, {}).items():
                 entries.extend(oracle._iter_scope_grants(group, perm, scope_name, scope_value, 'luci-mod-system.json'))
     login = logins['luci-mod-system-mounts']
-    session = oracle.Session(session_class='luci-mod-system-mounts', sid=oracle.MOUNTS_FIXTURE_SID,
-                             login=login, acls=oracle.session_acls(login, entries))
     try:
+        session = oracle.Session(session_class='luci-mod-system-mounts', sid=oracle.MOUNTS_FIXTURE_SID,
+                                 login=login, acls=oracle.session_acls(login, entries))
         evaluated = oracle.evaluate_call(session_class='luci-mod-system-mounts', sid=oracle.MOUNTS_FIXTURE_SID,
                                          object='luci', function='setBlockDetect', data={}, no_ubusauth=0,
                                          sessions={oracle.MOUNTS_FIXTURE_SID: session}, object_exists=True)
