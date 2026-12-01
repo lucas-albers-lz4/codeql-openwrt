@@ -119,6 +119,10 @@ OPENWRT_REVIEWED_RECIPE_BLOBS = {
     "package/boot/uboot-tools/Makefile": ("0219fc25f28806e9fa8968c876f49e441ba5c695", "11d8064dc271a9fc76401fed0b2bda6503e31d98"),
     "package/network/services/hostapd/Makefile": ("b54dfa99b80c5ec1dda48d44c9be54734829a914", "827f6c2ca053bca3f9094211ba055633fb7343c6"),
 }
+LUCI_RECIPE_BASE = "2969beb51d64bef71ac17351c8393c099f37082c"
+LUCI_REVIEWED_RECIPE_BLOBS = {
+    "applications/luci-app-sfp-info/Makefile": ("11af235c616c603a3a02a5968d88ee715f9234af", "b056e6c1dc55ffb59c7b9bf3dd9435f73c553481"),
+}
 
 
 def unreviewed_recipe_changes(policy: dict, repo: str, paths: list[str],
@@ -129,6 +133,11 @@ def unreviewed_recipe_changes(policy: dict, repo: str, paths: list[str],
     if repo == "openwrt" and policy.get("pins", {}).get(repo) == OPENWRT_RECIPE_BASE:
         for path in relevant:
             pair = OPENWRT_REVIEWED_RECIPE_BLOBS.get(path)
+            if pair and base_entries.get(path) == ("100644", "blob", pair[0]) and head_entries.get(path) == ("100644", "blob", pair[1]):
+                reviewed.append(path)
+    if repo == "luci" and policy.get("pins", {}).get(repo) == LUCI_RECIPE_BASE:
+        for path in relevant:
+            pair = LUCI_REVIEWED_RECIPE_BLOBS.get(path)
             if pair and base_entries.get(path) == ("100644", "blob", pair[0]) and head_entries.get(path) == ("100644", "blob", pair[1]):
                 reviewed.append(path)
     return [path for path in relevant if path not in reviewed], reviewed

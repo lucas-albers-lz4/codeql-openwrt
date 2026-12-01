@@ -204,6 +204,41 @@ class EventCorpusManifestTests(unittest.TestCase):
         self.assertEqual(rejected, sorted(paths))
         self.assertEqual(reviewed, [])
 
+    def test_luci_sfp_recipe_transition_requires_exact_policy_and_entries(self):
+        path = "applications/luci-app-sfp-info/Makefile"
+        old = "11af235c616c603a3a02a5968d88ee715f9234af"
+        new = "b056e6c1dc55ffb59c7b9bf3dd9435f73c553481"
+        self.assertEqual(generator.LUCI_REVIEWED_RECIPE_BLOBS, {path: (old, new)})
+        policy = {
+            "pins": {"luci": generator.LUCI_RECIPE_BASE},
+            "selected": [{"repo": "luci", "source_path":
+                          "applications/luci-app-sfp-info/root/usr/share/rpcd/ucode/sfp-info.uc"}],
+        }
+        base = {path: ("100644", "blob", old)}
+        head = {path: ("100644", "blob", new)}
+        self.assertEqual(
+            generator.unreviewed_recipe_changes(policy, "luci", [path], base, head),
+            ([], [path]))
+        for changed in (
+            ("100755", "blob", new),
+            ("100644", "blob", "0" * 40),
+            ("160000", "commit", new),
+            None,
+        ):
+            self.assertEqual(
+                generator.unreviewed_recipe_changes(policy, "luci", [path], base,
+                                                    {path: changed}),
+                ([path], []))
+        wrong_pin = {**policy, "pins": {"luci": "0" * 40}}
+        self.assertEqual(
+            generator.unreviewed_recipe_changes(wrong_pin, "luci", [path], base, head),
+            ([path], []))
+        self.assertEqual(
+            generator.unreviewed_recipe_changes(
+                policy, "luci", [path, "applications/luci-app-sfp-info/new.mk"],
+                base, head),
+            (["applications/luci-app-sfp-info/new.mk"], [path]))
+
     def test_build_checks_full_tree_entries_and_records_reviewed_transition(self):
         # Independent expected entries: do not derive the oracle from the admission table.
         pairs = {
