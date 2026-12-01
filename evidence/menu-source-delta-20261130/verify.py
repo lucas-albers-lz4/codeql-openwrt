@@ -4,6 +4,7 @@ import argparse
 from collections import Counter
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import subprocess
@@ -30,7 +31,13 @@ def strict_json(raw):
         return result
     def constant(value):
         raise ValueError('nonfinite JSON constant: ' + value)
-    return json.loads(raw, object_pairs_hook=pairs, parse_constant=constant)
+    def finite_float(value):
+        result = float(value)
+        if not math.isfinite(result):
+            raise ValueError('nonfinite JSON number: ' + value)
+        return result
+    return json.loads(raw, object_pairs_hook=pairs, parse_constant=constant,
+                      parse_float=finite_float)
 
 
 def canonical(value):

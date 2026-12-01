@@ -69,6 +69,9 @@ class VerificationTests(unittest.TestCase):
         for constant in (b'NaN', b'Infinity', b'-Infinity'):
             with self.assertRaisesRegex(ValueError, 'nonfinite JSON constant'):
                 v.strict_json(b'{"x": ' + constant + b'}')
+        for raw in (b'{"extra": 1e999}', b'{"nested": [0, {"x": -1e999}]}'):
+            with self.assertRaisesRegex(ValueError, 'nonfinite JSON number'):
+                v.strict_json(raw)
         with self.assertRaises(json.JSONDecodeError):
             v.strict_json(b'{')
 
