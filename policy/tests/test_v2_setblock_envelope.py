@@ -14,6 +14,7 @@ class ArchivedEnvelopeTests(SetblockFixture, unittest.TestCase):
         from pathlib import Path
         self.policy = (Path(__file__).resolve().parents[2] / 'corpus/profiles/luci-ssl-25.12/expected-capabilities.json').read_bytes()
         self.context['policy'] = digest(self.policy)
+        self.envelope['context'] = copy.deepcopy(self.context)
         self.chosen = dict(self.selection, reference={'authority': 'openwrt-consumer:luci-ssl-25.12',
                                                       'id': 'luci-mod-system-mounts'},
                            verdict='intended_access')
@@ -114,6 +115,25 @@ class ArchivedEnvelopeTests(SetblockFixture, unittest.TestCase):
             result = self.assess()['claim']
         self.assertEqual((result['gate'], result['modeled_gate'], result['policy']['status']),
                          ('unknown', 'unknown', 'unassessed'))
+
+    def test_linux_evaluator_availability_failures_only(self):
+        from unittest.mock import patch
+        for error in (OSError('libc unavailable'), OSError(12, 'newlocale failed'),
+                      RuntimeError('C-locale fnmatch requires POSIX locale APIs')):
+            with self.subTest(error=error), patch('sys.platform', 'linux'), \
+                 patch('policy.oracle.evaluate_call', side_effect=error):
+                result = self.assess()['claim']
+                self.assertEqual((result['gate'], result['modeled_gate'], result['policy']['status']),
+                                 ('unknown', 'unknown', 'unassessed'))
+                self.assertIn('Linux libc evaluator unavailable', result['limits'])
+                with self.assertRaises(type(error)):
+                    self.run_adapter()
+        with patch('sys.platform', 'linux'), patch('policy.oracle.evaluate_call',
+                                                   side_effect=RuntimeError('unexpected evaluator defect')):
+            with self.assertRaisesRegex(RuntimeError, 'unexpected evaluator defect'): self.assess()
+        self.inputs['typed'] += b'changed'
+        with patch('sys.platform', 'linux'), patch('policy.oracle.evaluate_call', side_effect=OSError('unavailable')):
+            with self.assertRaisesRegex(ResolutionError, 'evidence byte identity'): self.assess()
 
     def test_api_and_cli_read_only(self):
         import subprocess

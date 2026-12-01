@@ -97,6 +97,8 @@ snapshot, and show that the interchange typed reader and setBlockDetect typed
 reader reject the v2 object directly. These checks do not establish behavior
 for every legacy importer or authorize publication.
 
+## Archived single-caller envelope
+
 The explicit `setblock-envelope` family accepts a single caller claim in a
 `archived-setblock-caller-assessment` version 2 envelope. Its independently
 supplied selection has `observation` and `claim` fields. The observation is
@@ -112,3 +114,8 @@ existing setBlock evaluator, not synthetic fixture gate or effect assertions.
 The selection, policy, corpus, profile and evidence remain explicit CLI files,
 as with `setblock`; API callers use `assess_setblock_envelope`. This boundary
 makes no installed-device or runtime claim and does not change v1 readers.
+
+If the Linux libc evaluator cannot load or its locale APIs are unavailable, the
+envelope reports an unknown gate and an unassessed judgment. Evidence and
+contract validation errors remain errors. The existing `setblock` entry point
+retains its previous error behavior.

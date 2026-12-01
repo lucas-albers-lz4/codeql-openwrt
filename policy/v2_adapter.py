@@ -314,7 +314,8 @@ def _project_real_policy(raw, scope, pairs):
         raise ResolutionError('unsupported selected registry definition')
     return {_REAL_AUTHORITY: [{'id': 'luci-mod-system-mounts', 'scope': scope, 'pairs': pairs}]}
 
-def assess_setblock(*, selection, envelope_raw, policy_raw, corpus_raw, profile_raw, inputs):
+def assess_setblock(*, selection, envelope_raw, policy_raw, corpus_raw, profile_raw, inputs,
+                    _evaluator_unavailable_unknown=False):
     """Assess the historical observation against the selected bounded policy.
 
     ``inputs`` maps the names in ``_REAL_INPUTS`` to their raw bytes. Missing
@@ -402,9 +403,23 @@ def assess_setblock(*, selection, envelope_raw, policy_raw, corpus_raw, profile_
     login = logins['luci-mod-system-mounts']
     session = oracle.Session(session_class='luci-mod-system-mounts', sid=oracle.MOUNTS_FIXTURE_SID,
                              login=login, acls=oracle.session_acls(login, entries))
-    evaluated = oracle.evaluate_call(session_class='luci-mod-system-mounts', sid=oracle.MOUNTS_FIXTURE_SID,
-                                     object='luci', function='setBlockDetect', data={}, no_ubusauth=0,
-                                     sessions={oracle.MOUNTS_FIXTURE_SID: session}, object_exists=True)
+    try:
+        evaluated = oracle.evaluate_call(session_class='luci-mod-system-mounts', sid=oracle.MOUNTS_FIXTURE_SID,
+                                         object='luci', function='setBlockDetect', data={}, no_ubusauth=0,
+                                         sessions={oracle.MOUNTS_FIXTURE_SID: session}, object_exists=True)
+    except (OSError, RuntimeError) as exc:
+        # Only the new envelope opts into unavailable evaluator handling. The
+        # evaluator's OS errors arise from libc loading or locale operations;
+        # do not absorb unrelated RuntimeError instances.
+        if (not _evaluator_unavailable_unknown or
+                (isinstance(exc, RuntimeError) and str(exc) not in {
+                    'C-locale fnmatch requires Linux glibc or musl',
+                    'C-locale fnmatch requires POSIX locale APIs'})):
+            raise
+        result['limits'].append('Linux libc evaluator unavailable')
+        if policy['status'] == 'matched':
+            result['policy'] = {'status': 'unassessed'}
+        return result
     if (evaluated.outcome == 'allow' and evaluated.matched is not None
             and evaluated.matched.group == 'luci-mod-system-mounts'
             and evaluated.matched.perm == 'write' and evaluated.matched.object == 'luci'
@@ -472,7 +487,7 @@ def assess_setblock_envelope(*, selection, envelope_raw, policy_raw, corpus_raw,
                            'verdict': verdict}).encode('utf-8')
     common = dict(selection={k: chosen[k] for k in ('context', 'scope', 'pairs')},
                   policy_raw=policy_raw, corpus_raw=corpus_raw,
-                  profile_raw=profile_raw, inputs=inputs)
+                  profile_raw=profile_raw, inputs=inputs, _evaluator_unavailable_unknown=True)
     if chosen['reference'] is not None and claim['reference'] is None:
         assess_setblock(envelope_raw=adapter_envelope(chosen['reference'], chosen['verdict']), **common)
     result = assess_setblock(envelope_raw=adapter_envelope(claim['reference'], claim['verdict']), **common)
