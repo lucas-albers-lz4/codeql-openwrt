@@ -1,0 +1,2665 @@
+{
+  "changes": [
+    {
+      "disposition": "added",
+      "new_spec": {
+        "action": {
+          "path": "network/switch-vlan",
+          "type": "view"
+        },
+        "depends": {
+          "acl": [
+            "luci-mod-network-config"
+          ],
+          "uci": [
+            {
+              "network": {
+                "@device": {
+                  "name": "switch",
+                  "type": "bridge",
+                  "vlan_filtering": "1"
+                }
+              }
+            },
+            {
+              "network": {
+                "@bridge-vlan": {
+                  "device": "switch"
+                },
+                "@device": {
+                  "name": "switch",
+                  "type": "bridge"
+                }
+              }
+            },
+            {
+              "network": {
+                "@device": {
+                  "type": "bridge",
+                  "vlan_filtering": "1"
+                }
+              }
+            },
+            {
+              "network": {
+                "@bridge-vlan": true
+              }
+            }
+          ]
+        },
+        "order": 12,
+        "title": "Switch/VLAN config"
+      },
+      "old_spec": null,
+      "route": "admin/network/switch-vlan",
+      "source": "modules/luci-mod-network/root/usr/share/luci/menu.d/luci-mod-network.json"
+    },
+    {
+      "disposition": "changed",
+      "new_spec": {
+        "action": {
+          "path": "system/dropbear",
+          "type": "view"
+        },
+        "depends": {
+          "acl": [
+            "luci-mod-system-ssh"
+          ],
+          "fs": {
+            "/usr/sbin/dropbear": "executable"
+          }
+        },
+        "order": 5,
+        "title": "SSH Access"
+      },
+      "old_spec": {
+        "action": {
+          "path": "system/dropbear",
+          "type": "view"
+        },
+        "depends": {
+          "acl": [
+            "luci-mod-system-ssh"
+          ],
+          "fs": {
+            "/usr/sbin/dropbear": "executable"
+          }
+        },
+        "order": 2,
+        "title": "SSH Access"
+      },
+      "route": "admin/system/admin/dropbear",
+      "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json"
+    },
+    {
+      "disposition": "added",
+      "new_spec": {
+        "action": {
+          "path": "system/pwpolicy",
+          "type": "view"
+        },
+        "depends": {
+          "acl": [
+            "luci-mod-system-pwpolicy"
+          ]
+        },
+        "order": 2,
+        "title": "Password Policy"
+      },
+      "old_spec": null,
+      "route": "admin/system/admin/pwpolicy",
+      "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json"
+    },
+    {
+      "disposition": "changed",
+      "new_spec": {
+        "action": {
+          "path": "system/repokeys",
+          "type": "view"
+        },
+        "depends": {
+          "acl": [
+            "luci-mod-system-repokeys"
+          ]
+        },
+        "order": 8,
+        "title": "Repo Public Keys"
+      },
+      "old_spec": {
+        "action": {
+          "path": "system/repokeys",
+          "type": "view"
+        },
+        "depends": {
+          "acl": [
+            "luci-mod-system-repokeys"
+          ]
+        },
+        "order": 5,
+        "title": "Repo Public Keys"
+      },
+      "route": "admin/system/admin/repokeys",
+      "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json"
+    },
+    {
+      "disposition": "changed",
+      "new_spec": {
+        "action": {
+          "path": "system/sshkeys",
+          "type": "view"
+        },
+        "depends": {
+          "acl": [
+            "luci-mod-system-ssh"
+          ],
+          "fs": {
+            "/usr/sbin/dropbear": "executable"
+          }
+        },
+        "order": 6,
+        "title": "SSH-Keys"
+      },
+      "old_spec": {
+        "action": {
+          "path": "system/sshkeys",
+          "type": "view"
+        },
+        "depends": {
+          "acl": [
+            "luci-mod-system-ssh"
+          ],
+          "fs": {
+            "/usr/sbin/dropbear": "executable"
+          }
+        },
+        "order": 3,
+        "title": "SSH-Keys"
+      },
+      "route": "admin/system/admin/sshkeys",
+      "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json"
+    },
+    {
+      "disposition": "changed",
+      "new_spec": {
+        "action": {
+          "path": "system/uhttpd",
+          "type": "view"
+        },
+        "depends": {
+          "acl": [
+            "luci-mod-system-uhttpd"
+          ],
+          "fs": {
+            "/usr/sbin/uhttpd": "executable"
+          }
+        },
+        "order": 7,
+        "title": "HTTP(S) Access"
+      },
+      "old_spec": {
+        "action": {
+          "path": "system/uhttpd",
+          "type": "view"
+        },
+        "depends": {
+          "acl": [
+            "luci-mod-system-uhttpd"
+          ],
+          "fs": {
+            "/usr/sbin/uhttpd": "executable"
+          }
+        },
+        "order": 4,
+        "title": "HTTP(S) Access"
+      },
+      "route": "admin/system/admin/uhttpd",
+      "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json"
+    },
+    {
+      "disposition": "added",
+      "new_spec": {
+        "action": {
+          "path": "system/plugins",
+          "type": "view"
+        },
+        "depends": {
+          "acl": [
+            "luci-mod-system-plugins"
+          ]
+        },
+        "order": 4,
+        "title": "Plugins"
+      },
+      "old_spec": null,
+      "route": "admin/system/plugins",
+      "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json"
+    }
+  ],
+  "consumer_revision": "5c1cc3610ab4076509e382b07117f409e454d299",
+  "old_report_rows_reconciled": 60,
+  "report_kind": "menu_route_source_inventory",
+  "report_version": 1,
+  "scope": "exact six historical source paths; not newer profile admission",
+  "versions": {
+    "688b22fbc420365fe9d24d87db1767d83b49a257": {
+      "declarations": [
+        {
+          "json_pointer": "/admin~1network~1firewall",
+          "route": "admin/network/firewall",
+          "source": "applications/luci-app-firewall/root/usr/share/luci/menu.d/luci-app-firewall.json",
+          "source_blob": "f024dcfe2537366a5ea9bd418a581ac526b110f3",
+          "spec": {
+            "action": {
+              "path": "admin/network/firewall/zones",
+              "type": "alias"
+            },
+            "depends": {
+              "acl": [
+                "luci-app-firewall"
+              ],
+              "fs": {
+                "/sbin/fw3": "executable"
+              },
+              "uci": {
+                "firewall": true
+              }
+            },
+            "order": 60,
+            "title": "Firewall"
+          }
+        },
+        {
+          "json_pointer": "/admin~1network~1firewall~1custom",
+          "route": "admin/network/firewall/custom",
+          "source": "applications/luci-app-firewall/root/usr/share/luci/menu.d/luci-app-firewall.json",
+          "source_blob": "f024dcfe2537366a5ea9bd418a581ac526b110f3",
+          "spec": {
+            "action": {
+              "path": "firewall/custom",
+              "type": "view"
+            },
+            "depends": {
+              "fs": {
+                "/usr/share/fw3/helpers.conf": "file"
+              }
+            },
+            "order": 50,
+            "title": "Custom Rules"
+          }
+        },
+        {
+          "json_pointer": "/admin~1network~1firewall~1forwards",
+          "route": "admin/network/firewall/forwards",
+          "source": "applications/luci-app-firewall/root/usr/share/luci/menu.d/luci-app-firewall.json",
+          "source_blob": "f024dcfe2537366a5ea9bd418a581ac526b110f3",
+          "spec": {
+            "action": {
+              "path": "firewall/forwards",
+              "type": "view"
+            },
+            "order": 20,
+            "title": "Port Forwards"
+          }
+        },
+        {
+          "json_pointer": "/admin~1network~1firewall~1ipsets",
+          "route": "admin/network/firewall/ipsets",
+          "source": "applications/luci-app-firewall/root/usr/share/luci/menu.d/luci-app-firewall.json",
+          "source_blob": "f024dcfe2537366a5ea9bd418a581ac526b110f3",
+          "spec": {
+            "action": {
+              "path": "firewall/ipsets",
+              "type": "view"
+            },
+            "order": 45,
+            "title": "IP Sets"
+          }
+        },
+        {
+          "json_pointer": "/admin~1network~1firewall~1rules",
+          "route": "admin/network/firewall/rules",
+          "source": "applications/luci-app-firewall/root/usr/share/luci/menu.d/luci-app-firewall.json",
+          "source_blob": "f024dcfe2537366a5ea9bd418a581ac526b110f3",
+          "spec": {
+            "action": {
+              "path": "firewall/rules",
+              "type": "view"
+            },
+            "order": 30,
+            "title": "Traffic Rules"
+          }
+        },
+        {
+          "json_pointer": "/admin~1network~1firewall~1snats",
+          "route": "admin/network/firewall/snats",
+          "source": "applications/luci-app-firewall/root/usr/share/luci/menu.d/luci-app-firewall.json",
+          "source_blob": "f024dcfe2537366a5ea9bd418a581ac526b110f3",
+          "spec": {
+            "action": {
+              "path": "firewall/snats",
+              "type": "view"
+            },
+            "order": 40,
+            "title": "NAT Rules"
+          }
+        },
+        {
+          "json_pointer": "/admin~1network~1firewall~1zones",
+          "route": "admin/network/firewall/zones",
+          "source": "applications/luci-app-firewall/root/usr/share/luci/menu.d/luci-app-firewall.json",
+          "source_blob": "f024dcfe2537366a5ea9bd418a581ac526b110f3",
+          "spec": {
+            "action": {
+              "path": "firewall/zones",
+              "type": "view"
+            },
+            "order": 10,
+            "title": "General Settings"
+          }
+        },
+        {
+          "json_pointer": "/admin~1system~1package-manager",
+          "route": "admin/system/package-manager",
+          "source": "applications/luci-app-package-manager/root/usr/share/luci/menu.d/luci-app-package-manager.json",
+          "source_blob": "c54688e22bf6a4bb17874d54f68b78d15e604b3c",
+          "spec": {
+            "action": {
+              "path": "package-manager",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-app-package-manager"
+              ]
+            },
+            "order": 30,
+            "title": "Software"
+          }
+        },
+        {
+          "json_pointer": "/admin",
+          "route": "admin",
+          "source": "modules/luci-base/root/usr/share/luci/menu.d/luci-base.json",
+          "source_blob": "e6deb1fddb924e97a8e748b1b788519842c05d09",
+          "spec": {
+            "action": {
+              "recurse": true,
+              "type": "firstchild"
+            },
+            "auth": {
+              "login": true,
+              "methods": [
+                "cookie:sysauth_https",
+                "cookie:sysauth_http"
+              ]
+            },
+            "order": 10,
+            "title": "Administration"
+          }
+        },
+        {
+          "json_pointer": "/admin~1logout",
+          "route": "admin/logout",
+          "source": "modules/luci-base/root/usr/share/luci/menu.d/luci-base.json",
+          "source_blob": "e6deb1fddb924e97a8e748b1b788519842c05d09",
+          "spec": {
+            "action": {
+              "function": "action_logout",
+              "module": "luci.controller.admin.index",
+              "type": "function"
+            },
+            "depends": {
+              "acl": [
+                "luci-base"
+              ]
+            },
+            "firstchild_ineligible": true,
+            "order": 999,
+            "title": "Log out"
+          }
+        },
+        {
+          "json_pointer": "/admin~1menu",
+          "route": "admin/menu",
+          "source": "modules/luci-base/root/usr/share/luci/menu.d/luci-base.json",
+          "source_blob": "e6deb1fddb924e97a8e748b1b788519842c05d09",
+          "spec": {
+            "action": {
+              "function": "action_menu",
+              "module": "luci.controller.admin.index",
+              "type": "function"
+            },
+            "auth": {}
+          }
+        },
+        {
+          "json_pointer": "/admin~1network",
+          "route": "admin/network",
+          "source": "modules/luci-base/root/usr/share/luci/menu.d/luci-base.json",
+          "source_blob": "e6deb1fddb924e97a8e748b1b788519842c05d09",
+          "spec": {
+            "action": {
+              "recurse": true,
+              "type": "firstchild"
+            },
+            "order": 50,
+            "title": "Network"
+          }
+        },
+        {
+          "json_pointer": "/admin~1services",
+          "route": "admin/services",
+          "source": "modules/luci-base/root/usr/share/luci/menu.d/luci-base.json",
+          "source_blob": "e6deb1fddb924e97a8e748b1b788519842c05d09",
+          "spec": {
+            "action": {
+              "recurse": true,
+              "type": "firstchild"
+            },
+            "order": 40,
+            "title": "Services"
+          }
+        },
+        {
+          "json_pointer": "/admin~1status",
+          "route": "admin/status",
+          "source": "modules/luci-base/root/usr/share/luci/menu.d/luci-base.json",
+          "source_blob": "e6deb1fddb924e97a8e748b1b788519842c05d09",
+          "spec": {
+            "action": {
+              "preferred": "overview",
+              "recurse": true,
+              "type": "firstchild"
+            },
+            "order": 10,
+            "title": "Status"
+          }
+        },
+        {
+          "json_pointer": "/admin~1system",
+          "route": "admin/system",
+          "source": "modules/luci-base/root/usr/share/luci/menu.d/luci-base.json",
+          "source_blob": "e6deb1fddb924e97a8e748b1b788519842c05d09",
+          "spec": {
+            "action": {
+              "preferred": "system",
+              "recurse": true,
+              "type": "firstchild"
+            },
+            "order": 20,
+            "title": "System"
+          }
+        },
+        {
+          "json_pointer": "/admin~1translations~1*",
+          "route": "admin/translations/*",
+          "source": "modules/luci-base/root/usr/share/luci/menu.d/luci-base.json",
+          "source_blob": "e6deb1fddb924e97a8e748b1b788519842c05d09",
+          "spec": {
+            "action": {
+              "function": "action_translations",
+              "module": "luci.controller.admin.index",
+              "type": "function"
+            },
+            "auth": {}
+          }
+        },
+        {
+          "json_pointer": "/admin~1ubus~1*",
+          "route": "admin/ubus/*",
+          "source": "modules/luci-base/root/usr/share/luci/menu.d/luci-base.json",
+          "source_blob": "e6deb1fddb924e97a8e748b1b788519842c05d09",
+          "spec": {
+            "action": {
+              "function": "action_ubus",
+              "module": "luci.controller.admin.index",
+              "type": "function"
+            },
+            "auth": {}
+          }
+        },
+        {
+          "json_pointer": "/admin~1uci",
+          "route": "admin/uci",
+          "source": "modules/luci-base/root/usr/share/luci/menu.d/luci-base.json",
+          "source_blob": "e6deb1fddb924e97a8e748b1b788519842c05d09",
+          "spec": {
+            "action": {
+              "type": "firstchild"
+            }
+          }
+        },
+        {
+          "json_pointer": "/admin~1uci~1apply_rollback",
+          "route": "admin/uci/apply_rollback",
+          "source": "modules/luci-base/root/usr/share/luci/menu.d/luci-base.json",
+          "source_blob": "e6deb1fddb924e97a8e748b1b788519842c05d09",
+          "spec": {
+            "action": {
+              "function": "action_apply_rollback",
+              "module": "luci.controller.admin.uci",
+              "post": true,
+              "type": "function"
+            },
+            "auth": {
+              "methods": [
+                "cookie:sysauth_https",
+                "cookie:sysauth_http"
+              ]
+            },
+            "cors": true
+          }
+        },
+        {
+          "json_pointer": "/admin~1uci~1apply_unchecked",
+          "route": "admin/uci/apply_unchecked",
+          "source": "modules/luci-base/root/usr/share/luci/menu.d/luci-base.json",
+          "source_blob": "e6deb1fddb924e97a8e748b1b788519842c05d09",
+          "spec": {
+            "action": {
+              "function": "action_apply_unchecked",
+              "module": "luci.controller.admin.uci",
+              "post": true,
+              "type": "function"
+            },
+            "auth": {
+              "methods": [
+                "cookie:sysauth_https",
+                "cookie:sysauth_http"
+              ]
+            },
+            "cors": true
+          }
+        },
+        {
+          "json_pointer": "/admin~1uci~1confirm",
+          "route": "admin/uci/confirm",
+          "source": "modules/luci-base/root/usr/share/luci/menu.d/luci-base.json",
+          "source_blob": "e6deb1fddb924e97a8e748b1b788519842c05d09",
+          "spec": {
+            "action": {
+              "function": "action_confirm",
+              "module": "luci.controller.admin.uci",
+              "type": "function"
+            },
+            "auth": {},
+            "cors": true
+          }
+        },
+        {
+          "json_pointer": "/admin~1uci~1revert",
+          "route": "admin/uci/revert",
+          "source": "modules/luci-base/root/usr/share/luci/menu.d/luci-base.json",
+          "source_blob": "e6deb1fddb924e97a8e748b1b788519842c05d09",
+          "spec": {
+            "action": {
+              "function": "action_revert",
+              "module": "luci.controller.admin.uci",
+              "post": true,
+              "type": "function"
+            }
+          }
+        },
+        {
+          "json_pointer": "/admin~1vpn",
+          "route": "admin/vpn",
+          "source": "modules/luci-base/root/usr/share/luci/menu.d/luci-base.json",
+          "source_blob": "e6deb1fddb924e97a8e748b1b788519842c05d09",
+          "spec": {
+            "action": {
+              "recurse": true,
+              "type": "firstchild"
+            },
+            "order": 70,
+            "title": "VPN"
+          }
+        },
+        {
+          "json_pointer": "/admin~1network~1dhcp",
+          "route": "admin/network/dhcp",
+          "source": "modules/luci-mod-network/root/usr/share/luci/menu.d/luci-mod-network.json",
+          "source_blob": "911a366a34394b26745ee09e9a080860398da3c9",
+          "spec": {
+            "action": {
+              "path": "network/dhcp",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-network-dhcp"
+              ],
+              "fs": [
+                {
+                  "/usr/sbin/odhcpd": "executable"
+                },
+                {
+                  "/usr/sbin/dnsmasq": "executable"
+                }
+              ],
+              "uci": {
+                "dhcp": true
+              }
+            },
+            "order": 40,
+            "title": "DHCP"
+          }
+        },
+        {
+          "json_pointer": "/admin~1network~1diagnostics",
+          "route": "admin/network/diagnostics",
+          "source": "modules/luci-mod-network/root/usr/share/luci/menu.d/luci-mod-network.json",
+          "source_blob": "911a366a34394b26745ee09e9a080860398da3c9",
+          "spec": {
+            "action": {
+              "path": "network/diagnostics",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-network-diagnostics"
+              ]
+            },
+            "order": 50,
+            "title": "Diagnostics"
+          }
+        },
+        {
+          "json_pointer": "/admin~1network~1dns",
+          "route": "admin/network/dns",
+          "source": "modules/luci-mod-network/root/usr/share/luci/menu.d/luci-mod-network.json",
+          "source_blob": "911a366a34394b26745ee09e9a080860398da3c9",
+          "spec": {
+            "action": {
+              "path": "network/dns",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-network-dns"
+              ],
+              "fs": {
+                "/usr/sbin/dnsmasq": "executable"
+              },
+              "uci": {
+                "dhcp": true
+              }
+            },
+            "order": 45,
+            "title": "DNS"
+          }
+        },
+        {
+          "json_pointer": "/admin~1network~1network",
+          "route": "admin/network/network",
+          "source": "modules/luci-mod-network/root/usr/share/luci/menu.d/luci-mod-network.json",
+          "source_blob": "911a366a34394b26745ee09e9a080860398da3c9",
+          "spec": {
+            "action": {
+              "path": "network/interfaces",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-network-config"
+              ]
+            },
+            "order": 10,
+            "title": "Interfaces"
+          }
+        },
+        {
+          "json_pointer": "/admin~1network~1remote_addr~1*",
+          "route": "admin/network/remote_addr/*",
+          "source": "modules/luci-mod-network/root/usr/share/luci/menu.d/luci-mod-network.json",
+          "source_blob": "911a366a34394b26745ee09e9a080860398da3c9",
+          "spec": {
+            "action": {
+              "function": "remote_addr",
+              "module": "luci.controller.admin.network",
+              "type": "call"
+            }
+          }
+        },
+        {
+          "json_pointer": "/admin~1network~1routes",
+          "route": "admin/network/routes",
+          "source": "modules/luci-mod-network/root/usr/share/luci/menu.d/luci-mod-network.json",
+          "source_blob": "911a366a34394b26745ee09e9a080860398da3c9",
+          "spec": {
+            "action": {
+              "path": "network/routes",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-network-config"
+              ]
+            },
+            "order": 30,
+            "title": "Routing"
+          }
+        },
+        {
+          "json_pointer": "/admin~1network~1switch",
+          "route": "admin/network/switch",
+          "source": "modules/luci-mod-network/root/usr/share/luci/menu.d/luci-mod-network.json",
+          "source_blob": "911a366a34394b26745ee09e9a080860398da3c9",
+          "spec": {
+            "action": {
+              "path": "network/switch",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-network-config"
+              ],
+              "fs": {
+                "/sbin/swconfig": "executable"
+              },
+              "uci": {
+                "network": {
+                  "@switch": true
+                }
+              }
+            },
+            "order": 20,
+            "title": "Switch"
+          }
+        },
+        {
+          "json_pointer": "/admin~1network~1switch-vlan",
+          "route": "admin/network/switch-vlan",
+          "source": "modules/luci-mod-network/root/usr/share/luci/menu.d/luci-mod-network.json",
+          "source_blob": "911a366a34394b26745ee09e9a080860398da3c9",
+          "spec": {
+            "action": {
+              "path": "network/switch-vlan",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-network-config"
+              ],
+              "uci": [
+                {
+                  "network": {
+                    "@device": {
+                      "name": "switch",
+                      "type": "bridge",
+                      "vlan_filtering": "1"
+                    }
+                  }
+                },
+                {
+                  "network": {
+                    "@bridge-vlan": {
+                      "device": "switch"
+                    },
+                    "@device": {
+                      "name": "switch",
+                      "type": "bridge"
+                    }
+                  }
+                },
+                {
+                  "network": {
+                    "@device": {
+                      "type": "bridge",
+                      "vlan_filtering": "1"
+                    }
+                  }
+                },
+                {
+                  "network": {
+                    "@bridge-vlan": true
+                  }
+                }
+              ]
+            },
+            "order": 12,
+            "title": "Switch/VLAN config"
+          }
+        },
+        {
+          "json_pointer": "/admin~1network~1wireless",
+          "route": "admin/network/wireless",
+          "source": "modules/luci-mod-network/root/usr/share/luci/menu.d/luci-mod-network.json",
+          "source_blob": "911a366a34394b26745ee09e9a080860398da3c9",
+          "spec": {
+            "action": {
+              "path": "network/wireless",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-network-config"
+              ],
+              "uci": {
+                "wireless": {
+                  "@wifi-device": true
+                }
+              }
+            },
+            "order": 15,
+            "title": "Wireless"
+          }
+        },
+        {
+          "json_pointer": "/admin~1status~1channel_analysis",
+          "route": "admin/status/channel_analysis",
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json",
+          "source_blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "spec": {
+            "action": {
+              "path": "status/channel_analysis",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-status-channel_analysis"
+              ],
+              "uci": {
+                "wireless": {
+                  "@wifi-device": true
+                }
+              }
+            },
+            "order": 7,
+            "title": "Channel Analysis"
+          }
+        },
+        {
+          "json_pointer": "/admin~1status~1iptables",
+          "route": "admin/status/iptables",
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json",
+          "source_blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "spec": {
+            "action": {
+              "path": "status/iptables",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-status-firewall"
+              ],
+              "fs": [
+                {
+                  "/usr/sbin/iptables": "executable",
+                  "/usr/sbin/nft": "absent"
+                },
+                {
+                  "/usr/sbin/ip6tables": "executable",
+                  "/usr/sbin/nft": "absent"
+                }
+              ]
+            },
+            "order": 3,
+            "title": "Firewall"
+          }
+        },
+        {
+          "json_pointer": "/admin~1status~1logs",
+          "route": "admin/status/logs",
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json",
+          "source_blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "spec": {
+            "action": {
+              "path": "admin/status/logs/syslog",
+              "type": "alias"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-status-logs"
+              ]
+            },
+            "order": 4,
+            "title": "System Log"
+          }
+        },
+        {
+          "json_pointer": "/admin~1status~1logs~1dmesg",
+          "route": "admin/status/logs/dmesg",
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json",
+          "source_blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "spec": {
+            "action": {
+              "path": "status/dmesg",
+              "type": "view"
+            },
+            "order": 2,
+            "title": "Kernel Log"
+          }
+        },
+        {
+          "json_pointer": "/admin~1status~1logs~1syslog",
+          "route": "admin/status/logs/syslog",
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json",
+          "source_blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "spec": {
+            "action": {
+              "path": "status/syslog",
+              "type": "view"
+            },
+            "order": 1,
+            "title": "System Log"
+          }
+        },
+        {
+          "json_pointer": "/admin~1status~1nftables",
+          "route": "admin/status/nftables",
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json",
+          "source_blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "spec": {
+            "action": {
+              "path": "status/nftables",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-status-firewall"
+              ],
+              "fs": {
+                "/usr/sbin/nft": "executable"
+              }
+            },
+            "order": 3,
+            "title": "Firewall"
+          }
+        },
+        {
+          "json_pointer": "/admin~1status~1nftables~1iptables",
+          "route": "admin/status/nftables/iptables",
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json",
+          "source_blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "spec": {
+            "action": {
+              "path": "status/iptables",
+              "type": "view"
+            }
+          }
+        },
+        {
+          "json_pointer": "/admin~1status~1overview",
+          "route": "admin/status/overview",
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json",
+          "source_blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "spec": {
+            "action": {
+              "path": "admin_status/index",
+              "type": "template"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-status-index"
+              ]
+            },
+            "order": 1,
+            "title": "Overview"
+          }
+        },
+        {
+          "json_pointer": "/admin~1status~1processes",
+          "route": "admin/status/processes",
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json",
+          "source_blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "spec": {
+            "action": {
+              "path": "status/processes",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-status-processes"
+              ]
+            },
+            "order": 6,
+            "title": "Processes"
+          }
+        },
+        {
+          "json_pointer": "/admin~1status~1realtime",
+          "route": "admin/status/realtime",
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json",
+          "source_blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "spec": {
+            "action": {
+              "path": "admin/status/realtime/load",
+              "type": "alias"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-status-realtime"
+              ]
+            },
+            "order": 7,
+            "title": "Realtime Graphs"
+          }
+        },
+        {
+          "json_pointer": "/admin~1status~1realtime~1bandwidth",
+          "route": "admin/status/realtime/bandwidth",
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json",
+          "source_blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "spec": {
+            "action": {
+              "path": "status/bandwidth",
+              "type": "view"
+            },
+            "order": 2,
+            "title": "Bandwidth"
+          }
+        },
+        {
+          "json_pointer": "/admin~1status~1realtime~1connections",
+          "route": "admin/status/realtime/connections",
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json",
+          "source_blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "spec": {
+            "action": {
+              "path": "status/connections",
+              "type": "view"
+            },
+            "order": 4,
+            "title": "Connections"
+          }
+        },
+        {
+          "json_pointer": "/admin~1status~1realtime~1load",
+          "route": "admin/status/realtime/load",
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json",
+          "source_blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "spec": {
+            "action": {
+              "path": "status/load",
+              "type": "view"
+            },
+            "order": 1,
+            "title": "Load"
+          }
+        },
+        {
+          "json_pointer": "/admin~1status~1realtime~1wireless",
+          "route": "admin/status/realtime/wireless",
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json",
+          "source_blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "spec": {
+            "action": {
+              "path": "status/wireless",
+              "type": "view"
+            },
+            "depends": {
+              "uci": {
+                "wireless": {
+                  "@wifi-device": true
+                }
+              }
+            },
+            "order": 3,
+            "title": "Wireless"
+          }
+        },
+        {
+          "json_pointer": "/admin~1status~1routes",
+          "route": "admin/status/routes",
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json",
+          "source_blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "spec": {
+            "action": {
+              "path": "status/routes",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-status-routes"
+              ],
+              "fs": [
+                {
+                  "/usr/libexec/ip-full": "absent",
+                  "/usr/libexec/ip-tiny": "absent"
+                }
+              ]
+            },
+            "order": 2,
+            "title": "Routing"
+          }
+        },
+        {
+          "json_pointer": "/admin~1status~1routesj",
+          "route": "admin/status/routesj",
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json",
+          "source_blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "spec": {
+            "action": {
+              "path": "status/routesj",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-status-routes-json"
+              ],
+              "fs": [
+                {
+                  "/usr/libexec/ip-tiny": "executable"
+                },
+                {
+                  "/usr/libexec/ip-full": "executable"
+                }
+              ]
+            },
+            "order": 2,
+            "title": "Routing"
+          }
+        },
+        {
+          "json_pointer": "/admin~1system~1admin",
+          "route": "admin/system/admin",
+          "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json",
+          "source_blob": "372c618be457ff7dd1f2865cafaf79756d57992b",
+          "spec": {
+            "action": {
+              "type": "firstchild"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-system-config",
+                "luci-mod-system-ssh"
+              ]
+            },
+            "order": 2,
+            "title": "Administration"
+          }
+        },
+        {
+          "json_pointer": "/admin~1system~1admin~1dropbear",
+          "route": "admin/system/admin/dropbear",
+          "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json",
+          "source_blob": "372c618be457ff7dd1f2865cafaf79756d57992b",
+          "spec": {
+            "action": {
+              "path": "system/dropbear",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-system-ssh"
+              ],
+              "fs": {
+                "/usr/sbin/dropbear": "executable"
+              }
+            },
+            "order": 5,
+            "title": "SSH Access"
+          }
+        },
+        {
+          "json_pointer": "/admin~1system~1admin~1password",
+          "route": "admin/system/admin/password",
+          "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json",
+          "source_blob": "372c618be457ff7dd1f2865cafaf79756d57992b",
+          "spec": {
+            "action": {
+              "path": "system/password",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-system-config"
+              ]
+            },
+            "order": 1,
+            "title": "Router Password"
+          }
+        },
+        {
+          "json_pointer": "/admin~1system~1admin~1pwpolicy",
+          "route": "admin/system/admin/pwpolicy",
+          "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json",
+          "source_blob": "372c618be457ff7dd1f2865cafaf79756d57992b",
+          "spec": {
+            "action": {
+              "path": "system/pwpolicy",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-system-pwpolicy"
+              ]
+            },
+            "order": 2,
+            "title": "Password Policy"
+          }
+        },
+        {
+          "json_pointer": "/admin~1system~1admin~1repokeys",
+          "route": "admin/system/admin/repokeys",
+          "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json",
+          "source_blob": "372c618be457ff7dd1f2865cafaf79756d57992b",
+          "spec": {
+            "action": {
+              "path": "system/repokeys",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-system-repokeys"
+              ]
+            },
+            "order": 8,
+            "title": "Repo Public Keys"
+          }
+        },
+        {
+          "json_pointer": "/admin~1system~1admin~1sshkeys",
+          "route": "admin/system/admin/sshkeys",
+          "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json",
+          "source_blob": "372c618be457ff7dd1f2865cafaf79756d57992b",
+          "spec": {
+            "action": {
+              "path": "system/sshkeys",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-system-ssh"
+              ],
+              "fs": {
+                "/usr/sbin/dropbear": "executable"
+              }
+            },
+            "order": 6,
+            "title": "SSH-Keys"
+          }
+        },
+        {
+          "json_pointer": "/admin~1system~1admin~1uhttpd",
+          "route": "admin/system/admin/uhttpd",
+          "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json",
+          "source_blob": "372c618be457ff7dd1f2865cafaf79756d57992b",
+          "spec": {
+            "action": {
+              "path": "system/uhttpd",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-system-uhttpd"
+              ],
+              "fs": {
+                "/usr/sbin/uhttpd": "executable"
+              }
+            },
+            "order": 7,
+            "title": "HTTP(S) Access"
+          }
+        },
+        {
+          "json_pointer": "/admin~1system~1crontab",
+          "route": "admin/system/crontab",
+          "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json",
+          "source_blob": "372c618be457ff7dd1f2865cafaf79756d57992b",
+          "spec": {
+            "action": {
+              "path": "system/crontab",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-system-cron"
+              ]
+            },
+            "order": 46,
+            "title": "Scheduled Tasks"
+          }
+        },
+        {
+          "json_pointer": "/admin~1system~1flash",
+          "route": "admin/system/flash",
+          "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json",
+          "source_blob": "372c618be457ff7dd1f2865cafaf79756d57992b",
+          "spec": {
+            "action": {
+              "path": "system/flash",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-system-flash"
+              ]
+            },
+            "order": 70,
+            "title": "Backup / Flash Firmware"
+          }
+        },
+        {
+          "json_pointer": "/admin~1system~1leds",
+          "route": "admin/system/leds",
+          "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json",
+          "source_blob": "372c618be457ff7dd1f2865cafaf79756d57992b",
+          "spec": {
+            "action": {
+              "path": "system/leds",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-system-config"
+              ],
+              "fs": {
+                "/sys/class/leds": "directory"
+              }
+            },
+            "order": 60,
+            "title": "LED Configuration"
+          }
+        },
+        {
+          "json_pointer": "/admin~1system~1mounts",
+          "route": "admin/system/mounts",
+          "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json",
+          "source_blob": "372c618be457ff7dd1f2865cafaf79756d57992b",
+          "spec": {
+            "action": {
+              "path": "system/mounts",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-system-mounts"
+              ],
+              "fs": {
+                "/sbin/block": "executable"
+              }
+            },
+            "order": 50,
+            "title": "Mount Points"
+          }
+        },
+        {
+          "json_pointer": "/admin~1system~1plugins",
+          "route": "admin/system/plugins",
+          "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json",
+          "source_blob": "372c618be457ff7dd1f2865cafaf79756d57992b",
+          "spec": {
+            "action": {
+              "path": "system/plugins",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-system-plugins"
+              ]
+            },
+            "order": 4,
+            "title": "Plugins"
+          }
+        },
+        {
+          "json_pointer": "/admin~1system~1reboot",
+          "route": "admin/system/reboot",
+          "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json",
+          "source_blob": "372c618be457ff7dd1f2865cafaf79756d57992b",
+          "spec": {
+            "action": {
+              "path": "system/reboot",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-system-reboot"
+              ]
+            },
+            "order": 90,
+            "title": "Reboot"
+          }
+        },
+        {
+          "json_pointer": "/admin~1system~1startup",
+          "route": "admin/system/startup",
+          "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json",
+          "source_blob": "372c618be457ff7dd1f2865cafaf79756d57992b",
+          "spec": {
+            "action": {
+              "path": "system/startup",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-system-init"
+              ]
+            },
+            "order": 45,
+            "title": "Startup"
+          }
+        },
+        {
+          "json_pointer": "/admin~1system~1system",
+          "route": "admin/system/system",
+          "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json",
+          "source_blob": "372c618be457ff7dd1f2865cafaf79756d57992b",
+          "spec": {
+            "action": {
+              "path": "system/system",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-system-config"
+              ]
+            },
+            "order": 1,
+            "title": "System"
+          }
+        }
+      ],
+      "duplicate_literal_routes": [],
+      "files": [
+        {
+          "blob": "f024dcfe2537366a5ea9bd418a581ac526b110f3",
+          "declaration_count": 7,
+          "sha256": "6af5ecc3f9243900a55cca5b8625656e3f8d6318b512121652617ab8d61bdd38",
+          "size": 1241,
+          "source": "applications/luci-app-firewall/root/usr/share/luci/menu.d/luci-app-firewall.json"
+        },
+        {
+          "blob": "c54688e22bf6a4bb17874d54f68b78d15e604b3c",
+          "declaration_count": 1,
+          "sha256": "d87f62c135949edd80f4e5ff5b76416132dedef6c8058260737d3a3b62135241",
+          "size": 207,
+          "source": "applications/luci-app-package-manager/root/usr/share/luci/menu.d/luci-app-package-manager.json"
+        },
+        {
+          "blob": "e6deb1fddb924e97a8e748b1b788519842c05d09",
+          "declaration_count": 15,
+          "sha256": "8490166253a477e5755c053d6eb76b025c3d6f89c0016b41b6d54de8e2237faa",
+          "size": 2557,
+          "source": "modules/luci-base/root/usr/share/luci/menu.d/luci-base.json"
+        },
+        {
+          "blob": "911a366a34394b26745ee09e9a080860398da3c9",
+          "declaration_count": 9,
+          "sha256": "a2ce214a03a236ab642de0fa6e2ba6d57833b4618466ac08357ef56936eb8e1a",
+          "size": 2435,
+          "source": "modules/luci-mod-network/root/usr/share/luci/menu.d/luci-mod-network.json"
+        },
+        {
+          "blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "declaration_count": 16,
+          "sha256": "93801ac0e9d9ee4573edcf352278d3d23b55604d412807d94f6dccd1d446ea21",
+          "size": 3323,
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json"
+        },
+        {
+          "blob": "372c618be457ff7dd1f2865cafaf79756d57992b",
+          "declaration_count": 15,
+          "sha256": "ece3a1b6c1bd217b58c58019ab4c3af63fb4c138bab93392fdf8132d282761a8",
+          "size": 3218,
+          "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json"
+        }
+      ]
+    },
+    "b2e0be4b46ec0fd43394c081fa7c50657af14011": {
+      "declarations": [
+        {
+          "json_pointer": "/admin~1network~1firewall",
+          "route": "admin/network/firewall",
+          "source": "applications/luci-app-firewall/root/usr/share/luci/menu.d/luci-app-firewall.json",
+          "source_blob": "f024dcfe2537366a5ea9bd418a581ac526b110f3",
+          "spec": {
+            "action": {
+              "path": "admin/network/firewall/zones",
+              "type": "alias"
+            },
+            "depends": {
+              "acl": [
+                "luci-app-firewall"
+              ],
+              "fs": {
+                "/sbin/fw3": "executable"
+              },
+              "uci": {
+                "firewall": true
+              }
+            },
+            "order": 60,
+            "title": "Firewall"
+          }
+        },
+        {
+          "json_pointer": "/admin~1network~1firewall~1custom",
+          "route": "admin/network/firewall/custom",
+          "source": "applications/luci-app-firewall/root/usr/share/luci/menu.d/luci-app-firewall.json",
+          "source_blob": "f024dcfe2537366a5ea9bd418a581ac526b110f3",
+          "spec": {
+            "action": {
+              "path": "firewall/custom",
+              "type": "view"
+            },
+            "depends": {
+              "fs": {
+                "/usr/share/fw3/helpers.conf": "file"
+              }
+            },
+            "order": 50,
+            "title": "Custom Rules"
+          }
+        },
+        {
+          "json_pointer": "/admin~1network~1firewall~1forwards",
+          "route": "admin/network/firewall/forwards",
+          "source": "applications/luci-app-firewall/root/usr/share/luci/menu.d/luci-app-firewall.json",
+          "source_blob": "f024dcfe2537366a5ea9bd418a581ac526b110f3",
+          "spec": {
+            "action": {
+              "path": "firewall/forwards",
+              "type": "view"
+            },
+            "order": 20,
+            "title": "Port Forwards"
+          }
+        },
+        {
+          "json_pointer": "/admin~1network~1firewall~1ipsets",
+          "route": "admin/network/firewall/ipsets",
+          "source": "applications/luci-app-firewall/root/usr/share/luci/menu.d/luci-app-firewall.json",
+          "source_blob": "f024dcfe2537366a5ea9bd418a581ac526b110f3",
+          "spec": {
+            "action": {
+              "path": "firewall/ipsets",
+              "type": "view"
+            },
+            "order": 45,
+            "title": "IP Sets"
+          }
+        },
+        {
+          "json_pointer": "/admin~1network~1firewall~1rules",
+          "route": "admin/network/firewall/rules",
+          "source": "applications/luci-app-firewall/root/usr/share/luci/menu.d/luci-app-firewall.json",
+          "source_blob": "f024dcfe2537366a5ea9bd418a581ac526b110f3",
+          "spec": {
+            "action": {
+              "path": "firewall/rules",
+              "type": "view"
+            },
+            "order": 30,
+            "title": "Traffic Rules"
+          }
+        },
+        {
+          "json_pointer": "/admin~1network~1firewall~1snats",
+          "route": "admin/network/firewall/snats",
+          "source": "applications/luci-app-firewall/root/usr/share/luci/menu.d/luci-app-firewall.json",
+          "source_blob": "f024dcfe2537366a5ea9bd418a581ac526b110f3",
+          "spec": {
+            "action": {
+              "path": "firewall/snats",
+              "type": "view"
+            },
+            "order": 40,
+            "title": "NAT Rules"
+          }
+        },
+        {
+          "json_pointer": "/admin~1network~1firewall~1zones",
+          "route": "admin/network/firewall/zones",
+          "source": "applications/luci-app-firewall/root/usr/share/luci/menu.d/luci-app-firewall.json",
+          "source_blob": "f024dcfe2537366a5ea9bd418a581ac526b110f3",
+          "spec": {
+            "action": {
+              "path": "firewall/zones",
+              "type": "view"
+            },
+            "order": 10,
+            "title": "General Settings"
+          }
+        },
+        {
+          "json_pointer": "/admin~1system~1package-manager",
+          "route": "admin/system/package-manager",
+          "source": "applications/luci-app-package-manager/root/usr/share/luci/menu.d/luci-app-package-manager.json",
+          "source_blob": "c54688e22bf6a4bb17874d54f68b78d15e604b3c",
+          "spec": {
+            "action": {
+              "path": "package-manager",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-app-package-manager"
+              ]
+            },
+            "order": 30,
+            "title": "Software"
+          }
+        },
+        {
+          "json_pointer": "/admin",
+          "route": "admin",
+          "source": "modules/luci-base/root/usr/share/luci/menu.d/luci-base.json",
+          "source_blob": "e6deb1fddb924e97a8e748b1b788519842c05d09",
+          "spec": {
+            "action": {
+              "recurse": true,
+              "type": "firstchild"
+            },
+            "auth": {
+              "login": true,
+              "methods": [
+                "cookie:sysauth_https",
+                "cookie:sysauth_http"
+              ]
+            },
+            "order": 10,
+            "title": "Administration"
+          }
+        },
+        {
+          "json_pointer": "/admin~1logout",
+          "route": "admin/logout",
+          "source": "modules/luci-base/root/usr/share/luci/menu.d/luci-base.json",
+          "source_blob": "e6deb1fddb924e97a8e748b1b788519842c05d09",
+          "spec": {
+            "action": {
+              "function": "action_logout",
+              "module": "luci.controller.admin.index",
+              "type": "function"
+            },
+            "depends": {
+              "acl": [
+                "luci-base"
+              ]
+            },
+            "firstchild_ineligible": true,
+            "order": 999,
+            "title": "Log out"
+          }
+        },
+        {
+          "json_pointer": "/admin~1menu",
+          "route": "admin/menu",
+          "source": "modules/luci-base/root/usr/share/luci/menu.d/luci-base.json",
+          "source_blob": "e6deb1fddb924e97a8e748b1b788519842c05d09",
+          "spec": {
+            "action": {
+              "function": "action_menu",
+              "module": "luci.controller.admin.index",
+              "type": "function"
+            },
+            "auth": {}
+          }
+        },
+        {
+          "json_pointer": "/admin~1network",
+          "route": "admin/network",
+          "source": "modules/luci-base/root/usr/share/luci/menu.d/luci-base.json",
+          "source_blob": "e6deb1fddb924e97a8e748b1b788519842c05d09",
+          "spec": {
+            "action": {
+              "recurse": true,
+              "type": "firstchild"
+            },
+            "order": 50,
+            "title": "Network"
+          }
+        },
+        {
+          "json_pointer": "/admin~1services",
+          "route": "admin/services",
+          "source": "modules/luci-base/root/usr/share/luci/menu.d/luci-base.json",
+          "source_blob": "e6deb1fddb924e97a8e748b1b788519842c05d09",
+          "spec": {
+            "action": {
+              "recurse": true,
+              "type": "firstchild"
+            },
+            "order": 40,
+            "title": "Services"
+          }
+        },
+        {
+          "json_pointer": "/admin~1status",
+          "route": "admin/status",
+          "source": "modules/luci-base/root/usr/share/luci/menu.d/luci-base.json",
+          "source_blob": "e6deb1fddb924e97a8e748b1b788519842c05d09",
+          "spec": {
+            "action": {
+              "preferred": "overview",
+              "recurse": true,
+              "type": "firstchild"
+            },
+            "order": 10,
+            "title": "Status"
+          }
+        },
+        {
+          "json_pointer": "/admin~1system",
+          "route": "admin/system",
+          "source": "modules/luci-base/root/usr/share/luci/menu.d/luci-base.json",
+          "source_blob": "e6deb1fddb924e97a8e748b1b788519842c05d09",
+          "spec": {
+            "action": {
+              "preferred": "system",
+              "recurse": true,
+              "type": "firstchild"
+            },
+            "order": 20,
+            "title": "System"
+          }
+        },
+        {
+          "json_pointer": "/admin~1translations~1*",
+          "route": "admin/translations/*",
+          "source": "modules/luci-base/root/usr/share/luci/menu.d/luci-base.json",
+          "source_blob": "e6deb1fddb924e97a8e748b1b788519842c05d09",
+          "spec": {
+            "action": {
+              "function": "action_translations",
+              "module": "luci.controller.admin.index",
+              "type": "function"
+            },
+            "auth": {}
+          }
+        },
+        {
+          "json_pointer": "/admin~1ubus~1*",
+          "route": "admin/ubus/*",
+          "source": "modules/luci-base/root/usr/share/luci/menu.d/luci-base.json",
+          "source_blob": "e6deb1fddb924e97a8e748b1b788519842c05d09",
+          "spec": {
+            "action": {
+              "function": "action_ubus",
+              "module": "luci.controller.admin.index",
+              "type": "function"
+            },
+            "auth": {}
+          }
+        },
+        {
+          "json_pointer": "/admin~1uci",
+          "route": "admin/uci",
+          "source": "modules/luci-base/root/usr/share/luci/menu.d/luci-base.json",
+          "source_blob": "e6deb1fddb924e97a8e748b1b788519842c05d09",
+          "spec": {
+            "action": {
+              "type": "firstchild"
+            }
+          }
+        },
+        {
+          "json_pointer": "/admin~1uci~1apply_rollback",
+          "route": "admin/uci/apply_rollback",
+          "source": "modules/luci-base/root/usr/share/luci/menu.d/luci-base.json",
+          "source_blob": "e6deb1fddb924e97a8e748b1b788519842c05d09",
+          "spec": {
+            "action": {
+              "function": "action_apply_rollback",
+              "module": "luci.controller.admin.uci",
+              "post": true,
+              "type": "function"
+            },
+            "auth": {
+              "methods": [
+                "cookie:sysauth_https",
+                "cookie:sysauth_http"
+              ]
+            },
+            "cors": true
+          }
+        },
+        {
+          "json_pointer": "/admin~1uci~1apply_unchecked",
+          "route": "admin/uci/apply_unchecked",
+          "source": "modules/luci-base/root/usr/share/luci/menu.d/luci-base.json",
+          "source_blob": "e6deb1fddb924e97a8e748b1b788519842c05d09",
+          "spec": {
+            "action": {
+              "function": "action_apply_unchecked",
+              "module": "luci.controller.admin.uci",
+              "post": true,
+              "type": "function"
+            },
+            "auth": {
+              "methods": [
+                "cookie:sysauth_https",
+                "cookie:sysauth_http"
+              ]
+            },
+            "cors": true
+          }
+        },
+        {
+          "json_pointer": "/admin~1uci~1confirm",
+          "route": "admin/uci/confirm",
+          "source": "modules/luci-base/root/usr/share/luci/menu.d/luci-base.json",
+          "source_blob": "e6deb1fddb924e97a8e748b1b788519842c05d09",
+          "spec": {
+            "action": {
+              "function": "action_confirm",
+              "module": "luci.controller.admin.uci",
+              "type": "function"
+            },
+            "auth": {},
+            "cors": true
+          }
+        },
+        {
+          "json_pointer": "/admin~1uci~1revert",
+          "route": "admin/uci/revert",
+          "source": "modules/luci-base/root/usr/share/luci/menu.d/luci-base.json",
+          "source_blob": "e6deb1fddb924e97a8e748b1b788519842c05d09",
+          "spec": {
+            "action": {
+              "function": "action_revert",
+              "module": "luci.controller.admin.uci",
+              "post": true,
+              "type": "function"
+            }
+          }
+        },
+        {
+          "json_pointer": "/admin~1vpn",
+          "route": "admin/vpn",
+          "source": "modules/luci-base/root/usr/share/luci/menu.d/luci-base.json",
+          "source_blob": "e6deb1fddb924e97a8e748b1b788519842c05d09",
+          "spec": {
+            "action": {
+              "recurse": true,
+              "type": "firstchild"
+            },
+            "order": 70,
+            "title": "VPN"
+          }
+        },
+        {
+          "json_pointer": "/admin~1network~1dhcp",
+          "route": "admin/network/dhcp",
+          "source": "modules/luci-mod-network/root/usr/share/luci/menu.d/luci-mod-network.json",
+          "source_blob": "66b28c52f8a6ac9f909e92413c8331628164fdf7",
+          "spec": {
+            "action": {
+              "path": "network/dhcp",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-network-dhcp"
+              ],
+              "fs": [
+                {
+                  "/usr/sbin/odhcpd": "executable"
+                },
+                {
+                  "/usr/sbin/dnsmasq": "executable"
+                }
+              ],
+              "uci": {
+                "dhcp": true
+              }
+            },
+            "order": 40,
+            "title": "DHCP"
+          }
+        },
+        {
+          "json_pointer": "/admin~1network~1diagnostics",
+          "route": "admin/network/diagnostics",
+          "source": "modules/luci-mod-network/root/usr/share/luci/menu.d/luci-mod-network.json",
+          "source_blob": "66b28c52f8a6ac9f909e92413c8331628164fdf7",
+          "spec": {
+            "action": {
+              "path": "network/diagnostics",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-network-diagnostics"
+              ]
+            },
+            "order": 50,
+            "title": "Diagnostics"
+          }
+        },
+        {
+          "json_pointer": "/admin~1network~1dns",
+          "route": "admin/network/dns",
+          "source": "modules/luci-mod-network/root/usr/share/luci/menu.d/luci-mod-network.json",
+          "source_blob": "66b28c52f8a6ac9f909e92413c8331628164fdf7",
+          "spec": {
+            "action": {
+              "path": "network/dns",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-network-dns"
+              ],
+              "fs": {
+                "/usr/sbin/dnsmasq": "executable"
+              },
+              "uci": {
+                "dhcp": true
+              }
+            },
+            "order": 45,
+            "title": "DNS"
+          }
+        },
+        {
+          "json_pointer": "/admin~1network~1network",
+          "route": "admin/network/network",
+          "source": "modules/luci-mod-network/root/usr/share/luci/menu.d/luci-mod-network.json",
+          "source_blob": "66b28c52f8a6ac9f909e92413c8331628164fdf7",
+          "spec": {
+            "action": {
+              "path": "network/interfaces",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-network-config"
+              ]
+            },
+            "order": 10,
+            "title": "Interfaces"
+          }
+        },
+        {
+          "json_pointer": "/admin~1network~1remote_addr~1*",
+          "route": "admin/network/remote_addr/*",
+          "source": "modules/luci-mod-network/root/usr/share/luci/menu.d/luci-mod-network.json",
+          "source_blob": "66b28c52f8a6ac9f909e92413c8331628164fdf7",
+          "spec": {
+            "action": {
+              "function": "remote_addr",
+              "module": "luci.controller.admin.network",
+              "type": "call"
+            }
+          }
+        },
+        {
+          "json_pointer": "/admin~1network~1routes",
+          "route": "admin/network/routes",
+          "source": "modules/luci-mod-network/root/usr/share/luci/menu.d/luci-mod-network.json",
+          "source_blob": "66b28c52f8a6ac9f909e92413c8331628164fdf7",
+          "spec": {
+            "action": {
+              "path": "network/routes",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-network-config"
+              ]
+            },
+            "order": 30,
+            "title": "Routing"
+          }
+        },
+        {
+          "json_pointer": "/admin~1network~1switch",
+          "route": "admin/network/switch",
+          "source": "modules/luci-mod-network/root/usr/share/luci/menu.d/luci-mod-network.json",
+          "source_blob": "66b28c52f8a6ac9f909e92413c8331628164fdf7",
+          "spec": {
+            "action": {
+              "path": "network/switch",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-network-config"
+              ],
+              "fs": {
+                "/sbin/swconfig": "executable"
+              },
+              "uci": {
+                "network": {
+                  "@switch": true
+                }
+              }
+            },
+            "order": 20,
+            "title": "Switch"
+          }
+        },
+        {
+          "json_pointer": "/admin~1network~1wireless",
+          "route": "admin/network/wireless",
+          "source": "modules/luci-mod-network/root/usr/share/luci/menu.d/luci-mod-network.json",
+          "source_blob": "66b28c52f8a6ac9f909e92413c8331628164fdf7",
+          "spec": {
+            "action": {
+              "path": "network/wireless",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-network-config"
+              ],
+              "uci": {
+                "wireless": {
+                  "@wifi-device": true
+                }
+              }
+            },
+            "order": 15,
+            "title": "Wireless"
+          }
+        },
+        {
+          "json_pointer": "/admin~1status~1channel_analysis",
+          "route": "admin/status/channel_analysis",
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json",
+          "source_blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "spec": {
+            "action": {
+              "path": "status/channel_analysis",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-status-channel_analysis"
+              ],
+              "uci": {
+                "wireless": {
+                  "@wifi-device": true
+                }
+              }
+            },
+            "order": 7,
+            "title": "Channel Analysis"
+          }
+        },
+        {
+          "json_pointer": "/admin~1status~1iptables",
+          "route": "admin/status/iptables",
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json",
+          "source_blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "spec": {
+            "action": {
+              "path": "status/iptables",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-status-firewall"
+              ],
+              "fs": [
+                {
+                  "/usr/sbin/iptables": "executable",
+                  "/usr/sbin/nft": "absent"
+                },
+                {
+                  "/usr/sbin/ip6tables": "executable",
+                  "/usr/sbin/nft": "absent"
+                }
+              ]
+            },
+            "order": 3,
+            "title": "Firewall"
+          }
+        },
+        {
+          "json_pointer": "/admin~1status~1logs",
+          "route": "admin/status/logs",
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json",
+          "source_blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "spec": {
+            "action": {
+              "path": "admin/status/logs/syslog",
+              "type": "alias"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-status-logs"
+              ]
+            },
+            "order": 4,
+            "title": "System Log"
+          }
+        },
+        {
+          "json_pointer": "/admin~1status~1logs~1dmesg",
+          "route": "admin/status/logs/dmesg",
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json",
+          "source_blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "spec": {
+            "action": {
+              "path": "status/dmesg",
+              "type": "view"
+            },
+            "order": 2,
+            "title": "Kernel Log"
+          }
+        },
+        {
+          "json_pointer": "/admin~1status~1logs~1syslog",
+          "route": "admin/status/logs/syslog",
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json",
+          "source_blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "spec": {
+            "action": {
+              "path": "status/syslog",
+              "type": "view"
+            },
+            "order": 1,
+            "title": "System Log"
+          }
+        },
+        {
+          "json_pointer": "/admin~1status~1nftables",
+          "route": "admin/status/nftables",
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json",
+          "source_blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "spec": {
+            "action": {
+              "path": "status/nftables",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-status-firewall"
+              ],
+              "fs": {
+                "/usr/sbin/nft": "executable"
+              }
+            },
+            "order": 3,
+            "title": "Firewall"
+          }
+        },
+        {
+          "json_pointer": "/admin~1status~1nftables~1iptables",
+          "route": "admin/status/nftables/iptables",
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json",
+          "source_blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "spec": {
+            "action": {
+              "path": "status/iptables",
+              "type": "view"
+            }
+          }
+        },
+        {
+          "json_pointer": "/admin~1status~1overview",
+          "route": "admin/status/overview",
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json",
+          "source_blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "spec": {
+            "action": {
+              "path": "admin_status/index",
+              "type": "template"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-status-index"
+              ]
+            },
+            "order": 1,
+            "title": "Overview"
+          }
+        },
+        {
+          "json_pointer": "/admin~1status~1processes",
+          "route": "admin/status/processes",
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json",
+          "source_blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "spec": {
+            "action": {
+              "path": "status/processes",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-status-processes"
+              ]
+            },
+            "order": 6,
+            "title": "Processes"
+          }
+        },
+        {
+          "json_pointer": "/admin~1status~1realtime",
+          "route": "admin/status/realtime",
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json",
+          "source_blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "spec": {
+            "action": {
+              "path": "admin/status/realtime/load",
+              "type": "alias"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-status-realtime"
+              ]
+            },
+            "order": 7,
+            "title": "Realtime Graphs"
+          }
+        },
+        {
+          "json_pointer": "/admin~1status~1realtime~1bandwidth",
+          "route": "admin/status/realtime/bandwidth",
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json",
+          "source_blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "spec": {
+            "action": {
+              "path": "status/bandwidth",
+              "type": "view"
+            },
+            "order": 2,
+            "title": "Bandwidth"
+          }
+        },
+        {
+          "json_pointer": "/admin~1status~1realtime~1connections",
+          "route": "admin/status/realtime/connections",
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json",
+          "source_blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "spec": {
+            "action": {
+              "path": "status/connections",
+              "type": "view"
+            },
+            "order": 4,
+            "title": "Connections"
+          }
+        },
+        {
+          "json_pointer": "/admin~1status~1realtime~1load",
+          "route": "admin/status/realtime/load",
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json",
+          "source_blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "spec": {
+            "action": {
+              "path": "status/load",
+              "type": "view"
+            },
+            "order": 1,
+            "title": "Load"
+          }
+        },
+        {
+          "json_pointer": "/admin~1status~1realtime~1wireless",
+          "route": "admin/status/realtime/wireless",
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json",
+          "source_blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "spec": {
+            "action": {
+              "path": "status/wireless",
+              "type": "view"
+            },
+            "depends": {
+              "uci": {
+                "wireless": {
+                  "@wifi-device": true
+                }
+              }
+            },
+            "order": 3,
+            "title": "Wireless"
+          }
+        },
+        {
+          "json_pointer": "/admin~1status~1routes",
+          "route": "admin/status/routes",
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json",
+          "source_blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "spec": {
+            "action": {
+              "path": "status/routes",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-status-routes"
+              ],
+              "fs": [
+                {
+                  "/usr/libexec/ip-full": "absent",
+                  "/usr/libexec/ip-tiny": "absent"
+                }
+              ]
+            },
+            "order": 2,
+            "title": "Routing"
+          }
+        },
+        {
+          "json_pointer": "/admin~1status~1routesj",
+          "route": "admin/status/routesj",
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json",
+          "source_blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "spec": {
+            "action": {
+              "path": "status/routesj",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-status-routes-json"
+              ],
+              "fs": [
+                {
+                  "/usr/libexec/ip-tiny": "executable"
+                },
+                {
+                  "/usr/libexec/ip-full": "executable"
+                }
+              ]
+            },
+            "order": 2,
+            "title": "Routing"
+          }
+        },
+        {
+          "json_pointer": "/admin~1system~1admin",
+          "route": "admin/system/admin",
+          "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json",
+          "source_blob": "0822d44845c66539f8b81ad2d8adf40ccdd3a555",
+          "spec": {
+            "action": {
+              "type": "firstchild"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-system-config",
+                "luci-mod-system-ssh"
+              ]
+            },
+            "order": 2,
+            "title": "Administration"
+          }
+        },
+        {
+          "json_pointer": "/admin~1system~1admin~1dropbear",
+          "route": "admin/system/admin/dropbear",
+          "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json",
+          "source_blob": "0822d44845c66539f8b81ad2d8adf40ccdd3a555",
+          "spec": {
+            "action": {
+              "path": "system/dropbear",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-system-ssh"
+              ],
+              "fs": {
+                "/usr/sbin/dropbear": "executable"
+              }
+            },
+            "order": 2,
+            "title": "SSH Access"
+          }
+        },
+        {
+          "json_pointer": "/admin~1system~1admin~1password",
+          "route": "admin/system/admin/password",
+          "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json",
+          "source_blob": "0822d44845c66539f8b81ad2d8adf40ccdd3a555",
+          "spec": {
+            "action": {
+              "path": "system/password",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-system-config"
+              ]
+            },
+            "order": 1,
+            "title": "Router Password"
+          }
+        },
+        {
+          "json_pointer": "/admin~1system~1admin~1repokeys",
+          "route": "admin/system/admin/repokeys",
+          "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json",
+          "source_blob": "0822d44845c66539f8b81ad2d8adf40ccdd3a555",
+          "spec": {
+            "action": {
+              "path": "system/repokeys",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-system-repokeys"
+              ]
+            },
+            "order": 5,
+            "title": "Repo Public Keys"
+          }
+        },
+        {
+          "json_pointer": "/admin~1system~1admin~1sshkeys",
+          "route": "admin/system/admin/sshkeys",
+          "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json",
+          "source_blob": "0822d44845c66539f8b81ad2d8adf40ccdd3a555",
+          "spec": {
+            "action": {
+              "path": "system/sshkeys",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-system-ssh"
+              ],
+              "fs": {
+                "/usr/sbin/dropbear": "executable"
+              }
+            },
+            "order": 3,
+            "title": "SSH-Keys"
+          }
+        },
+        {
+          "json_pointer": "/admin~1system~1admin~1uhttpd",
+          "route": "admin/system/admin/uhttpd",
+          "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json",
+          "source_blob": "0822d44845c66539f8b81ad2d8adf40ccdd3a555",
+          "spec": {
+            "action": {
+              "path": "system/uhttpd",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-system-uhttpd"
+              ],
+              "fs": {
+                "/usr/sbin/uhttpd": "executable"
+              }
+            },
+            "order": 4,
+            "title": "HTTP(S) Access"
+          }
+        },
+        {
+          "json_pointer": "/admin~1system~1crontab",
+          "route": "admin/system/crontab",
+          "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json",
+          "source_blob": "0822d44845c66539f8b81ad2d8adf40ccdd3a555",
+          "spec": {
+            "action": {
+              "path": "system/crontab",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-system-cron"
+              ]
+            },
+            "order": 46,
+            "title": "Scheduled Tasks"
+          }
+        },
+        {
+          "json_pointer": "/admin~1system~1flash",
+          "route": "admin/system/flash",
+          "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json",
+          "source_blob": "0822d44845c66539f8b81ad2d8adf40ccdd3a555",
+          "spec": {
+            "action": {
+              "path": "system/flash",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-system-flash"
+              ]
+            },
+            "order": 70,
+            "title": "Backup / Flash Firmware"
+          }
+        },
+        {
+          "json_pointer": "/admin~1system~1leds",
+          "route": "admin/system/leds",
+          "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json",
+          "source_blob": "0822d44845c66539f8b81ad2d8adf40ccdd3a555",
+          "spec": {
+            "action": {
+              "path": "system/leds",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-system-config"
+              ],
+              "fs": {
+                "/sys/class/leds": "directory"
+              }
+            },
+            "order": 60,
+            "title": "LED Configuration"
+          }
+        },
+        {
+          "json_pointer": "/admin~1system~1mounts",
+          "route": "admin/system/mounts",
+          "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json",
+          "source_blob": "0822d44845c66539f8b81ad2d8adf40ccdd3a555",
+          "spec": {
+            "action": {
+              "path": "system/mounts",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-system-mounts"
+              ],
+              "fs": {
+                "/sbin/block": "executable"
+              }
+            },
+            "order": 50,
+            "title": "Mount Points"
+          }
+        },
+        {
+          "json_pointer": "/admin~1system~1reboot",
+          "route": "admin/system/reboot",
+          "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json",
+          "source_blob": "0822d44845c66539f8b81ad2d8adf40ccdd3a555",
+          "spec": {
+            "action": {
+              "path": "system/reboot",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-system-reboot"
+              ]
+            },
+            "order": 90,
+            "title": "Reboot"
+          }
+        },
+        {
+          "json_pointer": "/admin~1system~1startup",
+          "route": "admin/system/startup",
+          "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json",
+          "source_blob": "0822d44845c66539f8b81ad2d8adf40ccdd3a555",
+          "spec": {
+            "action": {
+              "path": "system/startup",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-system-init"
+              ]
+            },
+            "order": 45,
+            "title": "Startup"
+          }
+        },
+        {
+          "json_pointer": "/admin~1system~1system",
+          "route": "admin/system/system",
+          "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json",
+          "source_blob": "0822d44845c66539f8b81ad2d8adf40ccdd3a555",
+          "spec": {
+            "action": {
+              "path": "system/system",
+              "type": "view"
+            },
+            "depends": {
+              "acl": [
+                "luci-mod-system-config"
+              ]
+            },
+            "order": 1,
+            "title": "System"
+          }
+        }
+      ],
+      "duplicate_literal_routes": [],
+      "files": [
+        {
+          "blob": "f024dcfe2537366a5ea9bd418a581ac526b110f3",
+          "declaration_count": 7,
+          "sha256": "6af5ecc3f9243900a55cca5b8625656e3f8d6318b512121652617ab8d61bdd38",
+          "size": 1241,
+          "source": "applications/luci-app-firewall/root/usr/share/luci/menu.d/luci-app-firewall.json"
+        },
+        {
+          "blob": "c54688e22bf6a4bb17874d54f68b78d15e604b3c",
+          "declaration_count": 1,
+          "sha256": "d87f62c135949edd80f4e5ff5b76416132dedef6c8058260737d3a3b62135241",
+          "size": 207,
+          "source": "applications/luci-app-package-manager/root/usr/share/luci/menu.d/luci-app-package-manager.json"
+        },
+        {
+          "blob": "e6deb1fddb924e97a8e748b1b788519842c05d09",
+          "declaration_count": 15,
+          "sha256": "8490166253a477e5755c053d6eb76b025c3d6f89c0016b41b6d54de8e2237faa",
+          "size": 2557,
+          "source": "modules/luci-base/root/usr/share/luci/menu.d/luci-base.json"
+        },
+        {
+          "blob": "66b28c52f8a6ac9f909e92413c8331628164fdf7",
+          "declaration_count": 8,
+          "sha256": "8a21b253587d246218c1614d576d4001c451b69b63c920cdb3e0663e3aeb77f4",
+          "size": 1868,
+          "source": "modules/luci-mod-network/root/usr/share/luci/menu.d/luci-mod-network.json"
+        },
+        {
+          "blob": "23e8bdb61d66e9716ad8583aac1071b057f5dbe4",
+          "declaration_count": 16,
+          "sha256": "93801ac0e9d9ee4573edcf352278d3d23b55604d412807d94f6dccd1d446ea21",
+          "size": 3323,
+          "source": "modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json"
+        },
+        {
+          "blob": "0822d44845c66539f8b81ad2d8adf40ccdd3a555",
+          "declaration_count": 13,
+          "sha256": "6ba103e908d9ac10c778e2682be59a430fb2efbe34bcef36ae9df7a1c871e8e3",
+          "size": 2815,
+          "source": "modules/luci-mod-system/root/usr/share/luci/menu.d/luci-mod-system.json"
+        }
+      ]
+    }
+  }
+}
