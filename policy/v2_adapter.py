@@ -122,7 +122,7 @@ def main(argv=None):
     import sys
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--family', choices=('status', 'setblock'), required=True)
+    parser.add_argument('--family', choices=('status', 'setblock', 'setblock-envelope'), required=True)
     for name in ('selection', 'envelope', 'policy', 'corpus', 'profile'):
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--fixture', type=Path)
@@ -158,7 +158,8 @@ def main(argv=None):
                 if not separator or not name or not path or name in evidence:
                     raise ValueError('invalid or duplicate evidence argument')
                 evidence[name] = Path(path).read_bytes()
-            result = assess_setblock(**common, inputs=evidence)
+            result = (assess_setblock_envelope(**common, inputs=evidence)
+                      if args.family == 'setblock-envelope' else assess_setblock(**common, inputs=evidence))
     except (ValueError, OSError) as exc:
         print(str(exc), file=sys.stderr)
         return 2
@@ -313,7 +314,8 @@ def _project_real_policy(raw, scope, pairs):
         raise ResolutionError('unsupported selected registry definition')
     return {_REAL_AUTHORITY: [{'id': 'luci-mod-system-mounts', 'scope': scope, 'pairs': pairs}]}
 
-def assess_setblock(*, selection, envelope_raw, policy_raw, corpus_raw, profile_raw, inputs):
+def assess_setblock(*, selection, envelope_raw, policy_raw, corpus_raw, profile_raw, inputs,
+                    _evaluator_unavailable_unknown=False):
     """Assess the historical observation against the selected bounded policy.
 
     ``inputs`` maps the names in ``_REAL_INPUTS`` to their raw bytes. Missing
@@ -399,11 +401,25 @@ def assess_setblock(*, selection, envelope_raw, policy_raw, corpus_raw, profile_
             for scope_name, scope_value in body.get(perm, {}).items():
                 entries.extend(oracle._iter_scope_grants(group, perm, scope_name, scope_value, 'luci-mod-system.json'))
     login = logins['luci-mod-system-mounts']
-    session = oracle.Session(session_class='luci-mod-system-mounts', sid=oracle.MOUNTS_FIXTURE_SID,
-                             login=login, acls=oracle.session_acls(login, entries))
-    evaluated = oracle.evaluate_call(session_class='luci-mod-system-mounts', sid=oracle.MOUNTS_FIXTURE_SID,
-                                     object='luci', function='setBlockDetect', data={}, no_ubusauth=0,
-                                     sessions={oracle.MOUNTS_FIXTURE_SID: session}, object_exists=True)
+    try:
+        session = oracle.Session(session_class='luci-mod-system-mounts', sid=oracle.MOUNTS_FIXTURE_SID,
+                                 login=login, acls=oracle.session_acls(login, entries))
+        evaluated = oracle.evaluate_call(session_class='luci-mod-system-mounts', sid=oracle.MOUNTS_FIXTURE_SID,
+                                         object='luci', function='setBlockDetect', data={}, no_ubusauth=0,
+                                         sessions={oracle.MOUNTS_FIXTURE_SID: session}, object_exists=True)
+    except (OSError, RuntimeError) as exc:
+        # Only the new envelope opts into unavailable evaluator handling. The
+        # evaluator's OS errors arise from libc loading or locale operations;
+        # do not absorb unrelated RuntimeError instances.
+        if (not _evaluator_unavailable_unknown or
+                (isinstance(exc, RuntimeError) and str(exc) not in {
+                    'C-locale fnmatch requires Linux glibc or musl',
+                    'C-locale fnmatch requires POSIX locale APIs'})):
+            raise
+        result['limits'].append('Linux libc evaluator unavailable')
+        if policy['status'] == 'matched':
+            result['policy'] = {'status': 'unassessed'}
+        return result
     if (evaluated.outcome == 'allow' and evaluated.matched is not None
             and evaluated.matched.group == 'luci-mod-system-mounts'
             and evaluated.matched.perm == 'write' and evaluated.matched.object == 'luci'
@@ -415,6 +431,68 @@ def assess_setblock(*, selection, envelope_raw, policy_raw, corpus_raw, profile_
     if result['policy']['status'] == 'matched':
         result['policy'] = {'status': 'unassessed'}
     return result
+
+
+# This identifies the archived effect, not the independently selected caller.
+_ARCHIVED_OBSERVATION = {
+    'id': 'm4:effect:luci-setBlockDetect-system',
+    'source': 'usr/share/rpcd/ucode/luci',
+    'start': {'line': 532, 'column': 21},
+    'end': {'line': 532, 'column': 68},
+}
+
+
+def assess_setblock_envelope(*, selection, envelope_raw, policy_raw, corpus_raw, profile_raw, inputs):
+    """Assess one archived effect for a separately selected synthetic caller.
+
+    The selection fixes the observation, adapter context/scope/pairs and the
+    permitted reference. The envelope may omit the reference and verdict; it
+    cannot select or replace the authority. Evidence is evaluated by the real
+    setBlock adapter, never by fixture gate/effect assertions.
+    """
+    if (not isinstance(selection, dict)
+            or set(selection) != {'observation', 'claim'}
+            or not same_json(selection['observation'], _ARCHIVED_OBSERVATION)):
+        raise ResolutionError('invalid selected observation')
+    chosen = selection['claim']
+    fields = {'context', 'scope', 'pairs', 'reference', 'verdict'}
+    if not isinstance(chosen, dict) or set(chosen) != fields:
+        raise ResolutionError('invalid selected claim')
+    envelope = parse_json(envelope_raw)
+    if (not isinstance(envelope, dict)
+            or set(envelope) != {'kind', 'version', 'observation', 'claim'}
+            or envelope['kind'] != 'archived-setblock-caller-assessment'
+            or type(envelope['version']) is not int or envelope['version'] != 2
+            or not same_json(envelope['observation'], selection['observation'])):
+        raise ResolutionError('invalid archived envelope or observation')
+    claim = envelope['claim']
+    if not isinstance(claim, dict) or set(claim) != fields:
+        raise ResolutionError('invalid claim')
+    if any(not same_json(claim[k], chosen[k]) for k in ('context', 'scope', 'pairs')):
+        raise ResolutionError('claim differs from independent selection')
+    if any(claim[k] is not None and not same_json(claim[k], chosen[k])
+           for k in ('reference', 'verdict')):
+        raise ResolutionError('claim differs from independently selected value')
+    if (claim['reference'] is None) != (claim['verdict'] is None):
+        raise ResolutionError('reference and verdict required together')
+    if (not same_json(chosen['reference'], {'authority': _REAL_AUTHORITY,
+                                            'id': 'luci-mod-system-mounts'})
+            or chosen['verdict'] != 'intended_access'):
+        raise ResolutionError('unsupported selected authority or verdict')
+    # Validate the selected reference even when the submission omits it.
+    import json
+    def adapter_envelope(reference, verdict):
+        return json.dumps({'kind': 'readonly-assessment', 'version': 2,
+                           'context': chosen['context'], 'reference': reference,
+                           'verdict': verdict}).encode('utf-8')
+    common = dict(selection={k: chosen[k] for k in ('context', 'scope', 'pairs')},
+                  policy_raw=policy_raw, corpus_raw=corpus_raw,
+                  profile_raw=profile_raw, inputs=inputs, _evaluator_unavailable_unknown=True)
+    if chosen['reference'] is not None and claim['reference'] is None:
+        assess_setblock(envelope_raw=adapter_envelope(chosen['reference'], chosen['verdict']), **common)
+    result = assess_setblock(envelope_raw=adapter_envelope(claim['reference'], claim['verdict']), **common)
+    import copy
+    return {'observation': copy.deepcopy(_ARCHIVED_OBSERVATION), 'claim': result}
 
 
 if __name__ == '__main__':
