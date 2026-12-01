@@ -69,3 +69,29 @@ The API returns results in memory and the CLI prints JSON. Neither calls the
 legacy writer or changes historical reports. The old typed and CSV entry points
 remain separate. This is an experimental boundary; it does not establish an
 authorization violation or general security coverage.
+
+## Fixture-only caller envelope
+
+`policy.v2_envelope.assess` is a separate in-memory experiment accepting raw
+UTF-8 JSON bytes. Its `fixture-caller-assessment` version 2 object contains a
+shared observation and independently keyed caller claims. The API requires a
+separately supplied selection and bytes per claim; the submitted envelope
+cannot select a policy, identity, scope, reference or evidence. The selection
+binds corpus, profile, policy, gate and effect bytes by SHA-256. These hashes
+are byte identities, not proof of provenance or execution. The only assessed
+verdict is `intended_access`; source and policy are synthetic fixtures.
+
+A missing gate or effect yields unknown. A supported allow without a submitted
+reference is unassessed. Invalid asserted references are errors before an
+authority conflict is returned; multiple selected authorities remain a
+conflict even if one has no applicable definition. Assignable claim errors are
+isolated; malformed shared observations, duplicate or unassignable keys, and
+duplicate successful semantic claims reject the submission. Gate and effect
+records each bind the selected observation, caller and provider roles, scope,
+operation pairs and context. Supplementary evidence cannot fill either role.
+
+The experiment has no writer, discovery path, production catalog, migration or
+new policy. Tests place fixture bytes outside `docs`, validate the retained v1
+snapshot, and show that the interchange typed reader and setBlockDetect typed
+reader reject the v2 object directly. These checks do not establish behavior
+for every legacy importer or authorize publication.
