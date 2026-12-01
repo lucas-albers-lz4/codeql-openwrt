@@ -110,6 +110,7 @@ def relevant_recipe_changes(policy: dict, repo: str, changed_paths: list[str]) -
 # Exact Git tree entries include mode and type; later changes require review.
 OPENWRT_RECIPE_BASE = "bce40f6a15c273778061e8fceced7b9e0f58d99b"
 OPENWRT_REVIEWED_RECIPE_BLOBS = {
+    "include/target.mk": ("c17c56d4ac87df8af27ed001bdd4af2f0bbfea0f", "d801e5d7cd99ba4eb8d9b9e3f37804c030b56239"),
     "include/image.mk": ("dbb355e0e01c595c17bf5e12942ff8855c96c755", "28e18ca318f386d9b9389090b4fb299ce61b7b8c"),
     "include/rootfs.mk": ("f1840e972a325d81e08e584af95fcbd73c9bc892", "081c7641b209f2056c563dd9f967645d183c00df"),
     "include/rust-values.mk": ("7493c0d9e8e66d712212fbaae6631d7773012305", "dbd015a3df192efcc3216ba5d85f3bd0153c55b2"),
