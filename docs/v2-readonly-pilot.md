@@ -96,3 +96,19 @@ new policy. Tests place fixture bytes outside `docs`, validate the retained v1
 snapshot, and show that the interchange typed reader and setBlockDetect typed
 reader reject the v2 object directly. These checks do not establish behavior
 for every legacy importer or authorize publication.
+
+The explicit `setblock-envelope` family accepts a single caller claim in a
+`archived-setblock-caller-assessment` version 2 envelope. Its independently
+supplied selection has `observation` and `claim` fields. The observation is
+exactly the archived effect `m4:effect:luci-setBlockDetect-system` at
+`usr/share/rpcd/ucode/luci`, 532:21–532:68. The claim has `context`, `scope`,
+`pairs`, `reference` and `verdict`; its first three fields repeat the selected
+adapter inputs. The selected reference and verdict must be paired; a submitted
+claim may omit both, leaving the judgment unassessed. The caller independently
+selects the previously reviewed mounts authority and the existing exact context,
+synthetic caller and package roles. The adapter validates the selected reference
+even when omitted from the submission. It uses the archived evidence and the
+existing setBlock evaluator, not synthetic fixture gate or effect assertions.
+The selection, policy, corpus, profile and evidence remain explicit CLI files,
+as with `setblock`; API callers use `assess_setblock_envelope`. This boundary
+makes no installed-device or runtime claim and does not change v1 readers.

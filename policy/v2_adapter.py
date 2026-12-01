@@ -122,7 +122,7 @@ def main(argv=None):
     import sys
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--family', choices=('status', 'setblock'), required=True)
+    parser.add_argument('--family', choices=('status', 'setblock', 'setblock-envelope'), required=True)
     for name in ('selection', 'envelope', 'policy', 'corpus', 'profile'):
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--fixture', type=Path)
@@ -158,7 +158,8 @@ def main(argv=None):
                 if not separator or not name or not path or name in evidence:
                     raise ValueError('invalid or duplicate evidence argument')
                 evidence[name] = Path(path).read_bytes()
-            result = assess_setblock(**common, inputs=evidence)
+            result = (assess_setblock_envelope(**common, inputs=evidence)
+                      if args.family == 'setblock-envelope' else assess_setblock(**common, inputs=evidence))
     except (ValueError, OSError) as exc:
         print(str(exc), file=sys.stderr)
         return 2
@@ -415,6 +416,65 @@ def assess_setblock(*, selection, envelope_raw, policy_raw, corpus_raw, profile_
     if result['policy']['status'] == 'matched':
         result['policy'] = {'status': 'unassessed'}
     return result
+
+
+# This identifies the archived effect, not the independently selected caller.
+_ARCHIVED_OBSERVATION = {
+    'id': 'm4:effect:luci-setBlockDetect-system',
+    'source': 'usr/share/rpcd/ucode/luci',
+    'start': {'line': 532, 'column': 21},
+    'end': {'line': 532, 'column': 68},
+}
+
+
+def assess_setblock_envelope(*, selection, envelope_raw, policy_raw, corpus_raw, profile_raw, inputs):
+    """Assess one archived effect for a separately selected synthetic caller.
+
+    The selection fixes the observation, adapter context/scope/pairs and the
+    permitted reference. The envelope may omit the reference and verdict; it
+    cannot select or replace the authority. Evidence is evaluated by the real
+    setBlock adapter, never by fixture gate/effect assertions.
+    """
+    if (not isinstance(selection, dict)
+            or set(selection) != {'observation', 'claim'}
+            or not same_json(selection['observation'], _ARCHIVED_OBSERVATION)):
+        raise ResolutionError('invalid selected observation')
+    chosen = selection['claim']
+    fields = {'context', 'scope', 'pairs', 'reference', 'verdict'}
+    if not isinstance(chosen, dict) or set(chosen) != fields:
+        raise ResolutionError('invalid selected claim')
+    envelope = parse_json(envelope_raw)
+    if (not isinstance(envelope, dict)
+            or set(envelope) != {'kind', 'version', 'observation', 'claim'}
+            or envelope['kind'] != 'archived-setblock-caller-assessment'
+            or type(envelope['version']) is not int or envelope['version'] != 2
+            or not same_json(envelope['observation'], selection['observation'])):
+        raise ResolutionError('invalid archived envelope or observation')
+    claim = envelope['claim']
+    if not isinstance(claim, dict) or set(claim) != fields:
+        raise ResolutionError('invalid claim')
+    if any(not same_json(claim[k], chosen[k]) for k in ('context', 'scope', 'pairs')):
+        raise ResolutionError('claim differs from independent selection')
+    if any(claim[k] is not None and not same_json(claim[k], chosen[k])
+           for k in ('reference', 'verdict')):
+        raise ResolutionError('claim differs from independently selected value')
+    if (claim['reference'] is None) != (claim['verdict'] is None):
+        raise ResolutionError('reference and verdict required together')
+    if (chosen['reference'] is None) != (chosen['verdict'] is None):
+        raise ResolutionError('selected reference and verdict required together')
+    # Validate the selected reference even when the submission omits it.
+    import json
+    def adapter_envelope(reference, verdict):
+        return json.dumps({'kind': 'readonly-assessment', 'version': 2,
+                           'context': chosen['context'], 'reference': reference,
+                           'verdict': verdict}).encode('utf-8')
+    common = dict(selection={k: chosen[k] for k in ('context', 'scope', 'pairs')},
+                  policy_raw=policy_raw, corpus_raw=corpus_raw,
+                  profile_raw=profile_raw, inputs=inputs)
+    if chosen['reference'] is not None and claim['reference'] is None:
+        assess_setblock(envelope_raw=adapter_envelope(chosen['reference'], chosen['verdict']), **common)
+    result = assess_setblock(envelope_raw=adapter_envelope(claim['reference'], claim['verdict']), **common)
+    return {'observation': dict(_ARCHIVED_OBSERVATION), 'claim': result}
 
 
 if __name__ == '__main__':
