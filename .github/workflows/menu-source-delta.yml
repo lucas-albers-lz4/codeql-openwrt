@@ -1,0 +1,30 @@
+name: Menu source delta
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Focused verifier tests
+        run: |
+          python3 -B -m unittest discover -s evidence/menu-source-delta-20261130 -v
+          python3 -O -B -m unittest discover -s evidence/menu-source-delta-20261130 -v
+      - name: Checkout newer LuCI source
+        uses: actions/checkout@v4
+        with:
+          repository: openwrt/luci
+          ref: 688b22fbc420365fe9d24d87db1767d83b49a257
+          path: .ci-menu-luci
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Fetch historical object and verify inventories
+        run: |
+          git -C .ci-menu-luci fetch --depth=1 https://github.com/openwrt/luci.git b2e0be4b46ec0fd43394c081fa7c50657af14011
+          python3 -B evidence/menu-source-delta-20261130/verify.py .ci-menu-luci
