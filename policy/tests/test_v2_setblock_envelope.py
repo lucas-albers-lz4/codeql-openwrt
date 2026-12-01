@@ -3,19 +3,25 @@ import json
 import sys
 import unittest
 
-from policy.tests.test_v2_adapter import AssessedSetblockTests, raw
+from policy.tests.test_v2_adapter import SetblockFixture, raw, digest, retained_inventory
 from policy.v2_adapter import _ARCHIVED_OBSERVATION, assess_setblock_envelope
 from policy.v2_resolver import ResolutionError
 
 
-class ArchivedEnvelopeTests(AssessedSetblockTests):
+class ArchivedEnvelopeTests(SetblockFixture, unittest.TestCase):
     def setUp(self):
         super().setUp()
-        self.chosen = dict(self.selection, reference=copy.deepcopy(self.envelope['reference']),
-                           verdict=self.envelope['verdict'])
-        self.selected = {'observation': copy.deepcopy(_ARCHIVED_OBSERVATION), 'claim': self.chosen}
+        from pathlib import Path
+        self.policy = (Path(__file__).resolve().parents[2] / 'corpus/profiles/luci-ssl-25.12/expected-capabilities.json').read_bytes()
+        self.context['policy'] = digest(self.policy)
+        self.chosen = dict(self.selection, reference={'authority': 'openwrt-consumer:luci-ssl-25.12',
+                                                      'id': 'luci-mod-system-mounts'},
+                           verdict='intended_access')
+        self.selected = {'observation': {'id': 'm4:effect:luci-setBlockDetect-system', 'source': 'usr/share/rpcd/ucode/luci',
+                          'start': {'line': 532, 'column': 21}, 'end': {'line': 532, 'column': 68}}, 'claim': self.chosen}
         self.submitted = {'kind': 'archived-setblock-caller-assessment', 'version': 2,
-                          'observation': copy.deepcopy(_ARCHIVED_OBSERVATION),
+                          'observation': {'id': 'm4:effect:luci-setBlockDetect-system', 'source': 'usr/share/rpcd/ucode/luci',
+                          'start': {'line': 532, 'column': 21}, 'end': {'line': 532, 'column': 68}},
                           'claim': copy.deepcopy(self.chosen)}
 
     def assess(self):
@@ -74,6 +80,89 @@ class ArchivedEnvelopeTests(AssessedSetblockTests):
                                     capture_output=True, text=True)
             self.assertNotEqual(result.returncode, 0)
             self.assertIn('expected exactly one typed setBlockDetect record', result.stderr)
+
+    def test_result_identity_is_detached(self):
+        result = self.assess()
+        result['observation']['start']['line'] = 1
+        self.assertEqual(self.assess()['observation']['start']['line'], 532)
+        self.submitted['observation']['start']['line'] = 1
+        self.selected['observation']['start']['line'] = 1
+        with self.assertRaises(ResolutionError): self.assess()
+
+    def test_selected_authority_cannot_be_unreviewed(self):
+        self.submitted['claim'].update(reference=None, verdict=None)
+        for reference in (None, {'authority': 'other', 'id': 'luci-mod-system-mounts'}):
+            with self.subTest(reference=reference):
+                self.chosen['reference'] = reference
+                self.chosen['verdict'] = None if reference is None else 'intended_access'
+                with self.assertRaises(ResolutionError): self.assess()
+        self.chosen['reference'] = {'authority': 'openwrt-consumer:luci-ssl-25.12',
+                                    'id': 'luci-mod-system-mounts'}
+        self.chosen['verdict'] = 'intended_access'
+        self.policy = raw({'other': []})
+        self.chosen['context']['policy'] = digest(self.policy)
+        self.submitted['claim']['context']['policy'] = digest(self.policy)
+        with self.assertRaisesRegex(ResolutionError, 'unsupported real assessed policy'): self.assess()
+
+    def test_unavailable_evaluator_and_unassessed_gate(self):
+        from unittest.mock import patch
+        self.submitted['claim'].update(reference=None, verdict=None)
+        result = self.assess()['claim']
+        self.assertEqual(result['gate'], 'allow' if sys.platform == 'linux' else 'unknown')
+        self.assertEqual(result['policy']['status'], 'unassessed')
+        with patch('sys.platform', 'darwin'):
+            result = self.assess()['claim']
+        self.assertEqual((result['gate'], result['modeled_gate'], result['policy']['status']),
+                         ('unknown', 'unknown', 'unassessed'))
+
+    def test_api_and_cli_read_only(self):
+        import subprocess
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        self.assess()  # Initialize any platform evaluator before forbidding opens.
+        before = retained_inventory()
+        with patch('builtins.open', side_effect=AssertionError('unexpected open')), \
+             patch('os.open', side_effect=AssertionError('unexpected os.open')):
+            self.assess()
+        self.assertEqual(before, retained_inventory())
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            values = {'selection': raw(self.selected), 'envelope': raw(self.submitted),
+                      'policy': self.policy, 'corpus': self.corpus, 'profile': self.profile}
+            for key, value in values.items(): (root / key).write_bytes(value)
+            for key, value in self.inputs.items(): (root / ('evidence-' + key)).write_bytes(value)
+            command = [sys.executable, '-B', '-m', 'policy.v2_adapter', '--family', 'setblock-envelope']
+            for key in values: command.extend(['--' + key, str(root / key)])
+            for key in self.inputs: command.extend(['--evidence', key + '=' + str(root / ('evidence-' + key))])
+            inventory = lambda: {p.name: digest(p.read_bytes()) for p in root.iterdir()}
+            original = inventory()
+            result = subprocess.run(command, capture_output=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(result.stdout)['observation'], self.selected['observation'])
+            self.assertEqual(inventory(), original)
+            self.assertEqual(retained_inventory(), before)
+            self.submitted['claim']['reference']['id'] = 'wrong'
+            (root / 'envelope').write_bytes(raw(self.submitted))
+            original = inventory()
+            result = subprocess.run(command, capture_output=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, b'')
+            self.assertEqual(inventory(), original)
+            self.assertEqual(retained_inventory(), before)
+
+    def test_legacy_snapshot_unchanged_and_rejects_envelope(self):
+        import shutil
+        import tempfile
+        from pathlib import Path
+        from policy import interchange_contract
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / 'snapshot'
+            shutil.copytree(Path(__file__).parent / 'fixtures/ucode-snapshot', root)
+            self.assertEqual(interchange_contract.validate_ucode_snapshot(root), (5, 19))
+            (root / 'docs/m3-findings.json').write_bytes(raw(self.submitted))
+            with self.assertRaisesRegex(interchange_contract.ContractError, 'expected typed record array'):
+                interchange_contract.validate_ucode_snapshot(root)
 
     def test_modified_evidence_rejected(self):
         self.inputs['typed'] += b' '

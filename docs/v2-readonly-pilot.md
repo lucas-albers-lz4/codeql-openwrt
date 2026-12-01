@@ -103,8 +103,8 @@ supplied selection has `observation` and `claim` fields. The observation is
 exactly the archived effect `m4:effect:luci-setBlockDetect-system` at
 `usr/share/rpcd/ucode/luci`, 532:21–532:68. The claim has `context`, `scope`,
 `pairs`, `reference` and `verdict`; its first three fields repeat the selected
-adapter inputs. The selected reference and verdict must be paired; a submitted
-claim may omit both, leaving the judgment unassessed. The caller independently
+adapter inputs. The selection must name the reviewed mounts reference and `intended_access`;
+a submitted claim may omit both, leaving the judgment unassessed. The caller independently
 selects the previously reviewed mounts authority and the existing exact context,
 synthetic caller and package roles. The adapter validates the selected reference
 even when omitted from the submission. It uses the archived evidence and the

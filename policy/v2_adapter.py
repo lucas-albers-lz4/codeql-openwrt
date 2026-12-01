@@ -460,8 +460,10 @@ def assess_setblock_envelope(*, selection, envelope_raw, policy_raw, corpus_raw,
         raise ResolutionError('claim differs from independently selected value')
     if (claim['reference'] is None) != (claim['verdict'] is None):
         raise ResolutionError('reference and verdict required together')
-    if (chosen['reference'] is None) != (chosen['verdict'] is None):
-        raise ResolutionError('selected reference and verdict required together')
+    if (not same_json(chosen['reference'], {'authority': _REAL_AUTHORITY,
+                                            'id': 'luci-mod-system-mounts'})
+            or chosen['verdict'] != 'intended_access'):
+        raise ResolutionError('unsupported selected authority or verdict')
     # Validate the selected reference even when the submission omits it.
     import json
     def adapter_envelope(reference, verdict):
@@ -474,7 +476,8 @@ def assess_setblock_envelope(*, selection, envelope_raw, policy_raw, corpus_raw,
     if chosen['reference'] is not None and claim['reference'] is None:
         assess_setblock(envelope_raw=adapter_envelope(chosen['reference'], chosen['verdict']), **common)
     result = assess_setblock(envelope_raw=adapter_envelope(claim['reference'], claim['verdict']), **common)
-    return {'observation': dict(_ARCHIVED_OBSERVATION), 'claim': result}
+    import copy
+    return {'observation': copy.deepcopy(_ARCHIVED_OBSERVATION), 'claim': result}
 
 
 if __name__ == '__main__':
