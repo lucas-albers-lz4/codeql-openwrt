@@ -81,8 +81,9 @@ binds corpus, profile, policy, gate and effect bytes by SHA-256. These hashes
 are byte identities, not proof of provenance or execution. The only assessed
 verdict is `intended_access`; source and policy are synthetic fixtures.
 
-A missing gate or effect yields unknown. A supported allow without a submitted
-reference is unassessed. Invalid asserted references are errors before an
+A null gate or effect, or missing selected evidence bytes, yields unknown; an
+omitted required claim field is a contract error. A supported allow without a
+submitted reference is unassessed. Invalid asserted references are errors before an
 authority conflict is returned; multiple selected authorities remain a
 conflict even if one has no applicable definition. Assignable claim errors are
 isolated; malformed shared observations, duplicate or unassignable keys, and
