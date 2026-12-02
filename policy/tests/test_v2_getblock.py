@@ -1,5 +1,6 @@
 import copy
 import json
+import subprocess
 from pathlib import Path
 import sys
 import unittest
@@ -30,6 +31,22 @@ class GetblockTests(unittest.TestCase):
         return assess_getblock(selection=self.selection, envelope_raw=json.dumps(self.envelope).encode(),
                                policy_raw=self.policy, corpus_raw=self.corpus, profile_raw=self.profile,
                                inputs=self.inputs)['claim']
+
+    def test_cli_rejects_status_options_with_actual_family_and_option(self):
+        options = ('fixture', 'caller-package', 'provider-package', 'caller-content',
+                   'provider-content', 'permission', 'resource')
+        selection_path = ROOT / 'policy/fixtures/setblock-legacy-effects.json'
+        common = ['--selection', str(selection_path), '--envelope', '/dev/null',
+                  '--policy', '/dev/null', '--corpus', '/dev/null', '--profile', '/dev/null']
+        for family in ('getblock', 'setblock', 'setblock-envelope'):
+            for option in options:
+                with self.subTest(family=family, option=option):
+                    proc = subprocess.run([sys.executable, '-B', '-m', 'policy.v2_adapter',
+                                           '--family', family, *common, '--' + option, '/dev/null'],
+                                          cwd=ROOT, text=True, capture_output=True)
+                    self.assertEqual(proc.returncode, 2)
+                    self.assertEqual(proc.stdout, '')
+                    self.assertEqual(proc.stderr.strip(), f'{family} does not accept --{option}')
 
     def test_positive_and_unassessed(self):
         result = self.run_case()
