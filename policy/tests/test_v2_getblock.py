@@ -79,7 +79,9 @@ class GetblockTests(unittest.TestCase):
              patch('policy.oracle.evaluate_call', return_value=evaluated):
             self.assertEqual(self.run_case()['policy']['status'], 'assessed')
             self.envelope['claim']['reference'] = self.envelope['claim']['verdict'] = None
-            self.assertEqual(self.run_case()['policy']['status'], 'unassessed')
+            unassessed = self.run_case()
+            self.assertEqual((unassessed['gate'], unassessed['policy']['status']),
+                             ('allow', 'unassessed'))
             self.envelope['claim']['reference'], self.envelope['claim']['verdict'] = copy.deepcopy(self.selection['claim']['reference']), 'intended_access'
             for field, bad in (('perm', 'write'), ('function', 'setBlockDetect'),
                                ('group', 'root'), ('object', 'other')):
