@@ -122,7 +122,7 @@ def main(argv=None):
     import sys
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--family', choices=('status', 'setblock', 'setblock-envelope'), required=True)
+    parser.add_argument('--family', choices=('status', 'setblock', 'setblock-envelope', 'getblock'), required=True)
     for name in ('selection', 'envelope', 'policy', 'corpus', 'profile'):
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--fixture', type=Path)
@@ -158,7 +158,11 @@ def main(argv=None):
                 if not separator or not name or not path or name in evidence:
                     raise ValueError('invalid or duplicate evidence argument')
                 evidence[name] = Path(path).read_bytes()
-            result = (assess_setblock_envelope(**common, inputs=evidence)
+            if args.family == 'getblock':
+                from .v2_getblock import assess_getblock
+                result = assess_getblock(**common, inputs=evidence)
+            else:
+                result = (assess_setblock_envelope(**common, inputs=evidence)
                       if args.family == 'setblock-envelope' else assess_setblock(**common, inputs=evidence))
     except (ValueError, OSError) as exc:
         print(str(exc), file=sys.stderr)

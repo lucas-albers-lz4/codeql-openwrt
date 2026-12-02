@@ -119,3 +119,34 @@ If the Linux libc evaluator cannot load or its locale APIs are unavailable, the
 envelope reports an unknown gate and an unassessed judgment. Evidence and
 contract validation errors remain errors. The existing `setblock` entry point
 retains its previous error behavior.
+
+## getBlockDevices source-table replay
+
+The explicit `getblock` family replays the existing neutral CSV and source
+observation at `usr/share/rpcd/ucode/luci` 481:18–481:54. Its independently
+selected document contains an exact `observation` and a `claim` with `context`,
+`scope`, `pairs`, `reference`, and `verdict`. `policy.v2_getblock.selection()`
+returns a detached example of the sole supported selection. The submitted
+`archived-getblock-caller-assessment` v2 envelope repeats the observation and
+claim; set both `reference` and `verdict` to JSON `null` to leave the caller
+unassessed. Both fields are required. Neither the CSV nor
+historical grant assessments select the caller or authority. The consumer
+projects only the independently selected mounts definition onto the exact
+`ubus_http:luci.getBlockDevices` entrypoint and
+`ubus:luci.getBlockDevices`/`invoke` pair; an omitted entrypoint in the registry
+is not a wildcard.
+
+The selected registry's fixed-popen example is `/sbin/block info`. Separately,
+the exact pinned source command is `popen('/sbin/block info 2>/dev/null')`;
+the shell redirection is part of the observed literal and is not inferred from
+the example. The modeled delegated gate checks the mounts fixture's ACL
+**read** match for that method, independently of the invoke expectation and
+helper. The root grant is supplementary and cannot supply the delegated caller.
+Missing input or unavailable Linux libc leaves the assessment unknown or
+unassessed; invalid supplied bytes and references are errors. On non-Linux
+hosts the gate remains unknown. The input hashes bind bytes to the selected
+context, not producer provenance. This source model assumes the HTTP route and
+object exist; it establishes neither live registration nor execution. The table does not resolve
+lexical shadowing or unmodeled call shapes. The API
+returns an in-memory result and the CLI prints it; neither changes v1 grants or
+reports. No new extraction or typed producer run is asserted.
