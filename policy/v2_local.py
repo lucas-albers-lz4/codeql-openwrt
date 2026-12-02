@@ -86,6 +86,13 @@ def verify(artifact_path, **inputs):
             or document['expected_envelope_sha256'] != 'sha256:' + hashlib.sha256(envelope_raw).hexdigest()
             or not same_json(document['envelope'], parse_json(envelope_raw))):
         raise ValueError('artifact framing or expected envelope mismatch')
+    # Validate the independently supplied selection and reference even if the
+    # current platform cannot rederive the persisted result.
+    expected = _artifact(**inputs)
+    selected_claim = parse_json(envelope_raw)['claim']
+    expected_policy = ({'status': 'unassessed'} if selected_claim['reference'] is None
+                       else {'status': 'assessed', 'reference': selected_claim['reference'],
+                             'verdict': selected_claim['verdict']})
     result = document['result']
     if (not isinstance(result, dict) or set(result) != {'observation', 'claim'}
             or not isinstance(inputs['selection'], dict)
@@ -95,12 +102,11 @@ def verify(artifact_path, **inputs):
                                        'typed_unknowns', 'typed_assumptions'}
             or result['claim']['gate'] != 'allow' or result['claim']['modeled_gate'] != 'allow'
             or result['claim']['observation'] != 'archived-neutral-observation'
-            or not isinstance(result['claim']['policy'], dict)
-            or result['claim']['policy'].get('status') not in ('assessed', 'unassessed')
+            or not same_json(result['claim']['policy'], expected_policy)
             or any(not isinstance(result['claim'][key], list)
+                   or any(not isinstance(item, str) for item in result['claim'][key])
                    for key in ('limits', 'typed_unknowns', 'typed_assumptions'))):
         raise ValueError('invalid artifact result framing')
-    expected = _artifact(**inputs)
     if expected is None:
         return 'unknown'
     if actual != expected:

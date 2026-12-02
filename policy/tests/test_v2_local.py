@@ -38,7 +38,7 @@ class LocalTests(ArchivedEnvelopeTests):
         # Exercise file behavior on every platform; this mock is not Linux evidence.
         result = {'observation': copy.deepcopy(self.selected['observation']), 'claim': {
             'observation': 'archived-neutral-observation', 'gate': 'allow',
-            'policy': {'status': 'assessed'}, 'modeled_gate': 'allow', 'limits': ['synthetic test'], 'typed_unknowns': [], 'typed_assumptions': []}}
+            'policy': {'status': 'assessed', 'reference': copy.deepcopy(self.chosen['reference']), 'verdict': 'intended_access'}, 'modeled_gate': 'allow', 'limits': ['synthetic test'], 'typed_unknowns': [], 'typed_assumptions': []}}
         with tempfile.TemporaryDirectory() as temp, patch('policy.v2_local.assess_setblock_envelope', return_value=result):
             target = Path(temp) / v2_local.FILENAME
             self.assertEqual(v2_local.write(temp, **self.kwargs()), 'written')
@@ -51,8 +51,8 @@ class LocalTests(ArchivedEnvelopeTests):
                 v2_local.verify(target, **kwargs)
             altered = json.loads(original)
             altered['result']['claim']['limits'] = ['forged']
-            target.write_bytes(raw(altered))
-            with self.assertRaisesRegex(ValueError, 'framing|differs'):
+            target.write_bytes(v2_local._encode(altered))
+            with self.assertRaisesRegex(ValueError, 'differs from recomputed'):
                 v2_local.verify(target, **self.kwargs())
             with self.assertRaisesRegex(ValueError, 'existing artifact differs'):
                 v2_local.write(temp, **self.kwargs())
@@ -73,7 +73,7 @@ class LocalTests(ArchivedEnvelopeTests):
     def test_reference_mode_bound_even_if_each_is_valid(self):
         with tempfile.TemporaryDirectory() as temp:
             result = {'observation': self.selected['observation'], 'claim': {
-                'observation': 'archived-neutral-observation', 'gate': 'allow', 'policy': {'status': 'assessed'}, 'modeled_gate': 'allow', 'limits': [], 'typed_unknowns': [], 'typed_assumptions': []}}
+                'observation': 'archived-neutral-observation', 'gate': 'allow', 'policy': {'status': 'assessed', 'reference': copy.deepcopy(self.chosen['reference']), 'verdict': 'intended_access'}, 'modeled_gate': 'allow', 'limits': [], 'typed_unknowns': [], 'typed_assumptions': []}}
             with patch('policy.v2_local.assess_setblock_envelope', return_value=result):
                 self.assertEqual(v2_local.write(temp, **self.kwargs()), 'written')
                 target = Path(temp) / v2_local.FILENAME
@@ -83,6 +83,7 @@ class LocalTests(ArchivedEnvelopeTests):
                 with self.assertRaisesRegex(ValueError, 'expected envelope'):
                     v2_local.verify(target, **unassessed)
                 target.unlink()
+                result['claim']['policy'] = {'status': 'unassessed'}
                 self.assertEqual(v2_local.write(temp, **unassessed), 'written')
                 with self.assertRaisesRegex(ValueError, 'expected envelope'):
                     v2_local.verify(target, **assessed)
@@ -101,7 +102,7 @@ class LocalTests(ArchivedEnvelopeTests):
 
     def test_malformed_artifacts_and_link_failure(self):
         result = {'observation': self.selected['observation'], 'claim': {
-            'observation': 'archived-neutral-observation', 'gate': 'allow', 'policy': {'status': 'assessed'}, 'modeled_gate': 'allow', 'limits': [], 'typed_unknowns': [], 'typed_assumptions': []}}
+            'observation': 'archived-neutral-observation', 'gate': 'allow', 'policy': {'status': 'assessed', 'reference': copy.deepcopy(self.chosen['reference']), 'verdict': 'intended_access'}, 'modeled_gate': 'allow', 'limits': [], 'typed_unknowns': [], 'typed_assumptions': []}}
         with tempfile.TemporaryDirectory() as temp, patch('policy.v2_local.assess_setblock_envelope', return_value=result):
             target = Path(temp) / v2_local.FILENAME
             with patch('policy.v2_local.os.link', side_effect=OSError('link failure')):
@@ -150,3 +151,74 @@ class LocalTests(ArchivedEnvelopeTests):
             self.assertEqual(v2_local.verify(target, **unassessed), 'verified')
             with self.assertRaisesRegex(ValueError, 'expected envelope'):
                 v2_local.verify(target, **assessed)
+
+    def test_unknown_still_rejects_policy_and_list_tampering(self):
+        result = {'observation': self.selected['observation'], 'claim': {
+            'observation': 'archived-neutral-observation', 'gate': 'allow', 'modeled_gate': 'allow',
+            'policy': {'status': 'assessed', 'reference': copy.deepcopy(self.chosen['reference']),
+                       'verdict': 'intended_access'},
+            'limits': [], 'typed_unknowns': [], 'typed_assumptions': []}}
+        with tempfile.TemporaryDirectory() as temp, patch('policy.v2_local.assess_setblock_envelope', return_value=result) as adapter:
+            v2_local.write(temp, **self.kwargs())
+            target = Path(temp) / v2_local.FILENAME
+            original = json.loads(target.read_bytes())
+            adapter.return_value = {'claim': {'observation': 'unknown', 'gate': 'unknown'}}
+            self.assertEqual(v2_local.verify(target, **self.kwargs()), 'unknown')
+            for key, value in (('policy', {'status': 'unassessed'}),
+                               ('policy', {'status': 'assessed', 'reference': {'id': 'wrong'}, 'verdict': 'intended_access'}),
+                               ('policy', {'status': 'assessed', 'reference': self.chosen['reference'], 'verdict': 'wrong'}),
+                               ('limits', [None])):
+                altered = copy.deepcopy(original)
+                altered['result']['claim'][key] = value
+                target.write_bytes(v2_local._encode(altered))
+                with self.subTest(key=key, value=value), self.assertRaisesRegex(ValueError, 'result framing'):
+                    v2_local.verify(target, **self.kwargs())
+
+    @unittest.skipUnless(sys.platform == 'linux', 'requires Linux libc evaluator')
+    def test_linux_cli_round_trip_and_legacy_readers(self):
+        import subprocess
+        from policy import interchange_contract
+        from policy.tests.test_v2_adapter import retained_inventory
+        with tempfile.TemporaryDirectory() as temp:
+            base = Path(temp)
+            out = base / 'out'
+            out.mkdir()
+            values = {'selection': raw(self.selected), 'envelope': raw(self.submitted),
+                      'policy': self.policy, 'corpus': self.corpus, 'profile': self.profile}
+            common = []
+            for name, value in values.items():
+                path = base / name
+                path.write_bytes(value)
+                common.extend(['--' + name, str(path)])
+            for name, value in self.inputs.items():
+                path = base / ('evidence-' + name)
+                path.write_bytes(value)
+                common.extend(['--evidence', name + '=' + str(path)])
+            before = retained_inventory()
+            command = [sys.executable, '-B', '-m', 'policy.v2_local']
+            write = subprocess.run(command + ['write', '--output-dir', str(out)] + common, capture_output=True, text=True)
+            self.assertEqual((write.returncode, write.stdout), (0, 'written\n'), write.stderr)
+            target = out / v2_local.FILENAME
+            document = json.loads(target.read_bytes())
+            self.assertEqual(document['envelope'], self.submitted)
+            self.assertEqual(document['result']['observation'], self.selected['observation'])
+            claim = document['result']['claim']
+            self.assertEqual(claim['policy'], {'status': 'assessed', 'reference': self.chosen['reference'],
+                                              'verdict': 'intended_access'})
+            typed = json.loads(self.inputs['typed'])[0]
+            self.assertEqual(claim['typed_assumptions'], typed['assumptions'])
+            self.assertEqual(claim['typed_unknowns'], typed['unknowns'])
+            verify = subprocess.run(command + ['verify', '--artifact', str(target)] + common, capture_output=True, text=True)
+            self.assertEqual((verify.returncode, verify.stdout), (0, 'verified\n'), verify.stderr)
+            docs = base / 'docs'
+            docs.mkdir()
+            (docs / sorted(interchange_contract.TYPED_ARRAY_NAMES)[0]).write_bytes(target.read_bytes())
+            with self.assertRaises(interchange_contract.ContractError):
+                interchange_contract._typed_arrays(base)
+            legacy = subprocess.run([sys.executable, '-B', '-m', 'policy.setblock_table',
+                                     '--typed-json', str(target), '--source-root',
+                                     str(Path(__file__).resolve().parents[2] / 'policy/fixtures/getblock-source')],
+                                    capture_output=True, text=True)
+            self.assertNotEqual(legacy.returncode, 0)
+            self.assertIn('expected exactly one typed setBlockDetect record', legacy.stderr)
+            self.assertEqual(retained_inventory(), before)
