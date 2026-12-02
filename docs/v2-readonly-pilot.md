@@ -128,7 +128,8 @@ selected document contains an exact `observation` and a `claim` with `context`,
 `scope`, `pairs`, `reference`, and `verdict`. `policy.v2_getblock.selection()`
 returns a detached example of the sole supported selection. The submitted
 `archived-getblock-caller-assessment` v2 envelope repeats the observation and
-claim; it may omit both reference and verdict to leave the caller unassessed. Neither the CSV nor
+claim; set both `reference` and `verdict` to JSON `null` to leave the caller
+unassessed. Both fields are required. Neither the CSV nor
 historical grant assessments select the caller or authority. The consumer
 projects only the independently selected mounts definition onto the exact
 `ubus_http:luci.getBlockDevices` entrypoint and

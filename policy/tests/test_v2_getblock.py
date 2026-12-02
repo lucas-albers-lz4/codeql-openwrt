@@ -89,6 +89,30 @@ class GetblockTests(unittest.TestCase):
                 self.assertEqual((result['gate'], result['policy']['status']), ('unknown', 'unassessed'))
                 setattr(matched, field, original)
 
+    def test_omitted_reference_or_verdict_is_rejected(self):
+        for field in ('reference', 'verdict'):
+            with self.subTest(field=field):
+                claim = self.envelope['claim']
+                saved = claim.pop(field)
+                with self.assertRaises(ResolutionError):
+                    self.run_case()
+                claim[field] = saved
+
+    def test_caller_input_mapping_is_snapshotted_before_hashing(self):
+        from policy.v2_adapter import _digest
+        observation = self.inputs['observation']
+
+        def mutate_after_check(raw):
+            digest = _digest(raw)
+            if raw == observation:
+                self.inputs['source'] = b'replaced after pin check began'
+            return digest
+
+        with patch('policy.v2_getblock._digest', side_effect=mutate_after_check):
+            result = self.run_case()
+        self.assertEqual(result['observation'], 'pinned-source-observation')
+        self.assertEqual(self.inputs['source'], b'replaced after pin check began')
+
     def test_selection_is_detached(self):
         first = selection()
         first['claim']['scope']['caller'] = 'root'

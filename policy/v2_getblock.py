@@ -43,7 +43,11 @@ def _assess_claim(*, selection, envelope_raw, policy_raw, corpus_raw, profile_ra
     for raw, pin in ((policy_raw, _REAL_POLICY), (corpus_raw, _REAL_CORPUS), (profile_raw, _REAL_PROFILE)):
         if raw is not None and (not isinstance(raw, bytes) or _digest(raw) != pin):
             raise ResolutionError('selected byte identity mismatch')
-    if not isinstance(inputs, dict) or set(inputs) - set(_PINS):
+    if not isinstance(inputs, dict):
+        raise ResolutionError('invalid evidence inputs')
+    # Freeze the caller's mapping before checking and consuming its byte values.
+    inputs = dict(inputs)
+    if set(inputs) - set(_PINS):
         raise ResolutionError('invalid evidence inputs')
     if any(not isinstance(v, bytes) or _digest(v) != _PINS[k] for k, v in inputs.items()):
         raise ResolutionError('evidence byte identity mismatch')
