@@ -149,9 +149,12 @@ def main(argv=None):
                                    permission_raw=args.permission.read_bytes() if args.permission else None,
                                    resource_raw=args.resource.read_bytes() if args.resource else None)
         else:
-            if any((args.fixture, args.caller_package, args.provider_package, args.caller_content,
-                    args.provider_content, args.permission, args.resource)):
-                raise ValueError('setblock does not accept --fixture')
+            status_options = ('fixture', 'caller_package', 'provider_package', 'caller_content',
+                              'provider_content', 'permission', 'resource')
+            unsupported = ['--' + name.replace('_', '-') for name in status_options
+                           if getattr(args, name) is not None]
+            if unsupported:
+                raise ValueError(f"{args.family} does not accept {', '.join(unsupported)}")
             evidence = {}
             for item in args.evidence:
                 name, separator, path = item.partition('=')
