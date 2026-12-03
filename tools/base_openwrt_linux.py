@@ -43,6 +43,11 @@ PROFILES = {
                                "a6b0fc0935cbfeedb810e6e991b6940f71548ea7",
                                "de14a9d5bcd20f60aa252772e60516545ccd0aa69805a4ebbbf8995ba30d9c24",
                                "openwrt-packages-source-manifest-v1", 6, 0),
+    "adblock-snort": SourceProfile("packages", "https://github.com/openwrt/packages.git",
+                                  "07e0d16305d2b5903b37ad7913e33e18795f81a4",
+                                  "a6b0fc0935cbfeedb810e6e991b6940f71548ea7",
+                                  "a6e4018be5168c77785a8ddcc0ba8f1280a5491d07a368a258a8abb530bf4cb9",
+                                  "openwrt-packages-source-manifest-v1", 5, 3),
 }
 
 
@@ -92,15 +97,17 @@ def stage_profile(profile, repo, stage, env, spec=PROFILES["base"]):
             need(dest not in destinations, f"duplicate staged path: {dest}")
             destinations.add(dest)
             route = row["expected_route"]
-            need(route["classification"] == "plain" and route["reason"] in
-                 ("ucode_extension", "ucode_shebang", "rpcd_raw_mode_full_path"), f"unexpected route: {source}")
+            markup = route == {"classification": "markup", "reason": "markup_tag_content"}
+            plain = route["classification"] == "plain" and route["reason"] in (
+                "ucode_extension", "ucode_shebang", "rpcd_raw_mode_full_path")
+            need(plain or markup, f"unexpected route: {source}")
             out = stage / dest
             out.parent.mkdir(parents=True, exist_ok=True)
             with out.open("xb") as handle:
                 handle.write(data)
             files.append({"path": str(dest), "sha256": expected, "expect_success": True,
-                          "route": {**route, "status": "plain_route_selected",
-                                    "inconclusive_reason": None}})
+                          "route": {**route, "status": "inconclusive" if markup else "plain_route_selected",
+                                    "inconclusive_reason": "markup_not_modeled" if markup else None}})
     return files
 
 
@@ -189,7 +196,9 @@ def finish(run, profile, files, producer_root, bootstrap, lock, spec):
         "excluded": profile["excluded"], "sarif": receipt["sarif"],
         "triage_status": result["status"], "actual_package_installed_bytes_verified": False,
     })
-    print(f"{result['status']}: {len(expected)} extracted, {result['result_count']} findings")
+    inconclusive = sum(route["status"] == "inconclusive" for route in routes.values())
+    print(f"{result['status']}: {len(expected)} extracted, {inconclusive} inconclusive routes, "
+          f"{result['result_count']} findings")
 
 
 def main():

@@ -10,11 +10,13 @@ on:
         options:
           - base
           - mwan3-uvol
+          - adblock-snort
   pull_request:
     paths:
       - '.github/workflows/base-openwrt-ucode.yml'
       - 'docs/openwrt-base-only-manifest.json'
       - 'docs/openwrt-mwan3-uvol-source-manifest.json'
+      - 'docs/openwrt-adblock-snort-source-manifest.json'
       - 'docs/r3-release-lock.json'
       - 'docs/r25-package-lock.json'
       - 'tools/base_openwrt_linux.py'
@@ -67,6 +69,7 @@ jobs:
           case "$PROFILE" in
             base) manifest=docs/openwrt-base-only-manifest.json ;;
             mwan3-uvol) manifest=docs/openwrt-mwan3-uvol-source-manifest.json ;;
+            adblock-snort) manifest=docs/openwrt-adblock-snort-source-manifest.json ;;
             *) exit 2 ;;
           esac
           python3 -B -m tools.base_openwrt_linux \

@@ -31,3 +31,10 @@ the rpcd raw route. The `uvol` executable uses the shebang route. Four
 `usr/sbin/mwan3` belongs to a different language and is outside the
 profile. Retrieve the `packages-openwrt-ucode-<run>-<attempt>`
 artifact for the package source scan. See [issue #289](https://github.com/lucas-albers-lz4/codeql-openwrt/issues/289).
+
+Select `adblock-snort` for two plain `adblock-fast` sources and
+three `snort3` markup sources at the same packages feed pin. The
+manifest excludes three test mocks. The scan stages original Git bytes.
+The package recipe rewrites the version in `adblock-fast.uc`.
+Markup extraction and model support are reported separately, with
+`markup_not_modeled` retained for these three routes.
