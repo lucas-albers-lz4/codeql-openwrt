@@ -1,0 +1,52 @@
+{
+  "configuration_assumptions": [
+    "Pinned Git source projected to recipe paths. The librespeed-common install recipe substitutes the package version into the aggregator."
+  ],
+  "excluded": [],
+  "schema": "openwrt-packages-source-manifest-v1",
+  "selected": [
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      },
+      "git_blob": "2c3a078b8dce35b412ddeb516b0945b86d3b4367",
+      "package_owner": "librespeed-common",
+      "proposed_installed_path": "usr/libexec/librespeed-aggregate",
+      "repo": "packages",
+      "source_commit": "07e0d16305d2b5903b37ad7913e33e18795f81a4",
+      "source_path": "utils/librespeed-common/files/librespeed-aggregate",
+      "source_sha256": "df226ea885b9b7cae910af86360727c3ff6b1e971887ad88f76c84eaf8d2ddf4"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "rpcd_raw_mode_full_path"
+      },
+      "git_blob": "fee8b9751a6b8af50475d3debf3643cd8fdf0ab6",
+      "package_owner": "librespeed-common",
+      "proposed_installed_path": "usr/share/rpcd/ucode/librespeed.uc",
+      "repo": "packages",
+      "source_commit": "07e0d16305d2b5903b37ad7913e33e18795f81a4",
+      "source_path": "utils/librespeed-common/files/librespeed.uc",
+      "source_sha256": "921964c56638793e539a67644b0de849eeaf27c2fb858d346a438552ef7641b9"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      },
+      "git_blob": "5acd60b04f5c0ce3a78b37d6f7587b6605ab5184",
+      "package_owner": "uneighbord",
+      "proposed_installed_path": "usr/sbin/uneighbord",
+      "repo": "packages",
+      "source_commit": "07e0d16305d2b5903b37ad7913e33e18795f81a4",
+      "source_path": "net/uneighbord/files/usr/sbin/uneighbord",
+      "source_sha256": "af610743fdfbb437307117c59d36db8d73a7d9973dea390e2c8da530ad3f2bbd"
+    }
+  ],
+  "source": {
+    "commit": "07e0d16305d2b5903b37ad7913e33e18795f81a4",
+    "tree": "a6b0fc0935cbfeedb810e6e991b6940f71548ea7"
+  }
+}
