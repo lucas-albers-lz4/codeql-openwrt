@@ -2,10 +2,22 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.base_openwrt_linux import ROOT, read_profile, safe_path
+from tools.base_openwrt_linux import PROFILES, ROOT, read_profile, safe_path
 
 
 class BaseOpenWrtTests(unittest.TestCase):
+    def test_package_profile_preserves_route_discriminators(self):
+        manifest = ROOT / "docs/openwrt-mwan3-uvol-source-manifest.json"
+        profile = read_profile(manifest, PROFILES["mwan3-uvol"])
+        routes = {row["proposed_installed_path"]: row["expected_route"]["reason"]
+                  for row in profile["selected"]}
+        self.assertEqual(len(routes), 6)
+        self.assertEqual(routes["usr/share/rpcd/ucode/mwan3"], "rpcd_raw_mode_full_path")
+        self.assertEqual(routes["usr/sbin/uvol"], "ucode_shebang")
+        self.assertNotIn("usr/sbin/mwan3", routes)
+        with self.assertRaisesRegex(RuntimeError, "manifest digest drift"):
+            read_profile(manifest)
+
     def test_profile_exact_inventory(self):
         profile = read_profile(ROOT / "docs/openwrt-base-only-manifest.json")
         sources = {row["source_path"] for row in profile["selected"]}

@@ -1,0 +1,91 @@
+{
+  "configuration_assumptions": [
+    "Source files projected to the destinations in the pinned mwan3 and uvol package recipes. Package build and runtime configuration are outside this profile."
+  ],
+  "excluded": [],
+  "schema": "openwrt-packages-source-manifest-v1",
+  "selected": [
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "rpcd_raw_mode_full_path"
+      },
+      "git_blob": "2e145c72e5c24053c17b80427e82aca1b9c730bd",
+      "package_owner": "mwan3",
+      "proposed_installed_path": "usr/share/rpcd/ucode/mwan3",
+      "repo": "packages",
+      "source_commit": "07e0d16305d2b5903b37ad7913e33e18795f81a4",
+      "source_path": "net/mwan3/files/usr/share/rpcd/ucode/mwan3",
+      "source_sha256": "407610283e5e809e157a739d911403595122161fab4437eb150bb49c7dfbebf2"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      },
+      "git_blob": "2e2ea2928bec244bb42dce8332af52e06f70d932",
+      "package_owner": "uvol",
+      "proposed_installed_path": "usr/sbin/uvol",
+      "repo": "packages",
+      "source_commit": "07e0d16305d2b5903b37ad7913e33e18795f81a4",
+      "source_path": "utils/uvol/files/uvol",
+      "source_sha256": "97dda9ef432ae84e4f8efb5d3903fad484fcf69ab043b77dd97ae059bb775498"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "f76508657feacc021f95d516d2bc134493f638f6",
+      "package_owner": "uvol",
+      "proposed_installed_path": "usr/lib/uvol/blockdev_common.uc",
+      "repo": "packages",
+      "source_commit": "07e0d16305d2b5903b37ad7913e33e18795f81a4",
+      "source_path": "utils/uvol/files/blockdev_common.uc",
+      "source_sha256": "a2f9a68f7ba15355534abde0e7f6e5fb0c3b87e6abede9a1fca8a71da030da2e"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "be3bae13639b5632d62d9d4dc3e2ca0353c37fb7",
+      "package_owner": "uvol",
+      "proposed_installed_path": "usr/lib/uvol/uci.uc",
+      "repo": "packages",
+      "source_commit": "07e0d16305d2b5903b37ad7913e33e18795f81a4",
+      "source_path": "utils/uvol/files/uci.uc",
+      "source_sha256": "10553087392f0785e070c27e5fad5c477b087dcd362ea4b22876412125c749e1"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "c93a50e8e60ad046c9fec91c3b1f19c60a9e7bdb",
+      "package_owner": "uvol",
+      "proposed_installed_path": "usr/lib/uvol/backends/lvm.uc",
+      "repo": "packages",
+      "source_commit": "07e0d16305d2b5903b37ad7913e33e18795f81a4",
+      "source_path": "utils/uvol/files/lvm.uc",
+      "source_sha256": "13508790b0f326b68a9f19749a84799aa281dce95375ece12f2d1f6ea58d275f"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "8b46112c75383c332f2578e64ef2055432c19483",
+      "package_owner": "uvol",
+      "proposed_installed_path": "usr/lib/uvol/backends/ubi.uc",
+      "repo": "packages",
+      "source_commit": "07e0d16305d2b5903b37ad7913e33e18795f81a4",
+      "source_path": "utils/uvol/files/ubi.uc",
+      "source_sha256": "5cba856ce13aad3c140b3169fa89a4affe8b2a2bcae38931f32dfb8edeb27f14"
+    }
+  ],
+  "source": {
+    "commit": "07e0d16305d2b5903b37ad7913e33e18795f81a4",
+    "tree": "a6b0fc0935cbfeedb810e6e991b6940f71548ea7"
+  }
+}

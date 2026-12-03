@@ -1,11 +1,20 @@
-name: Base OpenWrt released ucode scan
+name: Pinned OpenWrt released ucode scan
 
 on:
   workflow_dispatch:
+    inputs:
+      profile:
+        description: Pinned source profile
+        type: choice
+        default: base
+        options:
+          - base
+          - mwan3-uvol
   pull_request:
     paths:
       - '.github/workflows/base-openwrt-ucode.yml'
       - 'docs/openwrt-base-only-manifest.json'
+      - 'docs/openwrt-mwan3-uvol-source-manifest.json'
       - 'docs/r3-release-lock.json'
       - 'docs/r25-package-lock.json'
       - 'tools/base_openwrt_linux.py'
@@ -38,6 +47,9 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
+    concurrency:
+      group: pinned-openwrt-source-scan
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -47,19 +59,25 @@ jobs:
       - name: Scan pinned OpenWrt sources with the released bundle
         env:
           GH_TOKEN: ${{ github.token }}
+          PROFILE: ${{ inputs.profile }}
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           run_id="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          case "$PROFILE" in
+            base) manifest=docs/openwrt-base-only-manifest.json ;;
+            mwan3-uvol) manifest=docs/openwrt-mwan3-uvol-source-manifest.json ;;
+            *) exit 2 ;;
+          esac
           python3 -B -m tools.base_openwrt_linux \
-            docs/r3-release-lock.json docs/openwrt-base-only-manifest.json \
+            --profile "$PROFILE" docs/r3-release-lock.json "$manifest" \
             "$RUNNER_TEMP/base-openwrt-$run_id" "$run_id"
 
       - name: Retain base scan evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: base-openwrt-ucode-${{ github.run_id }}-${{ github.run_attempt }}
+          name: ${{ inputs.profile == 'base' && 'base-openwrt-ucode' || 'packages-openwrt-ucode' }}-${{ github.run_id }}-${{ github.run_attempt }}
           if-no-files-found: error
           retention-days: 30
           path: |
