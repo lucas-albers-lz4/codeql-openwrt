@@ -48,6 +48,12 @@ PROFILES = {
                                   "a6b0fc0935cbfeedb810e6e991b6940f71548ea7",
                                   "a6e4018be5168c77785a8ddcc0ba8f1280a5491d07a368a258a8abb530bf4cb9",
                                   "openwrt-packages-source-manifest-v1", 5, 3),
+    "librespeed-uneighbord": SourceProfile(
+        "packages", "https://github.com/openwrt/packages.git",
+        "07e0d16305d2b5903b37ad7913e33e18795f81a4",
+        "a6b0fc0935cbfeedb810e6e991b6940f71548ea7",
+        "bf652e49ad24939f06d2a4c611dee87909fce7ee4511b8fe3e866a028f4f4e98",
+        "openwrt-packages-source-manifest-v1", 3, 0),
 }
 
 

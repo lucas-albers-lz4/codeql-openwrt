@@ -38,3 +38,8 @@ manifest excludes three test mocks. The scan stages original Git bytes.
 The package recipe rewrites the version in `adblock-fast.uc`.
 Markup extraction and model support are reported separately, with
 `markup_not_modeled` retained for these three routes.
+
+Select `librespeed-uneighbord` for two executable shebang sources and
+the Librespeed rpcd backend, which takes the raw rpcd route at its staged path.
+The sources are pinned Git bytes. The Librespeed package recipe substitutes
+its version into the aggregator during installation.
