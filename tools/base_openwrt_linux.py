@@ -151,6 +151,14 @@ def finish(run, profile, files, producer_root, bootstrap, lock, spec):
          "producer extraction differs from the base oracle")
     need(receipt["stage_files"] == {row["path"]: row["sha256"] for row in files},
          "producer stage bytes differ from the base oracle")
+    routing_path = producer_root / "output/routing.json"
+    need(digest(routing_path) == receipt["routing_sha256"], "producer routing digest differs")
+    decisions = json.loads(routing_path.read_bytes())["decisions"]
+    expected_routes = {row["path"]: row["route"] for row in files}
+    routes = {row["installed_path"]: {key: row.get(key) for key in
+              ("classification", "reason", "status", "inconclusive_reason")} for row in decisions}
+    need(len(decisions) == len(expected_routes) and routes == expected_routes,
+         "producer observed routes differ from the source oracle")
     acceptance = out / "event-triage-input.json"
     write_json(acceptance, {
         "schema": EVENT_SCHEMA, "producer": bootstrap["producer"],
@@ -169,7 +177,6 @@ def finish(run, profile, files, producer_root, bootstrap, lock, spec):
     })
     result = triage(sarif, acceptance, triage_receipt, run.root / "stage")
     write_json(out / "triage.json", result)
-    routes = {r["path"]: r["route"] for r in files}
     base = spec.repository == "openwrt"
     filename = "coverage-base-openwrt.json" if base else "coverage-packages-openwrt.json"
     schema = "ucode-base-openwrt-coverage-v1" if base else "ucode-packages-openwrt-coverage-v1"
