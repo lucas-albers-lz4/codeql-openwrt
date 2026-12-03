@@ -1,0 +1,106 @@
+{
+  "configuration_assumptions": [
+    "Source-staged profile. The adblock-fast recipe rewrites adblock-fast.uc during packaging. Markup extraction and model support are reported separately."
+  ],
+  "excluded": [
+    {
+      "git_blob": "fd2bbf0da058267681b58d01e021d3e22e6128cb",
+      "package_owner": "adblock-fast",
+      "reason": "test mock outside product install rule",
+      "repo": "packages",
+      "source_commit": "07e0d16305d2b5903b37ad7913e33e18795f81a4",
+      "source_path": "net/adblock-fast/tests/lib/mocklib.uc",
+      "source_sha256": "175d8a671c7117943342968a7b2a2ca2de1f512f830a15508d219dbbaf7b9418"
+    },
+    {
+      "git_blob": "ee6d48788457f6e909151bc2e78271a57917ee57",
+      "package_owner": "adblock-fast",
+      "reason": "test mock outside product install rule",
+      "repo": "packages",
+      "source_commit": "07e0d16305d2b5903b37ad7913e33e18795f81a4",
+      "source_path": "net/adblock-fast/tests/lib/mocklib/ubus.uc",
+      "source_sha256": "7b2863e84460ab056322d60662cc2f6e978f82cc544a16a50fd308564331f551"
+    },
+    {
+      "git_blob": "155cbef89d5dd00e79b2c06e0a162c4aa8006d75",
+      "package_owner": "adblock-fast",
+      "reason": "test mock outside product install rule",
+      "repo": "packages",
+      "source_commit": "07e0d16305d2b5903b37ad7913e33e18795f81a4",
+      "source_path": "net/adblock-fast/tests/lib/mocklib/uci.uc",
+      "source_sha256": "dd8f41b03feff8f2183470f554fa13a0a813dc3a8832da000ca5e014b7c308f7"
+    }
+  ],
+  "schema": "openwrt-packages-source-manifest-v1",
+  "selected": [
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "55cfd30bfb0849701ebae44705df23a29ed17f91",
+      "package_owner": "adblock-fast",
+      "proposed_installed_path": "lib/adblock-fast/adblock-fast.uc",
+      "repo": "packages",
+      "source_commit": "07e0d16305d2b5903b37ad7913e33e18795f81a4",
+      "source_path": "net/adblock-fast/files/lib/adblock-fast/adblock-fast.uc",
+      "source_sha256": "19727b189472f380b9791b1fc37c4acdec60eea06650f7d845fea8fafbd49315"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "6c6314531521cd25fc512aecfd0526b1d08eef75",
+      "package_owner": "adblock-fast",
+      "proposed_installed_path": "lib/adblock-fast/cli.uc",
+      "repo": "packages",
+      "source_commit": "07e0d16305d2b5903b37ad7913e33e18795f81a4",
+      "source_path": "net/adblock-fast/files/lib/adblock-fast/cli.uc",
+      "source_sha256": "97d650438ffb335bdb575122225beb4057e551f5e1fc23cc53ad79f61198f7c9"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "markup_tag_content"
+      },
+      "git_blob": "33361f2b1d4598db513b1bdcecf24d0e060d6d95",
+      "package_owner": "snort3",
+      "proposed_installed_path": "usr/share/snort/main.uc",
+      "repo": "packages",
+      "source_commit": "07e0d16305d2b5903b37ad7913e33e18795f81a4",
+      "source_path": "net/snort3/files/main.uc",
+      "source_sha256": "358b97e74b775508097f6e68be8b8d4a85bd073efd3baba9d5fa1a57648ed87d"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "markup_tag_content"
+      },
+      "git_blob": "74b1678d66fe8ede3be9fda009d96e5cad4c679f",
+      "package_owner": "snort3",
+      "proposed_installed_path": "usr/share/snort/templates/nftables.uc",
+      "repo": "packages",
+      "source_commit": "07e0d16305d2b5903b37ad7913e33e18795f81a4",
+      "source_path": "net/snort3/files/nftables.uc",
+      "source_sha256": "b17ccd65327024d8ca1744b43429718dc0d7c7c2ec4435de7dfe8f1237873ed0"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "markup_tag_content"
+      },
+      "git_blob": "6e14a0ab76128b1c73102140db157b174dab8ddf",
+      "package_owner": "snort3",
+      "proposed_installed_path": "usr/share/snort/templates/snort.uc",
+      "repo": "packages",
+      "source_commit": "07e0d16305d2b5903b37ad7913e33e18795f81a4",
+      "source_path": "net/snort3/files/snort.uc",
+      "source_sha256": "1ccf9d9df16a3bed345443ddb10bebc0f741e3d3acb3a082f094d8e62c472b65"
+    }
+  ],
+  "source": {
+    "commit": "07e0d16305d2b5903b37ad7913e33e18795f81a4",
+    "tree": "a6b0fc0935cbfeedb810e6e991b6940f71548ea7"
+  }
+}

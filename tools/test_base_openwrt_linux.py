@@ -6,6 +6,16 @@ from tools.base_openwrt_linux import PROFILES, ROOT, read_profile, safe_path
 
 
 class BaseOpenWrtTests(unittest.TestCase):
+    def test_mixed_package_profile_includes_markup_and_excludes_mocks(self):
+        manifest = ROOT / "docs/openwrt-adblock-snort-source-manifest.json"
+        profile = read_profile(manifest, PROFILES["adblock-snort"])
+        self.assertEqual(sum(row["expected_route"]["classification"] == "markup"
+                             for row in profile["selected"]), 3)
+        self.assertEqual(len(profile["excluded"]), 3)
+        self.assertTrue(all("/tests/" in row["source_path"] for row in profile["excluded"]))
+        with self.assertRaisesRegex(RuntimeError, "manifest digest drift"):
+            read_profile(manifest, PROFILES["mwan3-uvol"])
+
     def test_package_profile_preserves_route_discriminators(self):
         manifest = ROOT / "docs/openwrt-mwan3-uvol-source-manifest.json"
         profile = read_profile(manifest, PROFILES["mwan3-uvol"])
