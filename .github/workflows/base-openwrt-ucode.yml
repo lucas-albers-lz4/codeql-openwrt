@@ -1,0 +1,69 @@
+name: Base OpenWrt released ucode scan
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/base-openwrt-ucode.yml'
+      - 'docs/openwrt-base-only-manifest.json'
+      - 'docs/r3-release-lock.json'
+      - 'docs/r25-package-lock.json'
+      - 'tools/base_openwrt_linux.py'
+      - 'tools/test_base_openwrt_linux.py'
+      - 'tools/r3_linux_handoff.py'
+      - 'tools/r25_package_handoff.py'
+      - 'tools/sarif_accept.py'
+      - 'tools/test_r25_package_handoff.py'
+      - 'policy/tests/test_r3_linux_handoff.py'
+      - 'policy/tests/test_sarif_accept.py'
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Verify the base scan contract
+        run: >-
+          python3 -B -m unittest -v tools.test_base_openwrt_linux
+          policy.tests.test_r3_linux_handoff policy.tests.test_sarif_accept
+          tools.test_r25_package_handoff
+
+  scan:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Scan pinned OpenWrt sources with the released bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          run_id="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          python3 -B -m tools.base_openwrt_linux \
+            docs/r3-release-lock.json docs/openwrt-base-only-manifest.json \
+            "$RUNNER_TEMP/base-openwrt-$run_id" "$run_id"
+
+      - name: Retain base scan evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: base-openwrt-ucode-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: error
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/base-openwrt-${{ github.run_id }}-${{ github.run_attempt }}/*.json
+            ${{ runner.temp }}/base-openwrt-${{ github.run_id }}-${{ github.run_attempt }}/out/**
+            ${{ runner.temp }}/base-openwrt-${{ github.run_id }}-${{ github.run_attempt }}/producer-run/*.json
+            ${{ runner.temp }}/base-openwrt-${{ github.run_id }}-${{ github.run_attempt }}/producer-run/output/**

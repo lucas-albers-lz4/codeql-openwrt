@@ -179,11 +179,13 @@ def query_id(path: Path) -> str:
 
 
 
-def bootstrap_verified_release(run: Run, lock: dict) -> dict:
+def bootstrap_verified_release(run: Run, lock: dict, *, release_env: dict | None = None) -> dict:
     """Verify immutable R3 release, producer bundle, CodeQL and exact default suite.
 
     This is the shared, query-free bootstrap boundary for released package lanes.
     It deliberately performs no database creation or query execution.
+    A caller with a token-free run environment can pass a separate environment
+    for the two GitHub release metadata commands.
     """
     pinned(lock)
     release, cli = lock["release"], lock["codeql"]
@@ -195,11 +197,12 @@ def bootstrap_verified_release(run: Run, lock: dict) -> dict:
     need(tag_commit == release["commit"], "release tag resolves to wrong producer commit")
     api = f"https://api.github.com/repos/lucas-albers-lz4/codeql-ucode/releases/tags/{release['tag']}"
     release_json = run.root / "downloads/release.json"
-    release_response = run.call("release-api", ["gh", "api", api])
+    release_response = run.call("release-api", ["gh", "api", api], env=release_env)
     release_json.write_text(release_response)
     published = json.loads(release_response)
     immutable = json.loads(run.call("release-immutability", ["gh", "release", "view", release["tag"],
-                       "--repo", "lucas-albers-lz4/codeql-ucode", "--json", "isImmutable"]))
+                       "--repo", "lucas-albers-lz4/codeql-ucode", "--json", "isImmutable"],
+                       env=release_env))
     validate_release_state(release, published, immutable)
     need(published.get("tag_name") == release["tag"], "GitHub release tag mismatch")
     assets = [a for a in published.get("assets", []) if a.get("browser_download_url") == release["asset_url"]]

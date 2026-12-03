@@ -1,0 +1,28 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from tools.base_openwrt_linux import ROOT, read_profile, safe_path
+
+
+class BaseOpenWrtTests(unittest.TestCase):
+    def test_profile_exact_inventory(self):
+        profile = read_profile(ROOT / "docs/openwrt-base-only-manifest.json")
+        sources = {row["source_path"] for row in profile["selected"]}
+        targets = {row["proposed_installed_path"] for row in profile["selected"]}
+        self.assertEqual((len(sources), len(targets)), (51, 51))
+        self.assertNotIn(profile["excluded"][0]["source_path"], sources)
+        self.assertIn(profile["excluded"][0]["proposed_installed_path"], targets)
+
+    def test_manifest_mutation_fails_before_staging(self):
+        original = ROOT / "docs/openwrt-base-only-manifest.json"
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest = Path(tmp) / "manifest.json"
+            manifest.write_bytes(original.read_bytes() + b" ")
+            with self.assertRaisesRegex(RuntimeError, "manifest digest drift"):
+                read_profile(manifest)
+
+    def test_stage_paths_are_relative_and_canonical(self):
+        for value in ("../outside", "/tmp/abs", "foo/../bar", "foo//bar", "."):
+            with self.subTest(value=value), self.assertRaisesRegex(RuntimeError, "invalid"):
+                safe_path(value)
