@@ -1,7 +1,8 @@
 # Base OpenWrt ucode scan
 
-In GitHub Actions, select **Base OpenWrt released ucode scan**, then **Run
-workflow** on `main`. Retrieve the `base-openwrt-ucode-<run>-<attempt>`
+In GitHub Actions, select **Pinned OpenWrt released ucode scan**, then **Run
+workflow** on `main` with the default `base` profile.
+Retrieve the `base-openwrt-ucode-<run>-<attempt>`
 artifact for the selected and excluded source file identities, staged file
 accounting, extractor diagnostics, SARIF, and phase timings. Use the SARIF
 results for triage. A clean scan has no results from the resolved suite on
@@ -20,3 +21,13 @@ The job uses the immutable released producer and CodeQL from
 [`r3-release-lock.json`](r3-release-lock.json). The separate historical R3
 regression checks the positive and fixed controls. See [issue #56](https://github.com/lucas-albers-lz4/codeql-openwrt/issues/56)
 for the pilot acceptance criteria.
+
+Select `mwan3-uvol` to scan the separate packages-feed profile. It
+projects six source files from packages feed commit
+`07e0d16305d2b5903b37ad7913e33e18795f81a4` to the destinations
+in the reviewed recipes. The extensionless `mwan3` rpcd backend uses
+the rpcd raw route. The `uvol` executable uses the shebang route. Four
+`uvol` modules use the extension route. The shell script at
+`usr/sbin/mwan3` belongs to a different language and is outside the
+profile. Retrieve the `packages-openwrt-ucode-<run>-<attempt>`
+artifact for the package source scan. See [issue #289](https://github.com/lucas-albers-lz4/codeql-openwrt/issues/289).

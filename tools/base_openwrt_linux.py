@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 import sys
+from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 
 from tools.r25_package_handoff import clean_environment, verify_bundle_inputs
@@ -22,6 +23,29 @@ SOURCE_URL = "https://github.com/openwrt/openwrt.git"
 MANIFEST_DIGEST = "2af75fe89d0584aa06128634d4022391f0c31b4160e040e2b6c45403b99ad8f2"
 
 
+@dataclass(frozen=True)
+class SourceProfile:
+    repository: str
+    url: str
+    commit: str
+    tree: str
+    digest: str
+    schema: str
+    selected: int
+    excluded: int
+
+
+PROFILES = {
+    "base": SourceProfile("openwrt", SOURCE_URL, SOURCE_COMMIT, SOURCE_TREE,
+                          MANIFEST_DIGEST, "openwrt-base-only-source-manifest-v1", 51, 1),
+    "mwan3-uvol": SourceProfile("packages", "https://github.com/openwrt/packages.git",
+                               "07e0d16305d2b5903b37ad7913e33e18795f81a4",
+                               "a6b0fc0935cbfeedb810e6e991b6940f71548ea7",
+                               "de14a9d5bcd20f60aa252772e60516545ccd0aa69805a4ebbbf8995ba30d9c24",
+                               "openwrt-packages-source-manifest-v1", 6, 0),
+}
+
+
 def safe_path(value):
     parts = PurePosixPath(value)
     need(not parts.is_absolute() and value == parts.as_posix() and
@@ -31,30 +55,30 @@ def safe_path(value):
     return parts
 
 
-def read_profile(path):
+def read_profile(path, spec=PROFILES["base"]):
     raw = path.read_bytes()
-    need(hashlib.sha256(raw).hexdigest() == MANIFEST_DIGEST, "base manifest digest drift")
+    need(hashlib.sha256(raw).hexdigest() == spec.digest, "source manifest digest drift")
     profile = json.loads(raw)
-    need(profile["schema"] == "openwrt-base-only-source-manifest-v1" and
-         profile["source"]["commit"] == SOURCE_COMMIT, "wrong base source profile")
-    need(len(profile["selected"]) == 51 and len(profile["excluded"]) == 1,
+    need(profile["schema"] == spec.schema and
+         profile["source"]["commit"] == spec.commit, "wrong base source profile")
+    need(len(profile["selected"]) == spec.selected and len(profile["excluded"]) == spec.excluded,
          "base inventory size differs")
     return profile
 
 
-def stage_profile(profile, repo, stage, env):
+def stage_profile(profile, repo, stage, env, spec=PROFILES["base"]):
     def git(*args):
         return subprocess.check_output(["git", "--git-dir", str(repo), *args], env=env)
-    need(git("rev-parse", f"{SOURCE_COMMIT}^{{tree}}").decode().strip() == SOURCE_TREE,
+    need(git("rev-parse", f"{spec.commit}^{{tree}}").decode().strip() == spec.tree,
          "base source tree differs")
     sources, destinations, files = set(), set(), []
     for selected, rows in ((True, profile["selected"]), (False, profile["excluded"])):
         for row in rows:
             source = safe_path(row["source_path"])
-            need(row["repo"] == "openwrt" and row["source_commit"] == SOURCE_COMMIT
+            need(row["repo"] == spec.repository and row["source_commit"] == spec.commit
                  and source not in sources, f"unexpected source identity: {source}")
             sources.add(source)
-            entry = git("ls-tree", "-z", SOURCE_COMMIT, "--", str(source))
+            entry = git("ls-tree", "-z", spec.commit, "--", str(source))
             fields, name = entry.rstrip(b"\0").split(b"\t", 1)
             mode, kind, blob = fields.decode().split()
             need(name.decode() == str(source) and mode in ("100644", "100755") and
@@ -69,7 +93,7 @@ def stage_profile(profile, repo, stage, env):
             destinations.add(dest)
             route = row["expected_route"]
             need(route["classification"] == "plain" and route["reason"] in
-                 ("ucode_extension", "ucode_shebang"), f"unexpected route: {source}")
+                 ("ucode_extension", "ucode_shebang", "rpcd_raw_mode_full_path"), f"unexpected route: {source}")
             out = stage / dest
             out.parent.mkdir(parents=True, exist_ok=True)
             with out.open("xb") as handle:
@@ -80,8 +104,8 @@ def stage_profile(profile, repo, stage, env):
     return files
 
 
-def run_base(lock_path, manifest_path, run_root, run_id):
-    profile = read_profile(manifest_path)
+def run_base(lock_path, manifest_path, run_root, run_id, spec=PROFILES["base"]):
+    profile = read_profile(manifest_path, spec)
     lock = json.loads(lock_path.read_bytes())
     pinned(lock)
     package_lock = json.loads((ROOT / "docs/r25-package-lock.json").read_bytes())
@@ -98,14 +122,14 @@ def run_base(lock_path, manifest_path, run_root, run_id):
     release_env = {**run.env, "GH_TOKEN": os.environ["GH_TOKEN"], "GH_PROMPT_DISABLED": "1"}
     write_json(run.root / "preflight.json", {
         "schema": "ucode-base-openwrt-preflight-v1", "run_id": run_id, "consumer_sha": sha,
-        "consumer_dirty": False, "source_commit": SOURCE_COMMIT, "source_tree": SOURCE_TREE,
-        "source_manifest_sha256": MANIFEST_DIGEST, "release_lock_sha256": digest(lock_path),
+        "consumer_dirty": False, "source_commit": spec.commit, "source_tree": spec.tree,
+        "source_manifest_sha256": spec.digest, "release_lock_sha256": digest(lock_path),
     })
     repo = run.root / "sources/openwrt.git"
     run.call("openwrt-init", ["git", "init", "--bare", repo])
     run.call("openwrt-fetch", ["git", "--git-dir", repo, "fetch", "--depth=1",
-                              SOURCE_URL, SOURCE_COMMIT])
-    files = stage_profile(profile, repo, run.root / "stage", run.env)
+                              spec.url, spec.commit])
+    files = stage_profile(profile, repo, run.root / "stage", run.env, spec)
     oracle = run.root / "stage-oracle.json"
     write_json(oracle, {"schema": "ucode-installed-stage-v1", "files": files})
     bootstrap = bootstrap_verified_release(run, lock, release_env=release_env)
@@ -115,10 +139,10 @@ def run_base(lock_path, manifest_path, run_root, run_id):
         "--bundle", bundle, "--bundle-sha256", lock["release"]["manifest_sha256"],
         "--codeql", codeql, "--codeql-archive", cli_archive, "--stage", run.root / "stage",
         "--oracle", oracle, "--output", producer_root])
-    finish(run, profile, files, producer_root, bootstrap, lock)
+    finish(run, profile, files, producer_root, bootstrap, lock, spec)
 
 
-def finish(run, profile, files, producer_root, bootstrap, lock):
+def finish(run, profile, files, producer_root, bootstrap, lock, spec):
     out = run.root / "out"
     receipt = json.loads((producer_root / "receipt.json").read_bytes())
     sarif = producer_root / "output/default-suite.sarif"
@@ -146,9 +170,12 @@ def finish(run, profile, files, producer_root, bootstrap, lock):
     result = triage(sarif, acceptance, triage_receipt, run.root / "stage")
     write_json(out / "triage.json", result)
     routes = {r["path"]: r["route"] for r in files}
-    write_json(out / "coverage-base-openwrt.json", {
-        "schema": "ucode-base-openwrt-coverage-v1", "source_manifest_sha256": MANIFEST_DIGEST,
-        "source_commit": SOURCE_COMMIT, "source_tree": SOURCE_TREE,
+    base = spec.repository == "openwrt"
+    filename = "coverage-base-openwrt.json" if base else "coverage-packages-openwrt.json"
+    schema = "ucode-base-openwrt-coverage-v1" if base else "ucode-packages-openwrt-coverage-v1"
+    write_json(out / filename, {
+        "schema": schema, "source_manifest_sha256": spec.digest,
+        "source_commit": spec.commit, "source_tree": spec.tree,
         "configuration_assumptions": profile["configuration_assumptions"],
         "selected": [{**row, "route": routes[row["proposed_installed_path"]],
                       "successful_count": 1, "extraction_error_count": 0} for row in profile["selected"]],
@@ -163,8 +190,9 @@ def main():
     for name in ("lock", "manifest", "run_root"):
         parser.add_argument(name, type=Path)
     parser.add_argument("run_id")
+    parser.add_argument("--profile", choices=PROFILES, default="base")
     args = parser.parse_args()
-    run_base(args.lock, args.manifest, args.run_root, args.run_id)
+    run_base(args.lock, args.manifest, args.run_root, args.run_id, PROFILES[args.profile])
 
 
 if __name__ == "__main__":
