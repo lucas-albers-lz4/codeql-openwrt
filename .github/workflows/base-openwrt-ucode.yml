@@ -12,6 +12,9 @@ on:
           - mwan3-uvol
           - adblock-snort
           - librespeed-uneighbord
+          - luci-ranked-first
+          - prometheus-ucode
+          - luci-ranked-remaining
   pull_request:
     paths:
       - '.github/workflows/base-openwrt-ucode.yml'
@@ -19,6 +22,9 @@ on:
       - 'docs/openwrt-mwan3-uvol-source-manifest.json'
       - 'docs/openwrt-adblock-snort-source-manifest.json'
       - 'docs/openwrt-librespeed-uneighbord-source-manifest.json'
+      - 'docs/openwrt-luci-ranked-first-source-manifest.json'
+      - 'docs/openwrt-prometheus-ucode-source-manifest.json'
+      - 'docs/openwrt-luci-ranked-remaining-source-manifest.json'
       - 'docs/r3-release-lock.json'
       - 'docs/r25-package-lock.json'
       - 'tools/base_openwrt_linux.py'
@@ -73,6 +79,9 @@ jobs:
             mwan3-uvol) manifest=docs/openwrt-mwan3-uvol-source-manifest.json ;;
             adblock-snort) manifest=docs/openwrt-adblock-snort-source-manifest.json ;;
             librespeed-uneighbord) manifest=docs/openwrt-librespeed-uneighbord-source-manifest.json ;;
+            luci-ranked-first) manifest=docs/openwrt-luci-ranked-first-source-manifest.json ;;
+            prometheus-ucode) manifest=docs/openwrt-prometheus-ucode-source-manifest.json ;;
+            luci-ranked-remaining) manifest=docs/openwrt-luci-ranked-remaining-source-manifest.json ;;
             *) exit 2 ;;
           esac
           python3 -B -m tools.base_openwrt_linux \

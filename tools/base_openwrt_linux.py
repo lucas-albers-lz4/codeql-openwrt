@@ -54,6 +54,24 @@ PROFILES = {
         "a6b0fc0935cbfeedb810e6e991b6940f71548ea7",
         "bf652e49ad24939f06d2a4c611dee87909fce7ee4511b8fe3e866a028f4f4e98",
         "openwrt-packages-source-manifest-v1", 3, 0),
+    "luci-ranked-first": SourceProfile(
+        "luci", "https://github.com/openwrt/luci.git",
+        "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+        "34b39b1f15d8a68898d84cab7f48e87f1ba80ac6",
+        "4247ddef69094dfb0fe8e32970f1ee2c934a9eb5b1f97e3e1c70b968685e4e4e",
+        "openwrt-packages-source-manifest-v1", 49, 2),
+    "prometheus-ucode": SourceProfile(
+        "packages", "https://github.com/openwrt/packages.git",
+        "07e0d16305d2b5903b37ad7913e33e18795f81a4",
+        "a6b0fc0935cbfeedb810e6e991b6940f71548ea7",
+        "8672f442aab8b9274cd1e19b70c587b551e22834e50212b47660d40e9b683f47",
+        "openwrt-packages-source-manifest-v1", 12, 8),
+    "luci-ranked-remaining": SourceProfile(
+        "luci", "https://github.com/openwrt/luci.git",
+        "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+        "34b39b1f15d8a68898d84cab7f48e87f1ba80ac6",
+        "be5d3cec35c2455c30000a21894d501e03a930f1c9c13c0eef17f663d8eeb43c",
+        "openwrt-packages-source-manifest-v1", 16, 2),
 }
 
 
@@ -92,7 +110,10 @@ def stage_profile(profile, repo, stage, env, spec=PROFILES["base"]):
             entry = git("ls-tree", "-z", spec.commit, "--", str(source))
             fields, name = entry.rstrip(b"\0").split(b"\t", 1)
             mode, kind, blob = fields.decode().split()
-            need(name.decode() == str(source) and mode in ("100644", "100755") and
+            allowed_mode = mode in ("100644", "100755") or (
+                not selected and mode == row.get("git_mode") == "120000")
+            need(name.decode() == str(source) and allowed_mode and
+                 mode == row.get("git_mode", mode) and
                  kind == "blob" and blob == row["git_blob"], f"source Git identity differs: {source}")
             data = git("cat-file", "blob", blob)
             expected = row["source_sha256"]
@@ -103,7 +124,8 @@ def stage_profile(profile, repo, stage, env, spec=PROFILES["base"]):
             need(dest not in destinations, f"duplicate staged path: {dest}")
             destinations.add(dest)
             route = row["expected_route"]
-            markup = route == {"classification": "markup", "reason": "markup_tag_content"}
+            markup = route["classification"] == "markup" and route["reason"] in (
+                "markup_tag_content", "ut_markup_extension")
             plain = route["classification"] == "plain" and route["reason"] in (
                 "ucode_extension", "ucode_shebang", "rpcd_raw_mode_full_path")
             need(plain or markup, f"unexpected route: {source}")
