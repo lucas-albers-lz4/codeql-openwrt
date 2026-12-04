@@ -1,0 +1,669 @@
+{
+  "configuration_assumptions": [
+    "Reviewed Git source projected to installed paths. This profile does not build packages or follow tracked symlinks."
+  ],
+  "excluded": [
+    {
+      "git_blob": "ac7bcbbf37b1b7f6e3ac6402a29f844f6de1ca43",
+      "git_mode": "120000",
+      "reason": "tracked symlink; target not followed",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "themes/luci-theme-bootstrap/ucode/template/themes/bootstrap-dark",
+      "source_sha256": "333c04dd151a2a6831c039cb9a651df29198be8a04e16ce861d4b6a34a11c954"
+    },
+    {
+      "git_blob": "ac7bcbbf37b1b7f6e3ac6402a29f844f6de1ca43",
+      "git_mode": "120000",
+      "reason": "tracked symlink; target not followed",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "themes/luci-theme-bootstrap/ucode/template/themes/bootstrap-light",
+      "source_sha256": "333c04dd151a2a6831c039cb9a651df29198be8a04e16ce861d4b6a34a11c954"
+    }
+  ],
+  "schema": "openwrt-packages-source-manifest-v1",
+  "selected": [
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "rpcd_raw_mode_full_path"
+      },
+      "git_blob": "f7062814454328a5dd0bdbe7d7e724c410c95ae3",
+      "package_owner": "luci-app-adblock-fast",
+      "proposed_installed_path": "usr/share/rpcd/ucode/luci.adblock-fast",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "applications/luci-app-adblock-fast/root/usr/share/rpcd/ucode/luci.adblock-fast",
+      "source_sha256": "3cb9d07b33a0aec36743326a5cb1e18885d245a132ef92174eb4c8b70aaebdd8"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "git_blob": "032f1060d835459ba0c07ba41a13a4c8f2d2f20c",
+      "package_owner": "luci-app-bmx7",
+      "proposed_installed_path": "usr/share/ucode/luci/template/bmx7/bmxnodes.ut",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "applications/luci-app-bmx7/ucode/template/bmx7/bmxnodes.ut",
+      "source_sha256": "76a832d90e6e382189259320416d577ac6600e6a14d82e5f81edaaac7cffcf7a"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "git_blob": "12a85187e4c335d1c06c11fa13cf7417748e5b40",
+      "package_owner": "luci-app-bmx7",
+      "proposed_installed_path": "usr/share/ucode/luci/template/bmx7/bmxstatus.ut",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "applications/luci-app-bmx7/ucode/template/bmx7/bmxstatus.ut",
+      "source_sha256": "13945589b4b0ee743dc7b97c3085bad87eb7ede2d6028aafb9cb9cd6df0e0430"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "git_blob": "8af2a885e0bea69d870b330e404b3b51d889935d",
+      "package_owner": "luci-app-bmx7",
+      "proposed_installed_path": "usr/share/ucode/luci/template/bmx7/bmxtopology.ut",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "applications/luci-app-bmx7/ucode/template/bmx7/bmxtopology.ut",
+      "source_sha256": "7a5991e80585c2e4ec73054bb0dcab67c81c42fb40c0801d6d0e19869f718363"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "git_blob": "81b9f5b73a26f27b92e3877e99b2b8b518fc38e9",
+      "package_owner": "luci-app-bmx7",
+      "proposed_installed_path": "usr/share/ucode/luci/template/bmx7/bmxtunnels.ut",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "applications/luci-app-bmx7/ucode/template/bmx7/bmxtunnels.ut",
+      "source_sha256": "c811f8701453f02870652580d2de6577ed5f159c3e7de6f5b5d51f2aaa7de7e9"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "9126d59eb0d051ef2d82ed20f495b2e744f44a0c",
+      "package_owner": "luci-app-commands",
+      "proposed_installed_path": "usr/share/ucode/luci/controller/commands.uc",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "applications/luci-app-commands/ucode/controller/commands.uc",
+      "source_sha256": "13364aaed67c906c0102ca1bb5b9e611cb394022ebc3ab1714b7bb38cd4b1b6e"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "git_blob": "5191e4b953dbce2b90aacea32055d2a53a3926c1",
+      "package_owner": "luci-app-commands",
+      "proposed_installed_path": "usr/share/ucode/luci/template/commands.ut",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "applications/luci-app-commands/ucode/template/commands.ut",
+      "source_sha256": "67ab30c1252df2dc8b3bdfeb4b19a2544ffac296b9c9bf8f0aca8c922b165a77"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "git_blob": "aef072f8026a3e89e78a8e1e499dad7a995404d6",
+      "package_owner": "luci-app-commands",
+      "proposed_installed_path": "usr/share/ucode/luci/template/commands_public.ut",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "applications/luci-app-commands/ucode/template/commands_public.ut",
+      "source_sha256": "ebe4ec5f703db4707b0239a121f5d227178b4c44ca3ae5789356ddfe55579ab3"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "rpcd_raw_mode_full_path"
+      },
+      "git_blob": "5fb85394d77466f0cfa3961b31f442182c809a10",
+      "package_owner": "luci-app-dockerman",
+      "proposed_installed_path": "usr/share/rpcd/ucode/docker_rpc.uc",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "applications/luci-app-dockerman/root/usr/share/rpcd/ucode/docker_rpc.uc",
+      "source_sha256": "f9c8482fb58d6d56d9b749f9206513b24c169fd8cb59e0619a29b7f2a2b55381"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "b2ca046145ca7b3b96ac2f5b72448c8d0ce321ac",
+      "package_owner": "luci-app-dockerman",
+      "proposed_installed_path": "usr/share/ucode/luci/controller/docker.uc",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "applications/luci-app-dockerman/ucode/controller/docker.uc",
+      "source_sha256": "efe000bce54b6c946a20a7ee0950075bdd555ec92d3158dffc150ec0b4a53981"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "ab4d149e8f0f8717c2b32bbb6fb30aecbbf0e8e6",
+      "package_owner": "luci-app-dockerman",
+      "proposed_installed_path": "usr/share/ucode/luci/docker_socket.uc",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "applications/luci-app-dockerman/ucode/docker_socket.uc",
+      "source_sha256": "21ec950f71e6448c72f2b652695d0742804ab942da55c18009ca9be49a382989"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      },
+      "git_blob": "c0cfcd2a6fdddba2a5b52cd798a979b851489b08",
+      "package_owner": "luci-app-wifihistory",
+      "proposed_installed_path": "usr/sbin/wifihistory",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "applications/luci-app-wifihistory/root/usr/sbin/wifihistory",
+      "source_sha256": "e58a3d2bace9aa188ec4c0a0272fa462f88138e0639587326ab72a99f1c45200"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "rpcd_raw_mode_full_path"
+      },
+      "git_blob": "918ad9818b2e769d7b5a95f3855cb180fb8e82a7",
+      "package_owner": "luci-app-wifihistory",
+      "proposed_installed_path": "usr/share/rpcd/ucode/wifihistory.uc",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "applications/luci-app-wifihistory/root/usr/share/rpcd/ucode/wifihistory.uc",
+      "source_sha256": "b9ce671467adf519ac61e0f18e134856c4704497457949d774cb1af68830397c"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      },
+      "git_blob": "442e427d410f1824b7b07d48bab8a2730012989b",
+      "package_owner": "luci-base",
+      "proposed_installed_path": "www/cgi-bin/luci",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "modules/luci-base/htdocs/cgi-bin/luci",
+      "source_sha256": "aced6c9b2e621bb6e1dd1bb7d675925e9325ed901f49b1aabb0696a06942dacb"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "rpcd_raw_mode_full_path"
+      },
+      "git_blob": "64caf75c08bc0fa54520a0ef262dfd6f339dc89e",
+      "package_owner": "luci-base",
+      "proposed_installed_path": "usr/share/rpcd/ucode/luci",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "modules/luci-base/root/usr/share/rpcd/ucode/luci",
+      "source_sha256": "6f9d972958d9cfb8a7ba421f38f0a5b03718ffeb0e30d460b64c9faf725fc54e"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "d433e1161ea1069a72d7ace916915e82df3ce4b8",
+      "package_owner": "luci-base",
+      "proposed_installed_path": "usr/share/ucode/luci/controller/admin/index.uc",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "modules/luci-base/ucode/controller/admin/index.uc",
+      "source_sha256": "7d7a5dc3e694ad232e4e0f3d01db17c2f5502338aa8c4fc44fa714b0b1147620"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "c38a42b10bfefbaa31741feae9395abd8a1f8e40",
+      "package_owner": "luci-base",
+      "proposed_installed_path": "usr/share/ucode/luci/controller/admin/uci.uc",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "modules/luci-base/ucode/controller/admin/uci.uc",
+      "source_sha256": "ac75cfef7d74f87ed7f957778004a7bf486c76df699398c215795b4947e0c93e"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "99712b85e7bd1a22f300b00403bd66621b3d40f4",
+      "package_owner": "luci-base",
+      "proposed_installed_path": "usr/share/ucode/luci/dispatcher.uc",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "modules/luci-base/ucode/dispatcher.uc",
+      "source_sha256": "4f9923cf569aeebb956343d208bcc38f40d8a26d2f46f12c5539a9582fa4f037"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "e7f64ae6e9fe00bd1981518927565829a14b11ba",
+      "package_owner": "luci-base",
+      "proposed_installed_path": "usr/share/ucode/luci/http.uc",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "modules/luci-base/ucode/http.uc",
+      "source_sha256": "68f8a7dffc7bccdfe98956cb3b6e0e087592c86049a2b83d061e5be3585fa5fa"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "e5f11690dfbdb2fe2a7fed6531d66cc7e25a331f",
+      "package_owner": "luci-base",
+      "proposed_installed_path": "usr/share/ucode/luci/runtime.uc",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "modules/luci-base/ucode/runtime.uc",
+      "source_sha256": "b15afce07020e2a7ad50718d49a874da30d0582ede7de65e54acaceb6e9d0926"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "35b5fcdebfaf1210be16ab1552752cb249346899",
+      "package_owner": "luci-base",
+      "proposed_installed_path": "usr/share/ucode/luci/sys.uc",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "modules/luci-base/ucode/sys.uc",
+      "source_sha256": "0380fba5d843a8950bab0ef70982cb40ab8f475e8d267c873e4199a736b55656"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "git_blob": "4e96eebe905758bb607a324cd10d0cf43e4eec6e",
+      "package_owner": "luci-base",
+      "proposed_installed_path": "usr/share/ucode/luci/template/csrftoken.ut",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "modules/luci-base/ucode/template/csrftoken.ut",
+      "source_sha256": "a2f223208d9ff2c3e1bfa808f11d74636028b4902973afb5b7f336328f7e2160"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "git_blob": "90c3d3784bb60ec8c4c6c189cf2eebd7cda9076d",
+      "package_owner": "luci-base",
+      "proposed_installed_path": "usr/share/ucode/luci/template/error404.ut",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "modules/luci-base/ucode/template/error404.ut",
+      "source_sha256": "8fa2306435be3aca3ca59b09adaaa0190292c6cfe2fecda9df4eb3eeac5b8552"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "git_blob": "e0d4d48ab741cb5fd9416de17ef9030a7a757bc1",
+      "package_owner": "luci-base",
+      "proposed_installed_path": "usr/share/ucode/luci/template/error500.ut",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "modules/luci-base/ucode/template/error500.ut",
+      "source_sha256": "6c7a519229524d7a34b18c5da97cb8b05f622ee0938fe1a4b2d2516a6adf1887"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "git_blob": "0ab06ae0b9380b12c6351061b089a397a14ff0d7",
+      "package_owner": "luci-base",
+      "proposed_installed_path": "usr/share/ucode/luci/template/footer.ut",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "modules/luci-base/ucode/template/footer.ut",
+      "source_sha256": "5625f938d625ff406e53434d37aa7643cc09e11f74379887a4ba154021240495"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "git_blob": "f23e5e45c88211d3d500193407f9277f1912c784",
+      "package_owner": "luci-base",
+      "proposed_installed_path": "usr/share/ucode/luci/template/header.ut",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "modules/luci-base/ucode/template/header.ut",
+      "source_sha256": "67132f2d1c1cf743f3e4ce11d660a5a2569b461804a63914061fe956171be6c2"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "git_blob": "babba2ecb522b7acec2e20e4ea071c15b74c307f",
+      "package_owner": "luci-base",
+      "proposed_installed_path": "usr/share/ucode/luci/template/sysauth.ut",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "modules/luci-base/ucode/template/sysauth.ut",
+      "source_sha256": "8c1dcf98cd29410021ed4f5f9dc668f8c70c0227f39f97f60f7205f9d52fa5bb"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "git_blob": "a8562844baf7d155c8cd682939f26e67a2a208ac",
+      "package_owner": "luci-base",
+      "proposed_installed_path": "usr/share/ucode/luci/template/view.ut",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "modules/luci-base/ucode/template/view.ut",
+      "source_sha256": "785bf7d4cceb5cdd9f113cbede0bde5b69e35b69cc1b51d2e498665d50091d62"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "markup_tag_content"
+      },
+      "git_blob": "df1ecc78657d9db618ab253c71497db4c66335fc",
+      "package_owner": "luci-base",
+      "proposed_installed_path": "usr/share/ucode/luci/uhttpd.uc",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "modules/luci-base/ucode/uhttpd.uc",
+      "source_sha256": "a2b2694f52c021af16dd06ac8c988b8a0a726d9e8186d308708268ebb8849493"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "d54041752e2e168cd7b9d744c36530ea6ed5f8a2",
+      "package_owner": "luci-base",
+      "proposed_installed_path": "usr/share/ucode/luci/zoneinfo.uc",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "modules/luci-base/ucode/zoneinfo.uc",
+      "source_sha256": "54162a073660ea65706aa920a10cfbd3ee4d345e1e4ab3bed8a8d56c9cab3863"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "git_blob": "d51079b6fa8e89e5119514c7730f982a5cd671a3",
+      "package_owner": "luci-theme-bootstrap",
+      "proposed_installed_path": "usr/share/ucode/luci/template/themes/bootstrap/footer.ut",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "themes/luci-theme-bootstrap/ucode/template/themes/bootstrap/footer.ut",
+      "source_sha256": "b5cb417ca73c02226679ab2412e272dcf6851eee134c521fc316c39a81ecfa4e"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "git_blob": "3486a412078c9fe5df3159b4691ffeb7de8794c0",
+      "package_owner": "luci-theme-bootstrap",
+      "proposed_installed_path": "usr/share/ucode/luci/template/themes/bootstrap/header.ut",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "themes/luci-theme-bootstrap/ucode/template/themes/bootstrap/header.ut",
+      "source_sha256": "eca05b1e4d8391e36a08bcd0b3d0135d2addb37b9e574bd7db98d56f4835e0a3"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "git_blob": "e311f2d03fe28bccddf91c860ff66219b5415d50",
+      "package_owner": "luci-theme-bootstrap",
+      "proposed_installed_path": "usr/share/ucode/luci/template/themes/bootstrap/sysauth.ut",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "themes/luci-theme-bootstrap/ucode/template/themes/bootstrap/sysauth.ut",
+      "source_sha256": "7e4702c063c95734ec3157121dc59802ff51ed2c1b73c405cd9831ddd2e0c337"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "git_blob": "6ae667d6163ff424c12f09911c20438ade88eb4d",
+      "package_owner": "luci-theme-footstrap",
+      "proposed_installed_path": "usr/share/ucode/luci/template/themes/footstrap/footer.ut",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "themes/luci-theme-footstrap/ucode/template/themes/footstrap/footer.ut",
+      "source_sha256": "782321244ddba4219764db707b6906c7be7f04a12510330da023c9bb0f248d4d"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "git_blob": "ed60435eeb98c71c192ffe98b638765a87934445",
+      "package_owner": "luci-theme-footstrap",
+      "proposed_installed_path": "usr/share/ucode/luci/template/themes/footstrap/header.ut",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "themes/luci-theme-footstrap/ucode/template/themes/footstrap/header.ut",
+      "source_sha256": "7653f8353e5bb1062b3f5a901e6b2488af5ed59b530f3c5721169f0e8fa32977"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "git_blob": "835a2cebdd8378c8f716f690e9150ca0e8e5118e",
+      "package_owner": "luci-theme-footstrap",
+      "proposed_installed_path": "usr/share/ucode/luci/template/themes/footstrap/partials/brand.ut",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "themes/luci-theme-footstrap/ucode/template/themes/footstrap/partials/brand.ut",
+      "source_sha256": "97213de5baf09a12d65fd65dfa6df2f65ac619a23df9e7b2a83f124e39413387"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "git_blob": "2a6d01c5f6c07ffd7ec61f5a03d972d276f28823",
+      "package_owner": "luci-theme-footstrap",
+      "proposed_installed_path": "usr/share/ucode/luci/template/themes/footstrap/partials/head.ut",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "themes/luci-theme-footstrap/ucode/template/themes/footstrap/partials/head.ut",
+      "source_sha256": "0ead14d53ec238ced1ddeaa6e0d09f7403475d0e5b4a87ffc294c9ba8bff360d"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "git_blob": "20288acac0a70469ccfa3a8486320241bc0d4616",
+      "package_owner": "luci-theme-footstrap",
+      "proposed_installed_path": "usr/share/ucode/luci/template/themes/footstrap/partials/icon.ut",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "themes/luci-theme-footstrap/ucode/template/themes/footstrap/partials/icon.ut",
+      "source_sha256": "c9d806d43871227ed6164a1c55aaf8d4c48627cb2a8ef427da122ddc6a3e1735"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "git_blob": "4477f31c6858dfe87210742c33a894ae96818107",
+      "package_owner": "luci-theme-footstrap",
+      "proposed_installed_path": "usr/share/ucode/luci/template/themes/footstrap/partials/logout.ut",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "themes/luci-theme-footstrap/ucode/template/themes/footstrap/partials/logout.ut",
+      "source_sha256": "01cbe49c9098a749fa92e5d2332614344967c80d5c7d0912495aeb65f772fe9a"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "git_blob": "349ad31b0700a829ead6841c050f4e33278b3c48",
+      "package_owner": "luci-theme-footstrap",
+      "proposed_installed_path": "usr/share/ucode/luci/template/themes/footstrap/partials/notice.ut",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "themes/luci-theme-footstrap/ucode/template/themes/footstrap/partials/notice.ut",
+      "source_sha256": "23b7c066ae794476ecfd0f63898d89b82908cc8096eaa149eb824bbd70a26e5d"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "git_blob": "e643c7c4cf58cdd7c211aa644e133c4a0c99e4c3",
+      "package_owner": "luci-theme-footstrap",
+      "proposed_installed_path": "usr/share/ucode/luci/template/themes/footstrap/partials/notices.ut",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "themes/luci-theme-footstrap/ucode/template/themes/footstrap/partials/notices.ut",
+      "source_sha256": "6ada593c435f0064da58974668ec3e0688843ac657171397686f5c58f52505f5"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "git_blob": "dda1fd168b197d81a69f8743196bb5a2ffd3c7ef",
+      "package_owner": "luci-theme-footstrap",
+      "proposed_installed_path": "usr/share/ucode/luci/template/themes/footstrap/partials/search.ut",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "themes/luci-theme-footstrap/ucode/template/themes/footstrap/partials/search.ut",
+      "source_sha256": "785656c054b02cd8539ad805860cf498c939a404884a582519edefe48109d956"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "git_blob": "5100ecc2d1d50c696846062ab004ff592b78da8d",
+      "package_owner": "luci-theme-footstrap",
+      "proposed_installed_path": "usr/share/ucode/luci/template/themes/footstrap/sysauth.ut",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "themes/luci-theme-footstrap/ucode/template/themes/footstrap/sysauth.ut",
+      "source_sha256": "2428e3762f029bbe64b34d2416edf6ddf1228671c04907ec9f7d85643c0c5345"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "git_blob": "8b3c7f728b01f1bc3b02f6cfec5e6f5aa65e1cea",
+      "package_owner": "luci-theme-material",
+      "proposed_installed_path": "usr/share/ucode/luci/template/themes/material/footer.ut",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "themes/luci-theme-material/ucode/template/themes/material/footer.ut",
+      "source_sha256": "11645e45340e970b78039dcd242b0381d7e34c3604f4a1e4db9201621952ef2b"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "git_blob": "1aeca61f39970ad0210a0b261c55dcab7b4992ae",
+      "package_owner": "luci-theme-material",
+      "proposed_installed_path": "usr/share/ucode/luci/template/themes/material/header.ut",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "themes/luci-theme-material/ucode/template/themes/material/header.ut",
+      "source_sha256": "1650823a3ee8218525b7de4a01fe28eb1e4b34d8b7691c78f8de49c806a7babe"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "git_blob": "6d165f15021f82b649e667ce27f84316b038767f",
+      "package_owner": "luci-theme-openwrt-2020",
+      "proposed_installed_path": "usr/share/ucode/luci/template/themes/openwrt2020/footer.ut",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "themes/luci-theme-openwrt-2020/ucode/template/themes/openwrt2020/footer.ut",
+      "source_sha256": "9a9bcb8168db705f5d1816943b58cbfdacb2bae2dbb46fe2bf66bffad5429316"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "git_blob": "17734e487e6b3527d55794ff05d9161f71e72d7c",
+      "package_owner": "luci-theme-openwrt-2020",
+      "proposed_installed_path": "usr/share/ucode/luci/template/themes/openwrt2020/header.ut",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "themes/luci-theme-openwrt-2020/ucode/template/themes/openwrt2020/header.ut",
+      "source_sha256": "61c541f0bcac66a60d132975f78d7368a683753e72e2b430607d2e804f938a5e"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "git_blob": "12249ed75e50cc93c6581146bcce001086ae7ca1",
+      "package_owner": "luci-theme-openwrt",
+      "proposed_installed_path": "usr/share/ucode/luci/template/themes/openwrt.org/footer.ut",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "themes/luci-theme-openwrt/ucode/template/themes/openwrt.org/footer.ut",
+      "source_sha256": "26a157017e3d7afe52486760b737e590e98ac3faf52659a4b413d68e1c4c37a7"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "git_blob": "8cc6cc02553d4879e0f966b3f33350f2d35700de",
+      "package_owner": "luci-theme-openwrt",
+      "proposed_installed_path": "usr/share/ucode/luci/template/themes/openwrt.org/header.ut",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "themes/luci-theme-openwrt/ucode/template/themes/openwrt.org/header.ut",
+      "source_sha256": "e637d00a1ad5efc15d2f54a0e296775edf1175a4c49f73521b2dd86cb05f8844"
+    }
+  ],
+  "source": {
+    "commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+    "tree": "34b39b1f15d8a68898d84cab7f48e87f1ba80ac6"
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "configuration_assumptions": [
+    "Reviewed Git source projected to installed paths. This profile does not build packages or follow tracked symlinks."
+  ],
+  "excluded": [
+    {
+      "git_blob": "152160bd8f43ce267da96b2ec875b7da35e887b5",
+      "git_mode": "100644",
+      "reason": "test fixture; no package install mapping",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "applications/luci-app-advanced-reboot/tests/lib/mocklib.uc",
+      "source_sha256": "815ee104836279eaeb0befec3bbbcef678f7780a8c25938a4c9dc8b420faf7f5"
+    },
+    {
+      "git_blob": "3c531b9ba51643bae8840988eeb97213170f4327",
+      "git_mode": "100644",
+      "reason": "test fixture; no package install mapping",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "applications/luci-app-advanced-reboot/tests/lib/mocklib/fs.uc",
+      "source_sha256": "458bd29a36003bf799e8d449a3049c78af18b12c58de24b17e92769ed27e829a"
+    }
+  ],
+  "schema": "openwrt-packages-source-manifest-v1",
+  "selected": [
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "rpcd_raw_mode_full_path"
+      },
+      "git_blob": "f903b6297ea68b43398f5e091e2409f5e162edf7",
+      "package_owner": "luci-app-advanced-reboot",
+      "proposed_installed_path": "usr/share/rpcd/ucode/luci.advanced-reboot",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "applications/luci-app-advanced-reboot/root/usr/share/rpcd/ucode/luci.advanced-reboot",
+      "source_sha256": "b6b5562036c1f2f93ec9ea9261943a17d667d5a742c71ce128ec4859279d4b11"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "rpcd_raw_mode_full_path"
+      },
+      "git_blob": "32d1da738b4932159a39bcda7ee6c72b5c58a8fd",
+      "package_owner": "luci-app-ddns",
+      "proposed_installed_path": "usr/share/rpcd/ucode/ddns.uc",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "applications/luci-app-ddns/root/usr/share/rpcd/ucode/ddns.uc",
+      "source_sha256": "924bd2b53fbc64d2a00a479e36ef3c9239488445fc1ced70122e8ac3735fdc2b"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "rpcd_raw_mode_full_path"
+      },
+      "git_blob": "d6e21fcfeb8ff49d0387a605313b2b6f11fed56f",
+      "package_owner": "luci-app-example",
+      "proposed_installed_path": "usr/share/rpcd/ucode/example.uc",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "applications/luci-app-example/root/usr/share/rpcd/ucode/example.uc",
+      "source_sha256": "8108ebde4152d186b33f9e7447adf7dee6350e3b1ecc673d0bce2bda72fda927"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "rpcd_raw_mode_full_path"
+      },
+      "git_blob": "3774e222cec2f43f73edb6fb07978dab14ed6d36",
+      "package_owner": "luci-app-lldpd",
+      "proposed_installed_path": "usr/share/rpcd/ucode/luci.lldpd",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "applications/luci-app-lldpd/root/usr/share/rpcd/ucode/luci.lldpd",
+      "source_sha256": "a9d6e6477307408a130ce20ad9f92813dfeca611e5c8a5a7a86f2ca746081eac"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "1f4f041c7da60886c0e8b6696632e553ab86cc1b",
+      "package_owner": "luci-app-lxc",
+      "proposed_installed_path": "usr/share/ucode/luci/controller/lxc.uc",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "applications/luci-app-lxc/ucode/controller/lxc.uc",
+      "source_sha256": "19b5dc5d2db606ac90053409eaf9031c1fc69b229b4c0e875ddfcbbbf2a9ca70"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "rpcd_raw_mode_full_path"
+      },
+      "git_blob": "184bb2f0b42ca70ee7e1f2fe16a43c476a7602dd",
+      "package_owner": "luci-app-rustdesk-server",
+      "proposed_installed_path": "usr/share/rpcd/ucode/rustdesk-server.uc",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "applications/luci-app-rustdesk-server/root/usr/share/rpcd/ucode/rustdesk-server.uc",
+      "source_sha256": "16c86ab0d8537eb6def1130e4fd28f9597b5d37a4e499dbd8d9d2774c2c7da7e"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      },
+      "git_blob": "68c9b09e889356ce3e678f2789f608e270208d1e",
+      "package_owner": "luci-app-statistics",
+      "proposed_installed_path": "usr/libexec/stat-genconfig",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "applications/luci-app-statistics/root/usr/libexec/stat-genconfig",
+      "source_sha256": "5c45628d2a6a4c9414a93e26cff9c1c5d35ea4c0160f86575ee6c2f3f92c629b"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "rpcd_raw_mode_full_path"
+      },
+      "git_blob": "2a30bdbfbadc285133c25b3d50dd6ae4b5317bf4",
+      "package_owner": "luci-app-tailscale-community",
+      "proposed_installed_path": "usr/share/rpcd/ucode/tailscale.uc",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "applications/luci-app-tailscale-community/root/usr/share/rpcd/ucode/tailscale.uc",
+      "source_sha256": "353f00bed64f81c74689ff2297704c4ba87ad9563abd60d265c61711c88441a4"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "rpcd_raw_mode_full_path"
+      },
+      "git_blob": "f72b57b7ba84188b9b78854bf7ad0711394a0045",
+      "package_owner": "luci-app-upnp",
+      "proposed_installed_path": "usr/share/rpcd/ucode/luci.upnp",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "applications/luci-app-upnp/root/usr/share/rpcd/ucode/luci.upnp",
+      "source_sha256": "e149db4350cdfa2e3f3ccc529244d3a3143d72016fa4216f72cf2792f3fd202d"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "rpcd_raw_mode_full_path"
+      },
+      "git_blob": "9f17ae3718a278eab2813ccfae4f2c732a9118e8",
+      "package_owner": "luci-app-weechat",
+      "proposed_installed_path": "usr/share/rpcd/ucode/weechat.uc",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "applications/luci-app-weechat/root/usr/share/rpcd/ucode/weechat.uc",
+      "source_sha256": "548213868a38bd84d8a9cb9b9842c647d4e79fa9df21b815b6b869f26a54e44e"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "rpcd_raw_mode_full_path"
+      },
+      "git_blob": "fd9e9f0485ab6baec96ae089caf1089a6d471c99",
+      "package_owner": "luci-app-wol",
+      "proposed_installed_path": "usr/share/rpcd/ucode/luci.wol",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "applications/luci-app-wol/root/usr/share/rpcd/ucode/luci.wol",
+      "source_sha256": "51214ec57bcbd8d50e65016efda2a05e8eb7822dc7e510d014965834c61ef92b"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "rpcd_raw_mode_full_path"
+      },
+      "git_blob": "d87679d9b0273fdf2f682e7e58092a29f8d3cc90",
+      "package_owner": "luci-mod-dashboard",
+      "proposed_installed_path": "usr/share/rpcd/ucode/luci.dashboard",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "modules/luci-mod-dashboard/root/usr/share/rpcd/ucode/luci.dashboard",
+      "source_sha256": "45be5fbe337a5dcdec88480d147bfb388ca8cb98919499fc3cf608220f2c2fa5"
+    },
+    {
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      },
+      "git_blob": "dafb427bf48b4da1e09ead45b97e55791804f20d",
+      "package_owner": "luci-mod-status",
+      "proposed_installed_path": "usr/share/ucode/luci/template/admin_status/index.ut",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "modules/luci-mod-status/ucode/template/admin_status/index.ut",
+      "source_sha256": "652842b1e54f8a2904458ae1f5693ddfc68b97f106d8b8ff48a4d8747d673019"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "rpcd_raw_mode_full_path"
+      },
+      "git_blob": "1bc13a17068aaba4f30e58e3c76d9e7ca955c931",
+      "package_owner": "luci-proto-openconnect",
+      "proposed_installed_path": "usr/share/rpcd/ucode/luci.openconnect",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "protocols/luci-proto-openconnect/root/usr/share/rpcd/ucode/luci.openconnect",
+      "source_sha256": "03cc44e87879ef0acac11db7a5e303b83e00c3abc6b4a244cb55db4188761053"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "rpcd_raw_mode_full_path"
+      },
+      "git_blob": "8588f7453288ff47159b6d7859a8286b73cf3e7f",
+      "package_owner": "luci-proto-openfortivpn",
+      "proposed_installed_path": "usr/share/rpcd/ucode/luci.openfortivpn",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "protocols/luci-proto-openfortivpn/root/usr/share/rpcd/ucode/luci.openfortivpn",
+      "source_sha256": "b1da8fcb811651037a7f2dbbd3db0c99ea4ebad82f8d923456448e3358dee2af"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "rpcd_raw_mode_full_path"
+      },
+      "git_blob": "b8e20daf94c2d4fa5d133c227f8882dd0b23eb2e",
+      "package_owner": "luci-proto-wireguard",
+      "proposed_installed_path": "usr/share/rpcd/ucode/luci.wireguard",
+      "repo": "luci",
+      "source_commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "source_path": "protocols/luci-proto-wireguard/root/usr/share/rpcd/ucode/luci.wireguard",
+      "source_sha256": "8b5784a6d0df8c945e5df15ee37365c90d078706b58d160fd92f44c114d4f458"
+    }
+  ],
+  "source": {
+    "commit": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+    "tree": "34b39b1f15d8a68898d84cab7f48e87f1ba80ac6"
+  }
+}
