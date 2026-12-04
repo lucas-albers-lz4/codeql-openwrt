@@ -15,6 +15,7 @@ on:
           - luci-ranked-first
           - prometheus-ucode
           - luci-ranked-remaining
+          - luci-refreshed
   pull_request:
     paths:
       - '.github/workflows/base-openwrt-ucode.yml'
@@ -25,6 +26,7 @@ on:
       - 'docs/openwrt-luci-ranked-first-source-manifest.json'
       - 'docs/openwrt-prometheus-ucode-source-manifest.json'
       - 'docs/openwrt-luci-ranked-remaining-source-manifest.json'
+      - 'docs/openwrt-luci-refreshed-source-manifest.json'
       - 'docs/r3-release-lock.json'
       - 'docs/r25-package-lock.json'
       - 'tools/base_openwrt_linux.py'
@@ -84,6 +86,7 @@ jobs:
             luci-ranked-first) manifest=docs/openwrt-luci-ranked-first-source-manifest.json ;;
             prometheus-ucode) manifest=docs/openwrt-prometheus-ucode-source-manifest.json ;;
             luci-ranked-remaining) manifest=docs/openwrt-luci-ranked-remaining-source-manifest.json ;;
+            luci-refreshed) manifest=docs/openwrt-luci-refreshed-source-manifest.json ;;
             *) exit 2 ;;
           esac
           python3 -B -m tools.base_openwrt_linux \
