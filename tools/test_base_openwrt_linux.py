@@ -1,8 +1,11 @@
+import hashlib
+import os
 import tempfile
 import unittest
 from pathlib import Path
 
-from tools.base_openwrt_linux import PROFILES, ROOT, read_profile, safe_path
+from tools.base_openwrt_linux import PROFILES, ROOT, read_profile, safe_path, stage_profile
+from unittest.mock import patch
 
 
 class BaseOpenWrtTests(unittest.TestCase):
@@ -43,6 +46,25 @@ class BaseOpenWrtTests(unittest.TestCase):
             manifest.write_bytes(original.read_bytes() + b" ")
             with self.assertRaisesRegex(RuntimeError, "manifest digest drift"):
                 read_profile(manifest)
+
+    def test_pinned_symlink_is_only_accepted_as_an_exclusion(self):
+        spec = PROFILES["luci-ranked-first"]
+        profile = read_profile(ROOT / "docs/openwrt-luci-ranked-first-source-manifest.json", spec)
+        row = next(row for row in profile["excluded"] if row["git_mode"] == "120000")
+        entry = f"120000 blob {row['git_blob']}\t{row['source_path']}\0".encode()
+        target = b"bootstrap"
+        row = {**row, "source_sha256": hashlib.sha256(target).hexdigest()}
+        with tempfile.TemporaryDirectory() as tmp, patch(
+            "tools.base_openwrt_linux.subprocess.check_output",
+            side_effect=[spec.tree.encode(), entry, target, spec.tree.encode(), entry],
+        ):
+            stage = Path(tmp) / "stage"
+            self.assertEqual(stage_profile({"selected": [], "excluded": [row]},
+                                           Path(tmp), stage, os.environ, spec), [])
+            self.assertFalse(stage.exists())
+            with self.assertRaisesRegex(RuntimeError, "source Git identity differs"):
+                stage_profile({"selected": [row], "excluded": []},
+                              Path(tmp), stage, os.environ, spec)
 
     def test_stage_paths_are_relative_and_canonical(self):
         for value in ("../outside", "/tmp/abs", "foo/../bar", "foo//bar", "."):
