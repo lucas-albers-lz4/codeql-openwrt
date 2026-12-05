@@ -6,8 +6,23 @@ import pathlib
 import tarfile
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import compare
+
+
+class LibreSpeedOracleTests(unittest.TestCase):
+    def test_prepare_requires_the_license_copy(self):
+        path = pathlib.Path(compare.__file__).with_name("oracle-librespeed.json")
+        oracle = json.loads(path.read_text())
+        recipe = (
+            b"define Build/Prepare\n\t$(INSTALL_DATA) ./LICENSE $(PKG_BUILD_DIR)/\nendef\n"
+            b"define Build/Compile\nendef\n"
+        )
+        with patch.object(compare, "ORACLE", oracle):
+            self.assertEqual(compare.verify_empty_build_hooks(recipe, "librespeed-common"), ["Compile"])
+            with self.assertRaisesRegex(ValueError, "expected license copy"):
+                compare.verify_empty_build_hooks(recipe.replace(b"./LICENSE", b"./NOTICE"), "librespeed-common")
 
 
 def tar_bytes(entries, *, include_root=False):

@@ -9,6 +9,20 @@ RUN=${1:?pass a new absolute run directory}
   echo 'run path must be absolute, absent, and contain no spaces' >&2
   exit 2
 }
+export PACKAGES_IPK_PROFILE="${PACKAGES_IPK_PROFILE:-baseline}"
+case "$PACKAGES_IPK_PROFILE" in
+  baseline)
+    selected_packages=(adblock-fast uvol)
+    oracle=oracle.json
+    extra_sources=()
+    ;;
+  librespeed)
+    selected_packages=(librespeed-common)
+    oracle=oracle-librespeed.json
+    extra_sources=(utils/librespeed-common/LICENSE)
+    ;;
+  *) echo 'unsupported package profile' >&2; exit 2 ;;
+esac
 mkdir -p "$RUN"/{home,tmp,output,cache}
 export HOME="$RUN/home"
 export TMPDIR="$RUN/tmp"
@@ -119,7 +133,7 @@ clang --version
 tar --version
 ar --version
 /usr/bin/time --version
-sha256sum "$HERE"/{run.sh,compare.py,oracle.json,test_compare.py} > "$RUN/output/implementation-digests.txt"
+sha256sum "$HERE"/{run.sh,compare.py,"$oracle",test_compare.py} > "$RUN/output/implementation-digests.txt"
 cat "$RUN/output/implementation-digests.txt"
 REPO_ROOT=$(cd "$HERE/../.." && pwd)
 git -C "$REPO_ROOT" rev-parse HEAD 'HEAD^{tree}' > "$RUN/output/codeql-openwrt.identity"
@@ -149,53 +163,46 @@ done
 [[ $(git -C "$OPENWRT" rev-parse HEAD) == 4e9642517b48bae612ff10fb72fb9199e559500e ]] || fail_run 'OpenWrt pin mismatch'
 [[ $(git -C "$PACKAGES" rev-parse HEAD) == 07e0d16305d2b5903b37ad7913e33e18795f81a4 ]] || fail_run 'packages feed pin mismatch'
 
-git -C "$PACKAGES" ls-tree -rl 07e0d16305d2b5903b37ad7913e33e18795f81a4 -- \
-  net/adblock-fast/files/lib/adblock-fast/adblock-fast.uc \
-  net/adblock-fast/files/lib/adblock-fast/cli.uc \
-  utils/uvol/files/blockdev_common.uc \
-  utils/uvol/files/uci.uc \
-  utils/uvol/files/lvm.uc \
-  utils/uvol/files/ubi.uc \
-  utils/uvol/files/uvol \
-  net/adblock-fast/tests/lib/mocklib.uc \
-  net/adblock-fast/tests/lib/mocklib/ubus.uc \
-  net/adblock-fast/tests/lib/mocklib/uci.uc > "$RUN/output/source-git-tree.txt"
-sha256sum \
-  "$OPENWRT/feeds.conf.default" \
-  "$PACKAGES/net/adblock-fast/Makefile" \
-  "$PACKAGES/utils/uvol/Makefile" \
-  "$PACKAGES/net/adblock-fast/files/lib/adblock-fast/adblock-fast.uc" \
-  "$PACKAGES/net/adblock-fast/files/lib/adblock-fast/cli.uc" \
-  "$PACKAGES/utils/uvol/files/blockdev_common.uc" \
-  "$PACKAGES/utils/uvol/files/uci.uc" \
-  "$PACKAGES/utils/uvol/files/lvm.uc" \
-  "$PACKAGES/utils/uvol/files/ubi.uc" \
-  "$PACKAGES/utils/uvol/files/uvol" \
-  "$PACKAGES/net/adblock-fast/tests/lib/mocklib.uc" \
-  "$PACKAGES/net/adblock-fast/tests/lib/mocklib/ubus.uc" \
-  "$PACKAGES/net/adblock-fast/tests/lib/mocklib/uci.uc" > "$RUN/output/source-digests.txt"
+python3 - "$HERE/$oracle" > "$RUN/output/selected-source-paths.txt" <<'PYTHON'
+import json
+import sys
+from pathlib import Path
+
+oracle = json.loads(Path(sys.argv[1]).read_text())
+for package in oracle["packages"].values():
+    print(package["recipe"])
+    for row in package["ucode_members"] + package["negative_controls"]:
+        print(row["source_path"])
+PYTHON
+mapfile -t source_paths < "$RUN/output/selected-source-paths.txt"
+source_paths+=("${extra_sources[@]}")
+git -C "$PACKAGES" ls-tree -rl HEAD -- "${source_paths[@]}" > "$RUN/output/source-git-tree.txt"
+(
+  cd "$PACKAGES"
+  sha256sum "$OPENWRT/feeds.conf.default" "${source_paths[@]}"
+) > "$RUN/output/source-digests.txt"
 
 cd "$OPENWRT"
 printf 'src-link packages %s\n' "$PACKAGES" > feeds.conf
 timed feeds-update ./scripts/feeds update packages
-timed feeds-install ./scripts/feeds install -p packages adblock-fast uvol
-cat > .config <<'EOF'
-CONFIG_TARGET_x86=y
-CONFIG_TARGET_x86_64=y
-CONFIG_PACKAGE_adblock-fast=m
-CONFIG_PACKAGE_uvol=m
-# CONFIG_PACKAGE_autopart is not set
-CONFIG_USE_APK=n
-EOF
+timed feeds-install ./scripts/feeds install -p packages "${selected_packages[@]}"
+{
+  printf '%s\n' 'CONFIG_TARGET_x86=y' 'CONFIG_TARGET_x86_64=y'
+  printf 'CONFIG_PACKAGE_%s=m\n' "${selected_packages[@]}"
+  if [[ "$PACKAGES_IPK_PROFILE" == baseline ]]; then
+    printf '%s\n' '# CONFIG_PACKAGE_autopart is not set'
+  fi
+  printf '%s\n' 'CONFIG_USE_APK=n'
+} > .config
 cp .config "$RUN/output/config-input"
 timed defconfig make defconfig
 cp .config "$RUN/output/config-final"
 cp feeds.conf "$RUN/output/feeds.conf"
 sha256sum "$OPENWRT/.config" "$OPENWRT/feeds.conf" > "$RUN/output/build-input-digests.txt"
 ./scripts/feeds list -s > "$RUN/output/feed-package-list.txt"
-grep -E '^(CONFIG_(TARGET_x86|TARGET_x86_64|PACKAGE_(adblock-fast|uvol|autopart|ucode|ucode-mod-fs|ucode-mod-uci|ucode-mod-ubus|ucode-mod-uloop|ucode-mod-math|blockd|curl|resolveip|gawk|grep|sed|coreutils-sort)|BUSYBOX_DEFAULT_|USE_APK|PER_FEED_REPO))' .config > "$RUN/output/package-config-selection.txt" || true
+grep -E '^(CONFIG_(TARGET_x86|TARGET_x86_64|PACKAGE_(adblock-fast|uvol|autopart|librespeed-common|ucode|ucode-mod-fs|ucode-mod-uci|ucode-mod-ubus|ucode-mod-uloop|ucode-mod-math|blockd|curl|resolveip|gawk|grep|sed|coreutils-sort)|BUSYBOX_DEFAULT_|USE_APK|PER_FEED_REPO))' .config > "$RUN/output/package-config-selection.txt" || true
 {
-  for pkg in adblock-fast uvol; do
+  for pkg in "${selected_packages[@]}"; do
     recipe=$(readlink -f "package/feeds/packages/$pkg/Makefile")
     printf '\n[%s] %s\n' "$pkg" "$recipe"
     grep -nE '^(PKG_VERSION|PKG_RELEASE|.*PKGARCH|.*DEPENDS)' "$recipe"
@@ -213,8 +220,9 @@ timed_with_deadline toolchain-install "$HOST_TOOL_DEADLINE" make -j2 toolchain/i
 record_resources bootstrap-after
 
 PACKAGE_DEADLINE=$(( $(date +%s) + 10 * 60 ))
-timed_with_deadline adblock-fast-build "$PACKAGE_DEADLINE" make -j1 NO_DEPS=1 package/feeds/packages/adblock-fast/compile V=s
-timed_with_deadline uvol-build "$PACKAGE_DEADLINE" make -j1 NO_DEPS=1 package/feeds/packages/uvol/compile V=s
+for package in "${selected_packages[@]}"; do
+  timed_with_deadline "$package-build" "$PACKAGE_DEADLINE" make -j1 NO_DEPS=1 "package/feeds/packages/$package/compile" V=s
+done
 record_resources package-build-after
 
 for metadata in .packagedeps .packageinfo .targetinfo .packageauxvars; do
@@ -228,7 +236,7 @@ for metadata in .packagedeps .packageinfo .targetinfo .packageauxvars; do
 done
 
 mkdir -p "$RUN/output/retained"
-for package in adblock-fast uvol; do
+for package in "${selected_packages[@]}"; do
   find "$OPENWRT/bin" -type f -name "${package}_*.ipk" -print0 > "$RUN/output/$package-ipk-paths.nul"
   mapfile -d '' archives < "$RUN/output/$package-ipk-paths.nul"
   [[ ${#archives[@]} == 1 ]] || {
@@ -246,7 +254,7 @@ git -C "$PACKAGES" status --porcelain=v1 --untracked-files=all > "$RUN/output/pa
 git -C "$OPENWRT" rev-parse HEAD 'HEAD^{tree}' > "$RUN/output/openwrt.identity-after"
 git -C "$OPENWRT" status --porcelain=v1 --untracked-files=no > "$RUN/output/openwrt.tracked-status-after"
 [[ ! -s "$RUN/output/openwrt.tracked-status-after" ]] || { echo 'tracked OpenWrt source changed' >&2; exit 1; }
-sha256sum -c "$RUN/output/source-digests.txt"
+(cd "$PACKAGES" && sha256sum -c "$RUN/output/source-digests.txt")
 sha256sum -c "$RUN/output/build-input-digests.txt"
 
 record_resources comparison-before

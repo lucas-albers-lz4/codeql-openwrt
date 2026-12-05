@@ -1,0 +1,78 @@
+{
+  "schema": "packages-feed-ipk-v07-oracle-v1",
+  "scope": "Pinned LibreSpeed Common package archive and selected ucode member experiment",
+  "sources": {
+    "openwrt": {
+      "commit": "4e9642517b48bae612ff10fb72fb9199e559500e",
+      "tree": "328d4df01c038d365176b72753b778e10c3ff413"
+    },
+    "packages": {
+      "commit": "07e0d16305d2b5903b37ad7913e33e18795f81a4",
+      "tree": "a6b0fc0935cbfeedb810e6e991b6940f71548ea7"
+    }
+  },
+  "build_config": {
+    "required": {
+      "CONFIG_TARGET_x86": "y",
+      "CONFIG_TARGET_x86_64": "y",
+      "CONFIG_PACKAGE_librespeed-common": "m"
+    },
+    "disabled": [
+      "CONFIG_USE_APK"
+    ]
+  },
+  "packages": {
+    "librespeed-common": {
+      "version": "1.0.0-r2",
+      "architecture": "all",
+      "recipe": "utils/librespeed-common/Makefile",
+      "recipe_sha256": "ad1c6855316fd2256cee4921dccf0da6a3ac966ea975f7271c38610778980473",
+      "empty_build_hooks": [
+        "Compile"
+      ],
+      "prepare_behavior": "copy pinned license to build staging",
+      "declared_runtime_dependencies": [
+        "librespeed-cli",
+        "rpcd-mod-ucode",
+        "jsonfilter",
+        "ucode",
+        "ucode-mod-fs",
+        "ucode-mod-uci",
+        "jshn"
+      ],
+      "ucode_members": [
+        {
+          "source_path": "utils/librespeed-common/files/librespeed-aggregate",
+          "git_blob": "2c3a078b8dce35b412ddeb516b0945b86d3b4367",
+          "source_sha256": "df226ea885b9b7cae910af86360727c3ff6b1e971887ad88f76c84eaf8d2ddf4",
+          "source_mode": "100755",
+          "member_path": "usr/libexec/librespeed-aggregate",
+          "recipe_source_operand": "./files/librespeed-aggregate",
+          "install_destination_kind": "file",
+          "expected_sha256": "ba7027b4bb6b6971ec8102a46ca0bea76b630670d0a625236a3682be744fdff4",
+          "stage_mode": "0755",
+          "member_mode": "0755",
+          "transform": {
+            "kind": "replace-once",
+            "before": "%%VERSION%%",
+            "after": "1.0.0-2"
+          }
+        },
+        {
+          "source_path": "utils/librespeed-common/files/librespeed.uc",
+          "git_blob": "fee8b9751a6b8af50475d3debf3643cd8fdf0ab6",
+          "source_sha256": "921964c56638793e539a67644b0de849eeaf27c2fb858d346a438552ef7641b9",
+          "source_mode": "100644",
+          "member_path": "usr/share/rpcd/ucode/librespeed.uc",
+          "recipe_source_operand": "./files/librespeed.uc",
+          "install_destination_kind": "file",
+          "expected_sha256": "921964c56638793e539a67644b0de849eeaf27c2fb858d346a438552ef7641b9",
+          "stage_mode": "0644",
+          "member_mode": "0644",
+          "transform": null
+        }
+      ],
+      "negative_controls": []
+    }
+  }
+}

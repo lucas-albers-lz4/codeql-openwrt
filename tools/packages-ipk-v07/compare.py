@@ -20,7 +20,8 @@ import zlib
 
 
 HERE = Path(__file__).resolve().parent
-ORACLE_PATH = HERE / "oracle.json"
+PROFILE_ORACLES = {"baseline": "oracle.json", "librespeed": "oracle-librespeed.json"}
+ORACLE_PATH = HERE / PROFILE_ORACLES[os.environ.get("PACKAGES_IPK_PROFILE", "baseline")]
 ORACLE = json.loads(ORACLE_PATH.read_text())
 PINS = {name: value["commit"] for name, value in ORACLE["sources"].items()}
 MAX_IPK_BYTES = 64 * 1024 * 1024
@@ -34,6 +35,7 @@ CONFIG_KEEP_PREFIXES = (
     "CONFIG_PACKAGE_adblock-fast",
     "CONFIG_PACKAGE_uvol",
     "CONFIG_PACKAGE_autopart",
+    "CONFIG_PACKAGE_librespeed-common",
     "CONFIG_PACKAGE_ucode",
     "CONFIG_PACKAGE_blockd",
     "CONFIG_PACKAGE_curl",
@@ -199,6 +201,9 @@ def verify_empty_build_hooks(recipe_bytes: bytes, package_name: str) -> list[str
             raise ValueError(f"pinned {package_name} recipe unexpectedly overrides Build/Prepare")
         if re.search(rb"(?m)^\s*PKG_SOURCE\s*[:?+]?=", recipe_bytes):
             raise ValueError(f"pinned {package_name} recipe unexpectedly assigns PKG_SOURCE")
+    elif prepare_behavior == "copy pinned license to build staging":
+        if b"define Build/Prepare\n\t$(INSTALL_DATA) ./LICENSE $(PKG_BUILD_DIR)/\nendef" not in recipe_bytes:
+            raise ValueError(f"pinned {package_name} recipe lacks the expected license copy")
     elif prepare_behavior != "explicit empty Build/Prepare hook":
         raise ValueError(f"unsupported prepare behavior for {package_name}: {prepare_behavior}")
     return observed
@@ -264,6 +269,8 @@ def source_first_oracle(packages: Path) -> dict:
         )
         if recipe_bytes != git_recipe:
             raise ValueError(f"working-tree package recipe differs from pin: {package['recipe']}")
+        if "recipe_sha256" in package and sha256(recipe_bytes) != package["recipe_sha256"]:
+            raise ValueError(f"recipe digest differs from oracle: {package_name}")
         empty_hooks = verify_empty_build_hooks(recipe_bytes, package_name)
         rows[package_name] = {
             "version": package["version"],
