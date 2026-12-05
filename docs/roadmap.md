@@ -40,6 +40,15 @@ The #69 inventory adds no taint analysis and makes no security or coverage claim
 At producer revision [`e37b1d2`](https://github.com/lucas-albers-lz4/codeql-ucode/blob/e37b1d298999b43deacc1f0cc1f693e6fe69ff05/docs/markup-ast.md), the documented controls cover selected synthetic markup shapes and the real pinned LuCI `uhttpd.uc` input; they do not establish support for every markup construct.
 The existing [luci-ssl inventory report](../reports/m4-luci-ssl-files.md) retains 12 `markup_not_modeled` classification rows, including `uhttpd.uc`; those rows do not demonstrate extraction or analysis.
 The producer routing receipt still marks markup inconclusive with `markup_not_modeled`; routing alone does not prove a clean parse, so extraction identities and diagnostics must be checked separately.
+
+The refreshed pinned LuCI profile at `2969beb51d64bef71ac17351c8393c099f37082c`
+selected 69 files across 33 packages. The released Linux run recorded
+successful extraction for all 25 markup files and zero extraction errors.
+All 25 retained the `inconclusive` / `markup_not_modeled` route disposition.
+The earlier LuCI profiles had 34 markup destinations. The refresh kept
+25 of those destinations and retired nine. Report extraction and model
+coverage independently when comparing these profiles.
+[Refreshed scan](https://github.com/lucas-albers-lz4/codeql-openwrt/actions/runs/47292224127).
 Retained reports remain historical snapshots, not evidence of a new paired run.
 Markup CFG and data flow remain deferred under [ucode #57](https://github.com/lucas-albers-lz4/codeql-ucode/issues/57); the AST milestone makes no runtime, authorization, dispatcher coverage, or security finding claim.
 
