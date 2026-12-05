@@ -6,6 +6,9 @@ extracted all 25 markup files from LuCI
 The immutable release recorded model coverage as inconclusive for all
 25. The local checks below used CodeQL 2.27.6 and the producer candidate
 reviewed in [PR #198](https://github.com/lucas-albers-lz4/codeql-ucode/pull/198).
+An include replay at the producer merge `209b8c6e9b6c48595407e2e941e88a9a639087c2`
+matched all 33 decoded call results byte for byte. The replay re-ran the
+query against an isolated copy of the audited database.
 
 | Named check | Observed result |
 | --- | --- |

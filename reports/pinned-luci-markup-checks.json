@@ -826,5 +826,11 @@
         "released_alerts": 0
       }
     }
-  ]
+  ],
+  "include_merge_replay": {
+    "producer_commit": "209b8c6e9b6c48595407e2e941e88a9a639087c2",
+    "codeql": "2.27.6",
+    "call_count": 33,
+    "raw_sha256": "f07e555f90b1c8a8a009b663102a4730638b091a6f649f8185c160b6758a41c7"
+  }
 }
