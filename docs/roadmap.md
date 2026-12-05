@@ -49,6 +49,8 @@ The earlier LuCI profiles had 34 markup destinations. The refresh kept
 25 of those destinations and retired nine. Report extraction and model
 coverage independently when comparing these profiles.
 [Refreshed scan](https://github.com/lucas-albers-lz4/codeql-openwrt/actions/runs/47292224127).
+The [named markup checks](../reports/pinned-luci-markup-checks.md) record
+local include lookup and expression checks for these exact paths.
 Retained reports remain historical snapshots, not evidence of a new paired run.
 Markup CFG and data flow remain deferred under [ucode #57](https://github.com/lucas-albers-lz4/codeql-ucode/issues/57); the AST milestone makes no runtime, authorization, dispatcher coverage, or security finding claim.
 
