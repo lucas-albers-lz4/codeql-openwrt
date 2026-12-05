@@ -9,7 +9,7 @@ reviewed in [PR #198](https://github.com/lucas-albers-lz4/codeql-ucode/pull/198)
 
 | Named check | Observed result |
 | --- | --- |
-| Direct include lookup | 33 calls across 16 files. The candidate returned 30 unique targets, two computed theme paths and one conditional Lua fallback. Nine files had no direct include. |
+| Direct include lookup | 33 calls across 16 files. The candidate returned 30 calls resolved to four distinct paths, two computed theme calls and one conditional Lua fallback. Nine files had no direct include. |
 | Expression syntax | All 302 expression tags across 24 files matched source positions and each had one typed child. One file had no expression tags. |
 | Render-scope expression model | The raw hostname fixture yielded one row and its encoded control yielded none. The query emitted no rows on the 25 files. Their semantic coverage remains inconclusive. |
 
