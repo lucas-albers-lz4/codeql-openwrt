@@ -1,0 +1,830 @@
+{
+  "source": {
+    "commit": "2969beb51d64bef71ac17351c8393c099f37082c",
+    "tree": "4204583638f7dfbdf4b9bf4cc49662f27c33aaa1"
+  },
+  "producer_candidate": "7a19372b059d39b94e16b94b6bbb007512fa8e1d",
+  "codeql": "2.27.6",
+  "scope": "Pinned per-file extraction, candidate include lookup and exact expression syntax. Zero exploratory bridge rows leave model applicability unresolved.",
+  "files": [
+    {
+      "owner": "luci-app-bmx7",
+      "installed_path": "usr/share/ucode/luci/template/bmx7/bmxnodes.ut",
+      "source_sha256": "76a832d90e6e382189259320416d577ac6600e6a14d82e5f81edaaac7cffcf7a",
+      "extraction": "observed",
+      "model": "inconclusive",
+      "source_route": "ut_markup_extension",
+      "candidate_include_check": "all_observed_includes_resolved",
+      "candidate_calls": [
+        {
+          "line": 24,
+          "column": 4,
+          "disposition": "resolved",
+          "target": "usr/share/ucode/luci/template/header.ut"
+        },
+        {
+          "line": 155,
+          "column": 4,
+          "disposition": "resolved",
+          "target": "usr/share/ucode/luci/template/footer.ut"
+        }
+      ],
+      "expression_check": {
+        "tag_count": 21,
+        "child_kinds": {
+          "CallExpression": 18,
+          "Identifier": 3
+        },
+        "observed_markup_bridge_sink_rows": 0,
+        "model_disposition": "no_rows_observed"
+      },
+      "released_suite": {
+        "run": 47292224127,
+        "markup_model": "inconclusive",
+        "released_alerts": 0
+      }
+    },
+    {
+      "owner": "luci-app-bmx7",
+      "installed_path": "usr/share/ucode/luci/template/bmx7/bmxstatus.ut",
+      "source_sha256": "13945589b4b0ee743dc7b97c3085bad87eb7ede2d6028aafb9cb9cd6df0e0430",
+      "extraction": "observed",
+      "model": "inconclusive",
+      "source_route": "ut_markup_extension",
+      "candidate_include_check": "all_observed_includes_resolved",
+      "candidate_calls": [
+        {
+          "line": 1,
+          "column": 4,
+          "disposition": "resolved",
+          "target": "usr/share/ucode/luci/template/header.ut"
+        },
+        {
+          "line": 132,
+          "column": 4,
+          "disposition": "resolved",
+          "target": "usr/share/ucode/luci/template/footer.ut"
+        }
+      ],
+      "expression_check": {
+        "tag_count": 37,
+        "child_kinds": {
+          "CallExpression": 35,
+          "Identifier": 2
+        },
+        "observed_markup_bridge_sink_rows": 0,
+        "model_disposition": "no_rows_observed"
+      },
+      "released_suite": {
+        "run": 47292224127,
+        "markup_model": "inconclusive",
+        "released_alerts": 0
+      }
+    },
+    {
+      "owner": "luci-app-bmx7",
+      "installed_path": "usr/share/ucode/luci/template/bmx7/bmxtopology.ut",
+      "source_sha256": "7a5991e80585c2e4ec73054bb0dcab67c81c42fb40c0801d6d0e19869f718363",
+      "extraction": "observed",
+      "model": "inconclusive",
+      "source_route": "ut_markup_extension",
+      "candidate_include_check": "all_observed_includes_resolved",
+      "candidate_calls": [
+        {
+          "line": 1,
+          "column": 4,
+          "disposition": "resolved",
+          "target": "usr/share/ucode/luci/template/header.ut"
+        },
+        {
+          "line": 53,
+          "column": 4,
+          "disposition": "resolved",
+          "target": "usr/share/ucode/luci/template/footer.ut"
+        }
+      ],
+      "expression_check": {
+        "tag_count": 2,
+        "child_kinds": {
+          "Identifier": 2
+        },
+        "observed_markup_bridge_sink_rows": 0,
+        "model_disposition": "no_rows_observed"
+      },
+      "released_suite": {
+        "run": 47292224127,
+        "markup_model": "inconclusive",
+        "released_alerts": 0
+      }
+    },
+    {
+      "owner": "luci-app-bmx7",
+      "installed_path": "usr/share/ucode/luci/template/bmx7/bmxtunnels.ut",
+      "source_sha256": "c811f8701453f02870652580d2de6577ed5f159c3e7de6f5b5d51f2aaa7de7e9",
+      "extraction": "observed",
+      "model": "inconclusive",
+      "source_route": "ut_markup_extension",
+      "candidate_include_check": "all_observed_includes_resolved",
+      "candidate_calls": [
+        {
+          "line": 24,
+          "column": 4,
+          "disposition": "resolved",
+          "target": "usr/share/ucode/luci/template/header.ut"
+        },
+        {
+          "line": 76,
+          "column": 4,
+          "disposition": "resolved",
+          "target": "usr/share/ucode/luci/template/footer.ut"
+        }
+      ],
+      "expression_check": {
+        "tag_count": 15,
+        "child_kinds": {
+          "CallExpression": 11,
+          "Identifier": 4
+        },
+        "observed_markup_bridge_sink_rows": 0,
+        "model_disposition": "no_rows_observed"
+      },
+      "released_suite": {
+        "run": 47292224127,
+        "markup_model": "inconclusive",
+        "released_alerts": 0
+      }
+    },
+    {
+      "owner": "luci-app-commands",
+      "installed_path": "usr/share/ucode/luci/template/commands.ut",
+      "source_sha256": "0355f3971258fb968833091ad36e9f96173d79d6e13b81f69793bf1bb02c80df",
+      "extraction": "observed",
+      "model": "inconclusive",
+      "source_route": "ut_markup_extension",
+      "candidate_include_check": "all_observed_includes_resolved",
+      "candidate_calls": [
+        {
+          "line": 7,
+          "column": 2,
+          "disposition": "resolved",
+          "target": "usr/share/ucode/luci/template/header.ut"
+        },
+        {
+          "line": 171,
+          "column": 4,
+          "disposition": "resolved",
+          "target": "usr/share/ucode/luci/template/footer.ut"
+        }
+      ],
+      "expression_check": {
+        "tag_count": 18,
+        "child_kinds": {
+          "CallExpression": 13,
+          "Identifier": 1,
+          "SubscriptExpression": 4
+        },
+        "observed_markup_bridge_sink_rows": 0,
+        "model_disposition": "no_rows_observed"
+      },
+      "released_suite": {
+        "run": 47292224127,
+        "markup_model": "inconclusive",
+        "released_alerts": 0
+      }
+    },
+    {
+      "owner": "luci-app-commands",
+      "installed_path": "usr/share/ucode/luci/template/commands_public.ut",
+      "source_sha256": "ebe4ec5f703db4707b0239a121f5d227178b4c44ca3ae5789356ddfe55579ab3",
+      "extraction": "observed",
+      "model": "inconclusive",
+      "source_route": "ut_markup_extension",
+      "candidate_include_check": "all_observed_includes_resolved",
+      "candidate_calls": [
+        {
+          "line": 8,
+          "column": 5,
+          "disposition": "resolved",
+          "target": "usr/share/ucode/luci/template/header.ut"
+        },
+        {
+          "line": 48,
+          "column": 4,
+          "disposition": "resolved",
+          "target": "usr/share/ucode/luci/template/footer.ut"
+        }
+      ],
+      "expression_check": {
+        "tag_count": 6,
+        "child_kinds": {
+          "CallExpression": 6
+        },
+        "observed_markup_bridge_sink_rows": 0,
+        "model_disposition": "no_rows_observed"
+      },
+      "released_suite": {
+        "run": 47292224127,
+        "markup_model": "inconclusive",
+        "released_alerts": 0
+      }
+    },
+    {
+      "owner": "luci-base",
+      "installed_path": "usr/share/ucode/luci/template/csrftoken.ut",
+      "source_sha256": "a2f223208d9ff2c3e1bfa808f11d74636028b4902973afb5b7f336328f7e2160",
+      "extraction": "observed",
+      "model": "inconclusive",
+      "source_route": "ut_markup_extension",
+      "candidate_include_check": "all_observed_includes_resolved",
+      "candidate_calls": [
+        {
+          "line": 6,
+          "column": 4,
+          "disposition": "resolved",
+          "target": "usr/share/ucode/luci/template/header.ut"
+        },
+        {
+          "line": 24,
+          "column": 4,
+          "disposition": "resolved",
+          "target": "usr/share/ucode/luci/template/footer.ut"
+        }
+      ],
+      "expression_check": {
+        "tag_count": 3,
+        "child_kinds": {
+          "CallExpression": 3
+        },
+        "observed_markup_bridge_sink_rows": 0,
+        "model_disposition": "no_rows_observed"
+      },
+      "released_suite": {
+        "run": 47292224127,
+        "markup_model": "inconclusive",
+        "released_alerts": 0
+      }
+    },
+    {
+      "owner": "luci-base",
+      "installed_path": "usr/share/ucode/luci/template/error404.ut",
+      "source_sha256": "8fa2306435be3aca3ca59b09adaaa0190292c6cfe2fecda9df4eb3eeac5b8552",
+      "extraction": "observed",
+      "model": "inconclusive",
+      "source_route": "ut_markup_extension",
+      "candidate_include_check": "all_observed_includes_resolved",
+      "candidate_calls": [
+        {
+          "line": 7,
+          "column": 4,
+          "disposition": "resolved",
+          "target": "usr/share/ucode/luci/template/header.ut"
+        },
+        {
+          "line": 14,
+          "column": 4,
+          "disposition": "resolved",
+          "target": "usr/share/ucode/luci/template/footer.ut"
+        }
+      ],
+      "expression_check": {
+        "tag_count": 5,
+        "child_kinds": {
+          "CallExpression": 4,
+          "Identifier": 1
+        },
+        "observed_markup_bridge_sink_rows": 0,
+        "model_disposition": "no_rows_observed"
+      },
+      "released_suite": {
+        "run": 47292224127,
+        "markup_model": "inconclusive",
+        "released_alerts": 0
+      }
+    },
+    {
+      "owner": "luci-base",
+      "installed_path": "usr/share/ucode/luci/template/error500.ut",
+      "source_sha256": "6c7a519229524d7a34b18c5da97cb8b05f622ee0938fe1a4b2d2516a6adf1887",
+      "extraction": "observed",
+      "model": "inconclusive",
+      "source_route": "ut_markup_extension",
+      "candidate_include_check": "no_applicable_include",
+      "candidate_calls": [],
+      "expression_check": {
+        "tag_count": 4,
+        "child_kinds": {
+          "Identifier": 2,
+          "MemberExpression": 2
+        },
+        "observed_markup_bridge_sink_rows": 0,
+        "model_disposition": "no_rows_observed"
+      },
+      "released_suite": {
+        "run": 47292224127,
+        "markup_model": "inconclusive",
+        "released_alerts": 0
+      }
+    },
+    {
+      "owner": "luci-base",
+      "installed_path": "usr/share/ucode/luci/template/footer.ut",
+      "source_sha256": "5625f938d625ff406e53434d37aa7643cc09e11f74379887a4ba154021240495",
+      "extraction": "observed",
+      "model": "inconclusive",
+      "source_route": "ut_markup_extension",
+      "candidate_include_check": "includes_with_unresolved_disposition",
+      "candidate_calls": [
+        {
+          "line": 40,
+          "column": 4,
+          "disposition": "dynamic",
+          "target": null
+        }
+      ],
+      "expression_check": {
+        "tag_count": 4,
+        "child_kinds": {
+          "BinaryExpression": 1,
+          "CallExpression": 2,
+          "TernaryExpression": 1
+        },
+        "observed_markup_bridge_sink_rows": 0,
+        "model_disposition": "no_rows_observed"
+      },
+      "released_suite": {
+        "run": 47292224127,
+        "markup_model": "inconclusive",
+        "released_alerts": 0
+      }
+    },
+    {
+      "owner": "luci-base",
+      "installed_path": "usr/share/ucode/luci/template/header.ut",
+      "source_sha256": "67132f2d1c1cf743f3e4ce11d660a5a2569b461804a63914061fe956171be6c2",
+      "extraction": "observed",
+      "model": "inconclusive",
+      "source_route": "ut_markup_extension",
+      "candidate_include_check": "includes_with_unresolved_disposition",
+      "candidate_calls": [
+        {
+          "line": 7,
+          "column": 2,
+          "disposition": "dynamic",
+          "target": null
+        }
+      ],
+      "expression_check": {
+        "tag_count": 3,
+        "child_kinds": {
+          "CallExpression": 1,
+          "Identifier": 2
+        },
+        "observed_markup_bridge_sink_rows": 0,
+        "model_disposition": "no_rows_observed"
+      },
+      "released_suite": {
+        "run": 47292224127,
+        "markup_model": "inconclusive",
+        "released_alerts": 0
+      }
+    },
+    {
+      "owner": "luci-base",
+      "installed_path": "usr/share/ucode/luci/template/sysauth.ut",
+      "source_sha256": "93b63b3d58dda85efc9fe64d75d280eb5e1f785ccfc006c61a9af178dd935c37",
+      "extraction": "observed",
+      "model": "inconclusive",
+      "source_route": "ut_markup_extension",
+      "candidate_include_check": "all_observed_includes_resolved",
+      "candidate_calls": [
+        {
+          "line": 7,
+          "column": 4,
+          "disposition": "resolved",
+          "target": "usr/share/ucode/luci/template/header.ut"
+        },
+        {
+          "line": 110,
+          "column": 4,
+          "disposition": "resolved",
+          "target": "usr/share/ucode/luci/template/footer.ut"
+        }
+      ],
+      "expression_check": {
+        "tag_count": 20,
+        "child_kinds": {
+          "BinaryExpression": 1,
+          "CallExpression": 8,
+          "Identifier": 4,
+          "MemberExpression": 7
+        },
+        "observed_markup_bridge_sink_rows": 0,
+        "model_disposition": "no_rows_observed"
+      },
+      "released_suite": {
+        "run": 47292224127,
+        "markup_model": "inconclusive",
+        "released_alerts": 0
+      }
+    },
+    {
+      "owner": "luci-base",
+      "installed_path": "usr/share/ucode/luci/template/view.ut",
+      "source_sha256": "785bf7d4cceb5cdd9f113cbede0bde5b69e35b69cc1b51d2e498665d50091d62",
+      "extraction": "observed",
+      "model": "inconclusive",
+      "source_route": "ut_markup_extension",
+      "candidate_include_check": "all_observed_includes_resolved",
+      "candidate_calls": [
+        {
+          "line": 1,
+          "column": 4,
+          "disposition": "resolved",
+          "target": "usr/share/ucode/luci/template/header.ut"
+        },
+        {
+          "line": 12,
+          "column": 4,
+          "disposition": "resolved",
+          "target": "usr/share/ucode/luci/template/footer.ut"
+        }
+      ],
+      "expression_check": {
+        "tag_count": 2,
+        "child_kinds": {
+          "CallExpression": 1,
+          "Identifier": 1
+        },
+        "observed_markup_bridge_sink_rows": 0,
+        "model_disposition": "no_rows_observed"
+      },
+      "released_suite": {
+        "run": 47292224127,
+        "markup_model": "inconclusive",
+        "released_alerts": 0
+      }
+    },
+    {
+      "owner": "luci-base",
+      "installed_path": "usr/share/ucode/luci/uhttpd.uc",
+      "source_sha256": "a2b2694f52c021af16dd06ac8c988b8a0a726d9e8186d308708268ebb8849493",
+      "extraction": "observed",
+      "model": "inconclusive",
+      "source_route": "markup_tag_content",
+      "candidate_include_check": "no_applicable_include",
+      "candidate_calls": [],
+      "expression_check": {
+        "tag_count": 0,
+        "child_kinds": {},
+        "observed_markup_bridge_sink_rows": 0,
+        "model_disposition": "no_expression_tags"
+      },
+      "released_suite": {
+        "run": 47292224127,
+        "markup_model": "inconclusive",
+        "released_alerts": 0
+      }
+    },
+    {
+      "owner": "luci-mod-status",
+      "installed_path": "usr/share/ucode/luci/template/admin_status/index.ut",
+      "source_sha256": "652842b1e54f8a2904458ae1f5693ddfc68b97f106d8b8ff48a4d8747d673019",
+      "extraction": "observed",
+      "model": "inconclusive",
+      "source_route": "ut_markup_extension",
+      "candidate_include_check": "includes_with_unresolved_disposition",
+      "candidate_calls": [
+        {
+          "line": 7,
+          "column": 4,
+          "disposition": "resolved",
+          "target": "usr/share/ucode/luci/template/header.ut"
+        },
+        {
+          "line": 59,
+          "column": 3,
+          "disposition": "static_unresolved",
+          "target": null
+        },
+        {
+          "line": 69,
+          "column": 4,
+          "disposition": "resolved",
+          "target": "usr/share/ucode/luci/template/footer.ut"
+        }
+      ],
+      "expression_check": {
+        "tag_count": 2,
+        "child_kinds": {
+          "CallExpression": 2
+        },
+        "observed_markup_bridge_sink_rows": 0,
+        "model_disposition": "no_rows_observed"
+      },
+      "released_suite": {
+        "run": 47292224127,
+        "markup_model": "inconclusive",
+        "released_alerts": 0
+      }
+    },
+    {
+      "owner": "luci-theme-bootstrap",
+      "installed_path": "usr/share/ucode/luci/template/themes/bootstrap/footer.ut",
+      "source_sha256": "b5cb417ca73c02226679ab2412e272dcf6851eee134c521fc316c39a81ecfa4e",
+      "extraction": "observed",
+      "model": "inconclusive",
+      "source_route": "ut_markup_extension",
+      "candidate_include_check": "no_applicable_include",
+      "candidate_calls": [],
+      "expression_check": {
+        "tag_count": 7,
+        "child_kinds": {
+          "CallExpression": 2,
+          "MemberExpression": 5
+        },
+        "observed_markup_bridge_sink_rows": 0,
+        "model_disposition": "no_rows_observed"
+      },
+      "released_suite": {
+        "run": 47292224127,
+        "markup_model": "inconclusive",
+        "released_alerts": 0
+      }
+    },
+    {
+      "owner": "luci-theme-bootstrap",
+      "installed_path": "usr/share/ucode/luci/template/themes/bootstrap/header.ut",
+      "source_sha256": "9f750f79aa4fa517ee1d0329bbde71b0220cc846545c2b172eb72b27534689a4",
+      "extraction": "observed",
+      "model": "inconclusive",
+      "source_route": "ut_markup_extension",
+      "candidate_include_check": "no_applicable_include",
+      "candidate_calls": [],
+      "expression_check": {
+        "tag_count": 25,
+        "child_kinds": {
+          "CallExpression": 14,
+          "Identifier": 7,
+          "MemberExpression": 3,
+          "TernaryExpression": 1
+        },
+        "observed_markup_bridge_sink_rows": 0,
+        "model_disposition": "no_rows_observed"
+      },
+      "released_suite": {
+        "run": 47292224127,
+        "markup_model": "inconclusive",
+        "released_alerts": 0
+      }
+    },
+    {
+      "owner": "luci-theme-bootstrap",
+      "installed_path": "usr/share/ucode/luci/template/themes/bootstrap/sysauth.ut",
+      "source_sha256": "87a3f10fcd4623bf67aa0ff840b7cbf019a976f56d417e8fe3dac5e66924bd46",
+      "extraction": "observed",
+      "model": "inconclusive",
+      "source_route": "ut_markup_extension",
+      "candidate_include_check": "all_observed_includes_resolved",
+      "candidate_calls": [
+        {
+          "line": 6,
+          "column": 4,
+          "disposition": "resolved",
+          "target": "usr/share/ucode/luci/template/header.ut"
+        },
+        {
+          "line": 84,
+          "column": 4,
+          "disposition": "resolved",
+          "target": "usr/share/ucode/luci/template/footer.ut"
+        }
+      ],
+      "expression_check": {
+        "tag_count": 19,
+        "child_kinds": {
+          "BinaryExpression": 1,
+          "CallExpression": 7,
+          "Identifier": 2,
+          "MemberExpression": 9
+        },
+        "observed_markup_bridge_sink_rows": 0,
+        "model_disposition": "no_rows_observed"
+      },
+      "released_suite": {
+        "run": 47292224127,
+        "markup_model": "inconclusive",
+        "released_alerts": 0
+      }
+    },
+    {
+      "owner": "luci-theme-footstrap",
+      "installed_path": "usr/share/ucode/luci/template/themes/footstrap/footer.ut",
+      "source_sha256": "b108daad737dab6557086f5f8d30e57c0d935efb5e5549185e4c0bb637d04482",
+      "extraction": "observed",
+      "model": "inconclusive",
+      "source_route": "ut_markup_extension",
+      "candidate_include_check": "no_applicable_include",
+      "candidate_calls": [],
+      "expression_check": {
+        "tag_count": 7,
+        "child_kinds": {
+          "CallExpression": 7
+        },
+        "observed_markup_bridge_sink_rows": 0,
+        "model_disposition": "no_rows_observed"
+      },
+      "released_suite": {
+        "run": 47292224127,
+        "markup_model": "inconclusive",
+        "released_alerts": 0
+      }
+    },
+    {
+      "owner": "luci-theme-footstrap",
+      "installed_path": "usr/share/ucode/luci/template/themes/footstrap/header.ut",
+      "source_sha256": "beec15961d9c14604566325f4b55432c05fd6c55aa8caaa758529f2466c7e1ef",
+      "extraction": "observed",
+      "model": "inconclusive",
+      "source_route": "ut_markup_extension",
+      "candidate_include_check": "all_observed_includes_resolved",
+      "candidate_calls": [
+        {
+          "line": 32,
+          "column": 4,
+          "disposition": "resolved",
+          "target": "usr/share/ucode/luci/template/themes/footstrap/partials/head.ut"
+        },
+        {
+          "line": 192,
+          "column": 10,
+          "disposition": "resolved",
+          "target": "usr/share/ucode/luci/template/themes/footstrap/partials/notice.ut"
+        },
+        {
+          "line": 201,
+          "column": 10,
+          "disposition": "resolved",
+          "target": "usr/share/ucode/luci/template/themes/footstrap/partials/notice.ut"
+        },
+        {
+          "line": 210,
+          "column": 10,
+          "disposition": "resolved",
+          "target": "usr/share/ucode/luci/template/themes/footstrap/partials/notice.ut"
+        }
+      ],
+      "expression_check": {
+        "tag_count": 18,
+        "child_kinds": {
+          "CallExpression": 15,
+          "Identifier": 2,
+          "MemberExpression": 1
+        },
+        "observed_markup_bridge_sink_rows": 0,
+        "model_disposition": "no_rows_observed"
+      },
+      "released_suite": {
+        "run": 47292224127,
+        "markup_model": "inconclusive",
+        "released_alerts": 0
+      }
+    },
+    {
+      "owner": "luci-theme-footstrap",
+      "installed_path": "usr/share/ucode/luci/template/themes/footstrap/partials/head.ut",
+      "source_sha256": "31cc43f2e5ec5bb589e6b07ebc4483f3ef90c3cb2048efec219bfa8352da4c4b",
+      "extraction": "observed",
+      "model": "inconclusive",
+      "source_route": "ut_markup_extension",
+      "candidate_include_check": "no_applicable_include",
+      "candidate_calls": [],
+      "expression_check": {
+        "tag_count": 24,
+        "child_kinds": {
+          "CallExpression": 2,
+          "Identifier": 17,
+          "MemberExpression": 2,
+          "TernaryExpression": 3
+        },
+        "observed_markup_bridge_sink_rows": 0,
+        "model_disposition": "no_rows_observed"
+      },
+      "released_suite": {
+        "run": 47292224127,
+        "markup_model": "inconclusive",
+        "released_alerts": 0
+      }
+    },
+    {
+      "owner": "luci-theme-footstrap",
+      "installed_path": "usr/share/ucode/luci/template/themes/footstrap/partials/notice.ut",
+      "source_sha256": "f62394bd53676b24d04d6f6a563057358383933b2834bee8981f2c239760538c",
+      "extraction": "observed",
+      "model": "inconclusive",
+      "source_route": "ut_markup_extension",
+      "candidate_include_check": "no_applicable_include",
+      "candidate_calls": [],
+      "expression_check": {
+        "tag_count": 4,
+        "child_kinds": {
+          "CallExpression": 1,
+          "Identifier": 3
+        },
+        "observed_markup_bridge_sink_rows": 0,
+        "model_disposition": "no_rows_observed"
+      },
+      "released_suite": {
+        "run": 47292224127,
+        "markup_model": "inconclusive",
+        "released_alerts": 0
+      }
+    },
+    {
+      "owner": "luci-theme-footstrap",
+      "installed_path": "usr/share/ucode/luci/template/themes/footstrap/sysauth.ut",
+      "source_sha256": "58902afb772ecdc9970d56b29ce32e17fa8be95b57d88925bd406069165147ac",
+      "extraction": "observed",
+      "model": "inconclusive",
+      "source_route": "ut_markup_extension",
+      "candidate_include_check": "all_observed_includes_resolved",
+      "candidate_calls": [
+        {
+          "line": 26,
+          "column": 4,
+          "disposition": "resolved",
+          "target": "usr/share/ucode/luci/template/header.ut"
+        },
+        {
+          "line": 185,
+          "column": 4,
+          "disposition": "resolved",
+          "target": "usr/share/ucode/luci/template/footer.ut"
+        }
+      ],
+      "expression_check": {
+        "tag_count": 22,
+        "child_kinds": {
+          "CallExpression": 18,
+          "Identifier": 3,
+          "MemberExpression": 1
+        },
+        "observed_markup_bridge_sink_rows": 0,
+        "model_disposition": "no_rows_observed"
+      },
+      "released_suite": {
+        "run": 47292224127,
+        "markup_model": "inconclusive",
+        "released_alerts": 0
+      }
+    },
+    {
+      "owner": "luci-theme-material",
+      "installed_path": "usr/share/ucode/luci/template/themes/material/footer.ut",
+      "source_sha256": "11645e45340e970b78039dcd242b0381d7e34c3604f4a1e4db9201621952ef2b",
+      "extraction": "observed",
+      "model": "inconclusive",
+      "source_route": "ut_markup_extension",
+      "candidate_include_check": "no_applicable_include",
+      "candidate_calls": [],
+      "expression_check": {
+        "tag_count": 5,
+        "child_kinds": {
+          "MemberExpression": 5
+        },
+        "observed_markup_bridge_sink_rows": 0,
+        "model_disposition": "no_rows_observed"
+      },
+      "released_suite": {
+        "run": 47292224127,
+        "markup_model": "inconclusive",
+        "released_alerts": 0
+      }
+    },
+    {
+      "owner": "luci-theme-material",
+      "installed_path": "usr/share/ucode/luci/template/themes/material/header.ut",
+      "source_sha256": "9f48c5990103c52780faec84f2ac28d325481dd34501c0cad4d42891554bf73d",
+      "extraction": "observed",
+      "model": "inconclusive",
+      "source_route": "ut_markup_extension",
+      "candidate_include_check": "no_applicable_include",
+      "candidate_calls": [],
+      "expression_check": {
+        "tag_count": 29,
+        "child_kinds": {
+          "CallExpression": 15,
+          "Identifier": 7,
+          "MemberExpression": 3,
+          "TernaryExpression": 4
+        },
+        "observed_markup_bridge_sink_rows": 0,
+        "model_disposition": "no_rows_observed"
+      },
+      "released_suite": {
+        "run": 47292224127,
+        "markup_model": "inconclusive",
+        "released_alerts": 0
+      }
+    }
+  ]
+}
