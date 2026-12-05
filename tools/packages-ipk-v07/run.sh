@@ -171,7 +171,7 @@ from pathlib import Path
 oracle = json.loads(Path(sys.argv[1]).read_text())
 for package in oracle["packages"].values():
     print(package["recipe"])
-    for row in package["ucode_members"] + package["negative_controls"]:
+    for row in package["ucode_members"] + package["negative_controls"] + package.get("non_ucode_controls", []):
         print(row["source_path"])
 PYTHON
 mapfile -t source_paths < "$RUN/output/selected-source-paths.txt"

@@ -72,7 +72,23 @@
           "transform": null
         }
       ],
-      "negative_controls": []
+      "negative_controls": [],
+      "non_ucode_controls": [
+        {
+          "source_path": "utils/librespeed-common/files/librespeed-run",
+          "git_blob": "61423b02341eeceb9d7dce8756725af1f81856a1",
+          "source_mode": "100755",
+          "source_sha256": "28f00ec328b9a1b4a80fb508d7d778cebe2ad7cc9fcf403c5a7917a854d18bbc",
+          "member_path": "usr/libexec/librespeed-run",
+          "member_mode": "0755",
+          "expected_sha256": "fa8d0461670f63d0d7d7e9a122f4d96edc51803ca26df624691a91813437d432",
+          "transform": {
+            "kind": "replace-once",
+            "before": "%%VERSION%%",
+            "after": "1.0.0-2"
+          }
+        }
+      ]
     }
   }
 }

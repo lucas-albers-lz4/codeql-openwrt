@@ -262,6 +262,17 @@ def source_first_oracle(packages: Path) -> dict:
                 "expected_package_member": "absent",
                 "forbidden_member_suffix": control["forbidden_member_suffix"],
             })
+        non_ucode_controls = []
+        for control in package.get("non_ucode_controls", []):
+            source = verify_source(
+                packages, control["source_path"], control["git_blob"], control["source_sha256"],
+                control["source_mode"], f"{package_name} non-ucode control",
+            )
+            expected = expected_source_bytes((packages / control["source_path"]).read_bytes(), control)
+            if is_ucode_looking(control["member_path"], expected):
+                raise ValueError(f"non-ucode control now matches selection: {control['member_path']}")
+            non_ucode_controls.append({"source": source, "member": control["member_path"],
+                                       "expected_sha256": control["expected_sha256"]})
         recipe_path = packages / package["recipe"]
         recipe_bytes = read_regular_under(recipe_path, packages, f"{package_name} recipe")
         git_recipe = subprocess.check_output(
@@ -281,6 +292,7 @@ def source_first_oracle(packages: Path) -> dict:
             "declared_runtime_dependencies": package["declared_runtime_dependencies"],
             "ucode_members": package_rows,
             "negative_controls": controls,
+            **({"non_ucode_controls": non_ucode_controls} if non_ucode_controls else {}),
         }
     return {
         "schema": "packages-feed-ipk-v07-source-oracle-v1",
@@ -793,6 +805,21 @@ def compare_package(openwrt: Path, packages: Path, run_root: Path, package_name:
             "transform": row["transform"],
         })
 
+    non_ucode_controls = []
+    for control in package.get("non_ucode_controls", []):
+        path = control["member_path"]
+        entry = entries.get(path)
+        staged_path = stage_root.joinpath(*PurePosixPath(path).parts)
+        staged = read_regular_under(staged_path, stage_root, f"{package_name} non-ucode control")
+        if (entry is None or entry["kind"] != "regular" or
+                entry["sha256"] != control["expected_sha256"] or
+                entry["mode"] != control["member_mode"] or
+                mode_text(staged_path.stat().st_mode) != control["member_mode"] or
+                file_bytes[path] != staged or is_ucode_looking(path, staged)):
+            raise ValueError(f"non-ucode stage/IPK control differs: {package_name}:{path}")
+        non_ucode_controls.append({"member_path": path, "member_sha256": entry["sha256"],
+                                   "member_mode": entry["mode"], "ucode_selected": False})
+
     excluded = []
     for control in package["negative_controls"]:
         suffix = control["forbidden_member_suffix"]
@@ -839,6 +866,7 @@ def compare_package(openwrt: Path, packages: Path, run_root: Path, package_name:
         "stage_comparisons": stage_records,
         "ipk_ucode_members": member_records,
         "negative_controls": excluded,
+        **({"non_ucode_controls": non_ucode_controls} if non_ucode_controls else {}),
         "data_member_count": len(entries),
         "data_member_inventory": public_inventory(entries),
     }
@@ -919,7 +947,7 @@ def main() -> int:
             "packages_feed": PINS["packages"],
             "source_oracle_sha256": sha256(source_oracle_bytes),
             "oracle_sha256": sha256(ORACLE_PATH.read_bytes()),
-            "scope": "seven selected source candidates' package-stage and IPK members",
+            "scope": ORACLE["scope"],
             "packages": results,
             "stage_archive": stage_archive,
             "excluded": [
@@ -927,7 +955,7 @@ def main() -> int:
                 "dependency-complete image construction",
                 "CodeQL extraction, routing, queries, or SARIF",
                 "runtime behavior or security coverage",
-                "the remaining seven v0.7 source candidates",
+                "package members outside the selected profile",
                 "a complete Gate 6 denominator",
             ],
         }
