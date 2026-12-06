@@ -192,7 +192,7 @@ timed feeds-install ./scripts/feeds install -p packages "${selected_packages[@]}
   if [[ "$PACKAGES_IPK_PROFILE" == baseline ]]; then
     printf '%s\n' '# CONFIG_PACKAGE_autopart is not set'
   else
-    printf '%s\n' 'CONFIG_PACKAGE_librespeed-cli=m'
+    printf '%s\n' 'CONFIG_PACKAGE_librespeed-cli=m' 'CONFIG_PACKAGE_rpcd=m'
   fi
   printf '%s\n' 'CONFIG_USE_APK=n'
 } > .config
@@ -202,7 +202,7 @@ cp .config "$RUN/output/config-final"
 cp feeds.conf "$RUN/output/feeds.conf"
 sha256sum "$OPENWRT/.config" "$OPENWRT/feeds.conf" > "$RUN/output/build-input-digests.txt"
 ./scripts/feeds list -s > "$RUN/output/feed-package-list.txt"
-grep -E '^(CONFIG_(TARGET_x86|TARGET_x86_64|PACKAGE_(adblock-fast|uvol|autopart|librespeed-common|librespeed-cli|ucode|ucode-mod-fs|ucode-mod-uci|ucode-mod-ubus|ucode-mod-uloop|ucode-mod-math|blockd|curl|resolveip|gawk|grep|sed|coreutils-sort)|BUSYBOX_DEFAULT_|USE_APK|PER_FEED_REPO))' .config > "$RUN/output/package-config-selection.txt" || true
+grep -E '^(CONFIG_(TARGET_x86|TARGET_x86_64|PACKAGE_(adblock-fast|uvol|autopart|librespeed-common|librespeed-cli|rpcd|ucode|ucode-mod-fs|ucode-mod-uci|ucode-mod-ubus|ucode-mod-uloop|ucode-mod-math|blockd|curl|resolveip|gawk|grep|sed|coreutils-sort)|BUSYBOX_DEFAULT_|USE_APK|PER_FEED_REPO))' .config > "$RUN/output/package-config-selection.txt" || true
 {
   for pkg in "${selected_packages[@]}"; do
     recipe=$(readlink -f "package/feeds/packages/$pkg/Makefile")
