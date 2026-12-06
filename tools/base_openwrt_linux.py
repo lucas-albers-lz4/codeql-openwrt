@@ -84,6 +84,16 @@ PROFILES = {
         "d9c0c5c93350b430bad2d6444fe44285bf70e62e",
         "40b34fff29ee63a260ab941b2c310d9af186b1f914c52fb2e7f4a9cb8d39aaa7",
         "openwrt-packages-source-manifest-v1", 48, 3),
+    "base-dec06": SourceProfile(
+        "openwrt", "https://github.com/openwrt/openwrt.git",
+        "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b", "5b6e3f5854f02582ae0664329d2458ae39aa6e16",
+        "81bccbff3cf2890fc4dc1a1643a387b2110ce0119c02e421270b8dfa895fdd29",
+        "openwrt-base-only-source-manifest-v1", 51, 1),
+    "luci-dec06": SourceProfile(
+        "luci", "https://github.com/openwrt/luci.git",
+        "59a64516b2d899e4c199c7fb915f1d9f9f1983db", "50eefd8ce4760914baf69d316cc030990b963c92",
+        "a62970de66125f4696f6be4c988ce6e03b66e24ed1d68b41b64c69c39d578294",
+        "openwrt-packages-source-manifest-v1", 70, 4),
     "prometheus-collectors": SourceProfile(
         "packages", "https://github.com/openwrt/packages.git",
         "07e0d16305d2b5903b37ad7913e33e18795f81a4",

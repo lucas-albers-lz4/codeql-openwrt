@@ -1,0 +1,903 @@
+{
+  "configuration_assumptions": [
+    "CONFIG_WIFI_SCRIPTS_UCODE=y"
+  ],
+  "excluded": [
+    {
+      "config_condition": "CONFIG_WIFI_SCRIPTS_UCODE=y",
+      "git_blob": "79109593447e116a09eec66e7187bf809b5bf184",
+      "proposed_installed_path": "lib/netifd/wireless/mac80211.sh",
+      "reason": "competing shell source overwritten when CONFIG_WIFI_SCRIPTS_UCODE=y",
+      "repo": "openwrt",
+      "sha256": "d108db6f8aed5e37f1e978edfd5807c4e511a44d0ee582c7582ab7b8376f90ac",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/config/wifi-scripts/files/lib/netifd/wireless/mac80211.sh",
+      "source_sha256": "d108db6f8aed5e37f1e978edfd5807c4e511a44d0ee582c7582ab7b8376f90ac",
+      "git_mode": "100755"
+    }
+  ],
+  "provenance": {
+    "input_event": {
+      "base_commit": "2e0be1910d781f2ac62bc036595a208556b882c1",
+      "base_tree": "dab8b8d66429fe8d12a6d98b4fa7c7eb221ef9e4",
+      "builder_script_sha256": "4209ca2e49abb8d52fa8ae3977663a2d79157efa950b9709e747edfb5933ae0d",
+      "candidate_inventory_sha256": "35d16c8701445d14b97050a5fbfb947cde90b5e99694ebf014f606c123a1bb48",
+      "consumer_commit": "2331e625bb0fc1eecb4a41c8127d4f3b52ce93c8",
+      "control_commit": "2e0be1910d781f2ac62bc036595a208556b882c1",
+      "current_checkpoint_sha256": "aa9ade9d141914d3fd9882e44457aeff4f8246c8c2ce5bb1a8671ad441ae7c45",
+      "default_branch_resolver_script_sha256": "f43d5595e1d449ecbc7eb15248f7bcd79761dfdc5dbaffde4ce3168d1a739164",
+      "first_parent_commit": "2e0be1910d781f2ac62bc036595a208556b882c1",
+      "gap_sha256": "848895267afaa2f2b50325050368146c76c7b0c8cb3bfb01b3994828f44d6dae",
+      "head_commit": "1887aaf81978cca4972659635b80b5ce4c227eb5",
+      "head_tree": "06d148f650b642b4620218906d6a87099139100c",
+      "identity_receipt_sha256": "64be1fcab84bc264fa653ae337708b019626f6eb999b7d6127130b6483d61a29",
+      "kind": "default_branch_commit",
+      "policy_base_commit": "bce40f6a15c273778061e8fceced7b9e0f58d99b",
+      "policy_migration_sha256": null,
+      "policy_schema": "mvp-bounded-corpus-v0.6",
+      "policy_sha256": "9c004ed477665f6567a071eac45051445c61019af927bfa4e51bae4c50ebd490",
+      "previous_checkpoint_sha256": "dbc4a52b8a6c0190a3884d3ac4ed03b15b46815c9945f7919a764935bf840b38",
+      "repository": "openwrt",
+      "reviewed_recipe_transitions": [
+        "include/image.mk",
+        "include/rootfs.mk",
+        "include/rust-values.mk",
+        "include/target.mk",
+        "include/toplevel.mk",
+        "package/base-files/Makefile",
+        "package/boot/uboot-tools/Makefile",
+        "package/network/services/hostapd/Makefile"
+      ],
+      "route_oracle_basis": {
+        "extractor_source_sha256": "bc54d2fc6e4dfba095977053d92275c3474bb01ff7e6da7c5301002bde701a11",
+        "producer_pr_head": "d39b1e19eb3c9cb63b493f44f2be2e95d89c17f4",
+        "release_equivalence_verified": false
+      },
+      "route_oracle_script_sha256": "630f43582d1d332acd81bace206ac254f3aec527a55ce1b805134339482b69ec",
+      "selector_script_sha256": "b77643b728c4329c327816f2016909cb7e53dc8d0352049fe10e3d5b292a70b6",
+      "source_role": "incoming_default_branch_first_parent"
+    },
+    "input_manifest": "work/wave-next-20261201/openwrt-success/r3-ucode-46732340371-1/default-branch-corpus/validated-default-branch-manifest.json",
+    "input_manifest_sha256": "af948d393104436856e6638aa2d0434c1062e257249a2e5e8cd7d0b36db4ee0e",
+    "pins": {
+      "luci": "b2e0be4b46ec0fd43394c081fa7c50657af14011",
+      "openwrt": "1887aaf81978cca4972659635b80b5ce4c227eb5",
+      "packages": "07e0d16305d2b5903b37ad7913e33e18795f81a4"
+    },
+    "verification": "for each selected and excluded row, Git blob OID and source SHA-256 recomputed from the pinned commit object; selected proposed installed paths unique"
+  },
+  "schema": "openwrt-base-only-source-manifest-v1",
+  "selected": [
+    {
+      "config_condition": "CONFIG_WIFI_SCRIPTS_UCODE=y",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      },
+      "git_blob": "d50e399596a62a1b85f9d274613085c3399d472d",
+      "installed_bytes_verified": false,
+      "package_owner": "wifi-scripts",
+      "proposed_installed_path": "lib/netifd/wireless/mac80211.sh",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/config/wifi-scripts/files-ucode/lib/netifd/wireless/mac80211.sh",
+      "source_sha256": "72ac409cbe34a7a53a540cd08b548c6f7a94f5dd597295e25cbacb2dc6163934",
+      "git_mode": "100755"
+    },
+    {
+      "config_condition": "CONFIG_WIFI_SCRIPTS_UCODE=y",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      },
+      "git_blob": "8bda0bd15f5f6e7f145f0b92d54ac3831aeb419b",
+      "installed_bytes_verified": false,
+      "package_owner": "wifi-scripts",
+      "proposed_installed_path": "usr/bin/iwinfo",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/config/wifi-scripts/files-ucode/usr/bin/iwinfo",
+      "source_sha256": "ecd3a04a31f6fbbf4426f330a67ffffbed7455f40373b9f1452f27b452686674",
+      "git_mode": "100755"
+    },
+    {
+      "config_condition": "CONFIG_WIFI_SCRIPTS_UCODE=y",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "9a3a772d6d378351ca1d6767fe6b5f85f9b3b3dc",
+      "installed_bytes_verified": false,
+      "package_owner": "wifi-scripts",
+      "proposed_installed_path": "usr/share/ucode/iwinfo.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/config/wifi-scripts/files-ucode/usr/share/ucode/iwinfo.uc",
+      "source_sha256": "617dc0f90b44f2e1b2e09efffc795ffe29f3e7d823881ffb95620c4a6469db43",
+      "git_mode": "100644"
+    },
+    {
+      "config_condition": "CONFIG_WIFI_SCRIPTS_UCODE=y",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "0380cf29bfc3f00bc3ea9464cb9f620c36034f7e",
+      "installed_bytes_verified": false,
+      "package_owner": "wifi-scripts",
+      "proposed_installed_path": "usr/share/ucode/wifi/ap.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/ap.uc",
+      "source_sha256": "e7d642b41869b3661fbae4b3875e46ac7e1d1b9b5f4ea93fc907caa2a1216171",
+      "git_mode": "100644"
+    },
+    {
+      "config_condition": "CONFIG_WIFI_SCRIPTS_UCODE=y",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "e477b1f4554fd95af8d3b2aa60f246bcbf70b36d",
+      "installed_bytes_verified": false,
+      "package_owner": "wifi-scripts",
+      "proposed_installed_path": "usr/share/ucode/wifi/common.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/common.uc",
+      "source_sha256": "e42a0c0b06421fa98d1177f7cfe4ffd4e661ca9a5a207389c6f2350e44c75c37",
+      "git_mode": "100644"
+    },
+    {
+      "config_condition": "CONFIG_WIFI_SCRIPTS_UCODE=y",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "5d53e954a61cf4d43b1132cfc0570696f87d2b3b",
+      "installed_bytes_verified": false,
+      "package_owner": "wifi-scripts",
+      "proposed_installed_path": "usr/share/ucode/wifi/hostapd.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/hostapd.uc",
+      "source_sha256": "6ba4d995f0ab29c90b9aa5a18b8dad1c69436153ba9ecb72d2979575ab318883",
+      "git_mode": "100644"
+    },
+    {
+      "config_condition": "CONFIG_WIFI_SCRIPTS_UCODE=y",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "b9291f3381e8a439161e16f356fc6b35ca2ca8e7",
+      "installed_bytes_verified": false,
+      "package_owner": "wifi-scripts",
+      "proposed_installed_path": "usr/share/ucode/wifi/iface.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/iface.uc",
+      "source_sha256": "ada3f4121e2fe3ac74d1ed55d16681667847802d85ad99cfb43262e8315d3853",
+      "git_mode": "100644"
+    },
+    {
+      "config_condition": "CONFIG_WIFI_SCRIPTS_UCODE=y",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "022979f1f7d0130ff7eb4e24f86a67d0d95fffb1",
+      "installed_bytes_verified": false,
+      "package_owner": "wifi-scripts",
+      "proposed_installed_path": "usr/share/ucode/wifi/netifd.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/netifd.uc",
+      "source_sha256": "24fc17c5c8e4e4916ea6a63faa691d5c7b4e2c631ca3e37cc050937a9413567a",
+      "git_mode": "100644"
+    },
+    {
+      "config_condition": "CONFIG_WIFI_SCRIPTS_UCODE=y",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "fae89756909e8419e9193e4c6adab4e1a9ec50d7",
+      "installed_bytes_verified": false,
+      "package_owner": "wifi-scripts",
+      "proposed_installed_path": "usr/share/ucode/wifi/supplicant.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/supplicant.uc",
+      "source_sha256": "65be5abe878940489bab396415fdaa93f4ac1dff5960a1632a91c4ce6b44aebe",
+      "git_mode": "100644"
+    },
+    {
+      "config_condition": "CONFIG_WIFI_SCRIPTS_UCODE=y",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "5f093af20153fb0e3823a2bc5f03a66628bb63dc",
+      "installed_bytes_verified": false,
+      "package_owner": "wifi-scripts",
+      "proposed_installed_path": "usr/share/ucode/wifi/validate.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/validate.uc",
+      "source_sha256": "9dd6ca06003cceafc0a9d97c667aad5b41811de7d3d5eb3fa5483d01fe4b9f4b",
+      "git_mode": "100644"
+    },
+    {
+      "config_condition": "always under inspected install recipe",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "b54afeee781b194d650861bef201a34dab666640",
+      "installed_bytes_verified": false,
+      "package_owner": "wifi-scripts",
+      "proposed_installed_path": "lib/netifd/wireless-device.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/config/wifi-scripts/files/lib/netifd/wireless-device.uc",
+      "source_sha256": "76ab671c461ba680d3ad22c691bf23bcef41f3d8b18f68391872c9e68735c7f9",
+      "git_mode": "100644"
+    },
+    {
+      "config_condition": "always under inspected install recipe",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "525c01d60a4a0e8d8d8c2110d15f71ec0596aeb3",
+      "installed_bytes_verified": false,
+      "package_owner": "wifi-scripts",
+      "proposed_installed_path": "lib/netifd/wireless.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/config/wifi-scripts/files/lib/netifd/wireless.uc",
+      "source_sha256": "32620c888230e4329e3d8cc91fe3e53ab8435e45b1f07855de2d3b2d08cb4810",
+      "git_mode": "100644"
+    },
+    {
+      "config_condition": "always under inspected install recipe",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      },
+      "git_blob": "da5d0975ceb3931bf4b8dd9906f03364add0e002",
+      "installed_bytes_verified": false,
+      "package_owner": "wifi-scripts",
+      "proposed_installed_path": "lib/wifi/mac80211.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/config/wifi-scripts/files/lib/wifi/mac80211.uc",
+      "source_sha256": "17143a060e91dd83476e864b484c402a8c88bf70b15b8af59a87d6d72a3d3bb8",
+      "git_mode": "100644"
+    },
+    {
+      "config_condition": "always under inspected install recipe",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "a7a829bd04c59058d23ff228a584c4fbfe3534c7",
+      "installed_bytes_verified": false,
+      "package_owner": "wifi-scripts",
+      "proposed_installed_path": "usr/share/hostap/common.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/config/wifi-scripts/files/usr/share/hostap/common.uc",
+      "source_sha256": "517d3202c1a75fca80aaf1cfcbb6ee0c7fa130403dc948dbb8518315f2dd70eb",
+      "git_mode": "100644"
+    },
+    {
+      "config_condition": "always under inspected install recipe",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      },
+      "git_blob": "c84f109e2177e98119652aece44c4665a2aed482",
+      "installed_bytes_verified": false,
+      "package_owner": "wifi-scripts",
+      "proposed_installed_path": "usr/share/hostap/wdev.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/config/wifi-scripts/files/usr/share/hostap/wdev.uc",
+      "source_sha256": "fa8de4333f95c3dd8473aef64f883ae4b6078430d4c7726daaeeae37a753999e",
+      "git_mode": "100644"
+    },
+    {
+      "config_condition": "always under inspected install recipe",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      },
+      "git_blob": "1ec39c88863bf5ca4f6fc9e6c923630069ee7fa5",
+      "installed_bytes_verified": false,
+      "package_owner": "wifi-scripts",
+      "proposed_installed_path": "usr/share/hostap/wifi-detect.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/config/wifi-scripts/files/usr/share/hostap/wifi-detect.uc",
+      "source_sha256": "02f6d7aa2a55f47de65d4c99254a234bbea4fe3cc56fea3d1bad340830c792de",
+      "git_mode": "100644"
+    },
+    {
+      "config_condition": "always under inspected install recipe",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "5158b84600f2692e0e918deeb04b38805e6558d6",
+      "installed_bytes_verified": false,
+      "package_owner": "wifi-scripts",
+      "proposed_installed_path": "usr/share/ucode/wifi/utils.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/config/wifi-scripts/files/usr/share/ucode/wifi/utils.uc",
+      "source_sha256": "0cbbcda771ec40c8d9d394f2d3fa7cf5e36c039d08f26d8fd6aef71fba44380d",
+      "git_mode": "100644"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      },
+      "git_blob": "727ac3be3fa17b5ecb3df82a0346eb735a734aa8",
+      "install_recipe": "package/network/services/unetmsg/Makefile:31-33",
+      "installed_bytes_verified": false,
+      "package_owner": "unetmsg",
+      "proposed_installed_path": "usr/sbin/unetmsgd",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/services/unetmsg/files/usr/sbin/unetmsgd",
+      "source_sha256": "26cec8f7966a5a961518cc9360b3202716c197dd70c8f1f692887372d466ea9a",
+      "git_mode": "100755"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "6519eac560c3a657dc390c1844e34dcd6cd0418b",
+      "install_recipe": "package/network/services/unetmsg/Makefile:31-33",
+      "installed_bytes_verified": false,
+      "package_owner": "unetmsg",
+      "proposed_installed_path": "usr/share/ucode/unetmsg/client.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/services/unetmsg/files/usr/share/ucode/unetmsg/client.uc",
+      "source_sha256": "72d3f45e4a91ecfe829e410e8c935c5d15fd592fba220b95a872a17d1add8b04",
+      "git_mode": "100644"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "6d38909347e0eee21aeca272fdb83e02853e840e",
+      "install_recipe": "package/network/services/unetmsg/Makefile:31-33",
+      "installed_bytes_verified": false,
+      "package_owner": "unetmsg",
+      "proposed_installed_path": "usr/share/ucode/unetmsg/unetmsgd-client.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/services/unetmsg/files/usr/share/ucode/unetmsg/unetmsgd-client.uc",
+      "source_sha256": "d853535f70b7a43940beb6096a6ba9abbee7af3716d1819ad6aa3ca5714ceffe",
+      "git_mode": "100644"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "6ddbc3fd580b9fe3a60074ef98830846c98a39c3",
+      "install_recipe": "package/network/services/unetmsg/Makefile:31-33",
+      "installed_bytes_verified": false,
+      "package_owner": "unetmsg",
+      "proposed_installed_path": "usr/share/ucode/unetmsg/unetmsgd-remote.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/services/unetmsg/files/usr/share/ucode/unetmsg/unetmsgd-remote.uc",
+      "source_sha256": "34c9d092ad0d79f83e4176b26a03130e45fd1244feef16241153681d5c6900cf",
+      "git_mode": "100644"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "775d87b9c0bbee83cbefcc93c75026cdc11c4d02",
+      "install_recipe": "package/network/services/unetmsg/Makefile:31-33",
+      "installed_bytes_verified": false,
+      "package_owner": "unetmsg",
+      "proposed_installed_path": "usr/share/ucode/unetmsg/unetmsgd.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/services/unetmsg/files/usr/share/ucode/unetmsg/unetmsgd.uc",
+      "source_sha256": "e225e37f9f78f202c9b891eaee63550169f8c1439c908bfc7b722180b8a7e92b",
+      "git_mode": "100644"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "3bad212e4133782819f5512b1092c97631a7852e",
+      "install_recipe": "package/network/services/unetmsg/Makefile:31-33",
+      "installed_bytes_verified": false,
+      "package_owner": "unetmsg",
+      "proposed_installed_path": "usr/share/ucode/unetmsg/utils.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/services/unetmsg/files/usr/share/ucode/unetmsg/utils.uc",
+      "source_sha256": "4003b2ec8667473e29264e106794f605dcc5456eaa11918d1f4239600881b228",
+      "git_mode": "100644"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      },
+      "git_blob": "90889f996a3805e86e910ab9eec951549146c6ec",
+      "installed_bytes_verified": false,
+      "package_owner": "cli",
+      "proposed_installed_path": "usr/sbin/cli",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/utils/cli/files/usr/sbin/cli",
+      "source_sha256": "f71b2a73fd6b2bd4a44cdb4fcbab896c5d2a945954c035a244d49603e4d87707",
+      "git_mode": "100755"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "27cc049f73ffbee099931352db1eb24de71eaf17",
+      "installed_bytes_verified": false,
+      "package_owner": "cli",
+      "proposed_installed_path": "usr/share/ucode/cli/cache.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/utils/cli/files/usr/share/ucode/cli/cache.uc",
+      "source_sha256": "4f9c21ab7517480ba50c7e7a41fcc17a788152d797abe99cdfd5ac748ee57c72",
+      "git_mode": "100644"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "39e5863533a73984affcd1f927b236893ab007c9",
+      "installed_bytes_verified": false,
+      "package_owner": "cli",
+      "proposed_installed_path": "usr/share/ucode/cli/color.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/utils/cli/files/usr/share/ucode/cli/color.uc",
+      "source_sha256": "89ab6b082fc5e41567f70b88bd644f80f96a439ada5f9295ef2e1c37772b5d4d",
+      "git_mode": "100644"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "18d6eb202ec44b7fd42d1ad54255b2562ea5ca47",
+      "installed_bytes_verified": false,
+      "package_owner": "cli",
+      "proposed_installed_path": "usr/share/ucode/cli/context-call.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/utils/cli/files/usr/share/ucode/cli/context-call.uc",
+      "source_sha256": "fad2f165e6f78c9d310a912832e0cfa585e3341c34b240da6051e3179e0258c0",
+      "git_mode": "100644"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "6cd74d1983f413d263fafa1f001e9772e6f5359b",
+      "installed_bytes_verified": false,
+      "package_owner": "cli",
+      "proposed_installed_path": "usr/share/ucode/cli/context.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/utils/cli/files/usr/share/ucode/cli/context.uc",
+      "source_sha256": "0f897e72d0421147db71d78998b75186023e3859bd0dfd11f29dcd92aa2983b1",
+      "git_mode": "100644"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "f6d9454dd7e3db5cb3ef575f09e5f8f2ed435bbf",
+      "installed_bytes_verified": false,
+      "package_owner": "cli",
+      "proposed_installed_path": "usr/share/ucode/cli/datamodel.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/utils/cli/files/usr/share/ucode/cli/datamodel.uc",
+      "source_sha256": "0e271bdfff8da423e2e87f8fff95203f74e53aa1433d84a9b16d09f213500065",
+      "git_mode": "100644"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "3d5ef5b058ee6fcab9c658e1321f8c7f7eafe574",
+      "installed_bytes_verified": false,
+      "package_owner": "cli",
+      "proposed_installed_path": "usr/share/ucode/cli/modules/network.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/utils/cli/files/usr/share/ucode/cli/modules/network.uc",
+      "source_sha256": "9d1fbe9682cafff2d4e55d89944de6b204130b82c272bba7f747623df106b19b",
+      "git_mode": "100644"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "a280f6559e862943b71b248cc1fd61036a3c3c2f",
+      "installed_bytes_verified": false,
+      "package_owner": "cli",
+      "proposed_installed_path": "usr/share/ucode/cli/modules/service.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/utils/cli/files/usr/share/ucode/cli/modules/service.uc",
+      "source_sha256": "d0daab4ea0754ab059072a949b3ccc99e9a33c911396679be0c8055269522a75",
+      "git_mode": "100644"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "c1fe4524f61e1b1efee937dfee79c0dbe4979c00",
+      "installed_bytes_verified": false,
+      "package_owner": "cli",
+      "proposed_installed_path": "usr/share/ucode/cli/object-editor.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/utils/cli/files/usr/share/ucode/cli/object-editor.uc",
+      "source_sha256": "510442efb956e9728334fc48da4761829f22a640871727e14af9a7244ab3a206",
+      "git_mode": "100644"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "39f369f38628fd9d3d8bc05e9a425701a4a2bac7",
+      "installed_bytes_verified": false,
+      "package_owner": "cli",
+      "proposed_installed_path": "usr/share/ucode/cli/types.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/utils/cli/files/usr/share/ucode/cli/types.uc",
+      "source_sha256": "a688b862740335385a895fdb8c383fb23293d50b192b0066768b73cb887dabef",
+      "git_mode": "100644"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "f299ad361d667963f2c91d701cd8b42ec4d88d07",
+      "installed_bytes_verified": false,
+      "package_owner": "cli",
+      "proposed_installed_path": "usr/share/ucode/cli/utils.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/utils/cli/files/usr/share/ucode/cli/utils.uc",
+      "source_sha256": "72d6ef87319f6658885f989e834fd1193175c3dafdca2dfb4aa2a4d1e16ccd53",
+      "git_mode": "100644"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      },
+      "git_blob": "9fe302ce892315c2bcc36f0855e93a72ff296745",
+      "install_recipe": "package/boot/uboot-tools/Makefile:105-111",
+      "installed_bytes_verified": false,
+      "package_or_target_condition": "package selected: uboot-envtools; ipq806x default package list includes it, but image config not established",
+      "package_owner": "uboot-envtools",
+      "proposed_installed_path": "usr/sbin/fw_loadenv",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/boot/uboot-tools/uboot-envtools/files/fw_loadenv",
+      "source_sha256": "6a03dcf045db393a2bfbd94ca6dd56d635c425730f2118ff409d8c69f556d26a",
+      "git_mode": "100644"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "56911347a75d1b85211eecf3cc33d34d93924041",
+      "install_recipe": "package/network/config/netifd/Makefile:42-45",
+      "installed_bytes_verified": false,
+      "package_or_target_condition": "package selected: netifd",
+      "package_owner": "netifd",
+      "proposed_installed_path": "lib/netifd/main.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/config/netifd/files/lib/netifd/main.uc",
+      "source_sha256": "0643779b5403e23d91e55550942e695d6901e3ddff605898b9f40f368cf830cf",
+      "git_mode": "100644"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "8cfd326876da81b05e69aa965733d37c0840212f",
+      "install_recipe": "package/network/config/netifd/Makefile:42-45",
+      "installed_bytes_verified": false,
+      "package_or_target_condition": "package selected: netifd",
+      "package_owner": "netifd",
+      "proposed_installed_path": "lib/netifd/utils.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/config/netifd/files/lib/netifd/utils.uc",
+      "source_sha256": "c648bf128fa2ead12ef58edc0beadb1efe718b995a857bca95c739dfb7849540",
+      "git_mode": "100644"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      },
+      "git_blob": "853845ecaa2b793e38f956bb71366544bf948e14",
+      "install_recipe": "package/network/config/netifd/Makefile:42-45",
+      "installed_bytes_verified": false,
+      "package_or_target_condition": "package selected: netifd",
+      "package_owner": "netifd",
+      "proposed_installed_path": "usr/libexec/network/packet-steering.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/config/netifd/files/usr/libexec/network/packet-steering.uc",
+      "source_sha256": "543e97d8c6f43fcab3e5d75eb182455db063f462b286b8604acbcaa9b2840b5c",
+      "git_mode": "100755"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "c76fac22ebf8ec38f0def5f78b48b2a8067eb0be",
+      "install_recipe": "package/network/services/hostapd/Makefile:719-723,743-780",
+      "installed_bytes_verified": false,
+      "package_or_target_condition": "one applicable hostapd/wpad package variant selected",
+      "package_owner": "hostapd build family",
+      "proposed_installed_path": "usr/share/hostap/hostapd.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/services/hostapd/files/hostapd.uc",
+      "source_sha256": "160af9e095108a5d8d476dd5a87771491b733fde4b422406352baafca02dd242",
+      "git_mode": "100644"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "26a29af6bfe165d700a16ffc907df79816c5b580",
+      "install_recipe": "package/network/services/hostapd/Makefile:725-728,763-794",
+      "installed_bytes_verified": false,
+      "package_or_target_condition": "one applicable wpad or wpa-supplicant package variant selected",
+      "package_owner": "hostapd/supplicant build family",
+      "proposed_installed_path": "usr/share/hostap/wpa_supplicant.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/services/hostapd/files/wpa_supplicant.uc",
+      "source_sha256": "1549afdf956241bf64c35176104556dbe014a8c0dbce93fc8d6ff073f7b3a0f7",
+      "git_mode": "100644"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "5b767847aae059f3d6c8840b7cb9deb9fc783533",
+      "install_recipe": "package/network/services/umdns/Makefile:39-49",
+      "installed_bytes_verified": false,
+      "package_or_target_condition": "package selected: umdns",
+      "package_owner": "umdns",
+      "proposed_installed_path": "usr/share/ucode/cli/modules/mdns.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/services/umdns/files/mdns.uc",
+      "source_sha256": "f2b409874d5e6370bf187806da0bd1e3bd120fe41de0e9f67b9ac92f74996a31",
+      "git_mode": "100644"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "6c5ce310885e478d9d7e833381c84784e181ff86",
+      "install_recipe": "package/network/services/unetd/Makefile:81-98",
+      "installed_bytes_verified": false,
+      "package_or_target_condition": "package selected: unetd; CONFIG_UNETD_VXLAN_SUPPORT affects separate BPF object only",
+      "package_owner": "unetd",
+      "proposed_installed_path": "usr/share/ucode/cli/modules/unet.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/services/unetd/files/unet.uc",
+      "source_sha256": "34ddc6f3e49a7f9ec698add1ce37f879d42478017b00bb61d442f09d1da7a393",
+      "git_mode": "100644"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      },
+      "git_blob": "b0afbafc2563c17c5d6cbbb3a1d26eae942083b9",
+      "install_recipe": "package/utils/provision/Makefile:18-30",
+      "installed_bytes_verified": false,
+      "package_or_target_condition": "package selected: provision",
+      "package_owner": "provision",
+      "proposed_installed_path": "usr/sbin/provision",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/utils/provision/files/usr/sbin/provision",
+      "source_sha256": "5d21c8a68ffe1813f35a4cf52c283bce543cb414d0f709e8044532c427314498",
+      "git_mode": "100755"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "50fccfaad9a9a20f89503fdd9ff76901277aefba",
+      "install_recipe": "package/utils/provision/Makefile:18-30",
+      "installed_bytes_verified": false,
+      "package_or_target_condition": "package selected: provision",
+      "package_owner": "provision",
+      "proposed_installed_path": "usr/share/ucode/provision.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/utils/provision/files/usr/share/ucode/provision.uc",
+      "source_sha256": "6b13625355cf4dfc48f8d76510f12b4efaf9a1aaea4e421e5b8f129f1317a7c3",
+      "git_mode": "100644"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      },
+      "git_blob": "e37e5f5329d100b374bb4dcbd48a6f4aef6ccfdf",
+      "install_recipe": "package/utils/ucode-mod-pkgen/Makefile:26-43",
+      "installed_bytes_verified": false,
+      "package_or_target_condition": "pkgen selected; distinct from ucode-mod-pkgen shared module and depends on ucode/module/fs",
+      "package_owner": "pkgen (script package)",
+      "proposed_installed_path": "usr/bin/pkgen",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/utils/ucode-mod-pkgen/files/pkgen",
+      "source_sha256": "5927d4050793b5f5b68ebcd87ff0f26dae695b31e2a16933945645752bd350dd",
+      "git_mode": "100755"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      },
+      "git_blob": "7dcf30986c045dd92b6ea010319d6f6dee026ed6",
+      "install_recipe": "package/base-files/Makefile:169-185; target/linux/ipq806x/Makefile:5-17",
+      "installed_bytes_verified": false,
+      "package_or_target_condition": "target condition: building ipq806x image",
+      "package_owner": "ipq806x target base-files overlay",
+      "proposed_installed_path": "usr/bin/base64decode.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "target/linux/ipq806x/base-files/usr/bin/base64decode.uc",
+      "source_sha256": "1ca194eb61dd9ed6a8e1954a7dc057c4b40e153d2da306b8e69d6db0ab909562",
+      "git_mode": "100755"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      },
+      "git_blob": "2318239feb7b41dd44d92a0b1b363f5075376d8c",
+      "install_recipe": "Package/base-files/install:172-173",
+      "installed_bytes_verified": false,
+      "package_or_target_condition": "package selected: base-files for an image",
+      "package_owner": "base-files",
+      "proposed_installed_path": "usr/libexec/duid-generate",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/base-files/files/usr/libexec/duid-generate",
+      "source_sha256": "b1bd9cd34dc960f22eb65cfb666b3746dae21143f3b83668e26354c4f48a7af0",
+      "git_mode": "100755"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      },
+      "git_blob": "7db61cdb2c16a608c2e13a5d6408d2a17f38ec1d",
+      "install_recipe": "package/network/config/netifd/Makefile:42-45",
+      "installed_bytes_verified": false,
+      "package_or_target_condition": "package selected: netifd",
+      "package_owner": "netifd",
+      "proposed_installed_path": "lib/netifd/proto-ucode.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/config/netifd/files/lib/netifd/proto-ucode.uc",
+      "source_sha256": "798f452425e7f0dd48774588fec9753c20bfc6ae74622f370ca1eb24cab6e399",
+      "git_mode": "100644"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "b1a4e2ee1269c439dd4d64eadb74d85a3ccd8657",
+      "install_recipe": "package/network/config/netifd/Makefile:42-45",
+      "installed_bytes_verified": false,
+      "package_or_target_condition": "package selected: netifd",
+      "package_owner": "netifd",
+      "proposed_installed_path": "lib/netifd/proto.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/config/netifd/files/lib/netifd/proto.uc",
+      "source_sha256": "de46a4cf72156d5364ed91d150fd710203d64a8772df03e6ff2cd783490afee6",
+      "git_mode": "100644"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "8ff487629760ca239c78fa947b79f01084b5fb7a",
+      "install_recipe": "package/network/config/wifi-scripts/Makefile:45-50",
+      "installed_bytes_verified": false,
+      "package_or_target_condition": "package selected: wifi-scripts and CONFIG_WIFI_SCRIPTS_UCODE=y; no same-path files-ucode override in captured tree",
+      "package_owner": "wifi-scripts",
+      "proposed_installed_path": "lib/netifd/wireless-macaddr.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/config/wifi-scripts/files/lib/netifd/wireless-macaddr.uc",
+      "source_sha256": "7f1c7e78220b0062f876bf48f5251bbe02850b634340e2cfc23543da33b9644c",
+      "git_mode": "100644"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      },
+      "git_blob": "fe876ebdbbc8e1b66328c5fcad60acf3680ac810",
+      "install_recipe": "package/network/utils/wireguard-tools/Makefile:55-60",
+      "installed_bytes_verified": false,
+      "package_or_target_condition": "package selected: wireguard-tools",
+      "package_owner": "wireguard-tools",
+      "proposed_installed_path": "lib/netifd/proto/wireguard.uc",
+      "repo": "openwrt",
+      "source_commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+      "source_path": "package/network/utils/wireguard-tools/files/wireguard.uc",
+      "source_sha256": "5b895085d72c3feb297d18f378676daae596ab40145113d354ff345d8d8b5d39",
+      "git_mode": "100644"
+    }
+  ],
+  "selection": {
+    "excluded_count": 1,
+    "selected_count": 51,
+    "selection_basis": "OpenWrt rows from validated default-branch mixed-corpus manifest; no LuCI or packages-feed rows included"
+  },
+  "source": {
+    "commit": "60ec95f791f326cd8b0d011ed4e7b324e9f3a07b",
+    "tree": "5b6e3f5854f02582ae0664329d2458ae39aa6e16"
+  }
+}
