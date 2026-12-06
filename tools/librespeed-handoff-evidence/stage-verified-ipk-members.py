@@ -70,7 +70,9 @@ def main():
         elif path.endswith(".uc"):
             reason = "ucode_extension"
         else:
-            require(bodies[path].startswith(b"#!/usr/bin/ucode"), "unexpected extensionless member")
+            line = bodies[path].splitlines()[0].split()
+            require(line == [b"#!/usr/bin/env", b"ucode"] or line[:1] == [b"#!/usr/bin/ucode"],
+                    "unexpected extensionless member")
             reason = "ucode_shebang"
         stage_rows.append({"path": path, "sha256": row["expected_sha256"], "expect_success": True,
                            "route": {"classification": "plain", "reason": reason,

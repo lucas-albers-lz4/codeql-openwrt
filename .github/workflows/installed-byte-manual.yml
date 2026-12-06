@@ -32,7 +32,8 @@ jobs:
           gh api "$repo/actions/runs/$build/artifacts" |
             jq -e '[.artifacts[] | select(.name == "packages-ipk-v07-47686386613-1" and
                  (.expired|not) and .size_in_bytes <= 134217728 and
-                 (.digest|test("^sha256:[0-9a-f]{64}$")))] |
+                  .id == 16005391458 and
+                 .digest == "sha256:4c7b9ea85820e99a26fd1b2ae0c216cd8252410aeecb0ac0fe05e68de0589931")] |
                  if length == 1 then .[0] else error("expected one pinned artifact") end' > "$root/artifact.json"
           artifact_id="$(jq -er '.id | select(type == "number")' "$root/artifact.json")"
           gh api "$repo/actions/artifacts/$artifact_id/zip" > "$root/build.zip"
