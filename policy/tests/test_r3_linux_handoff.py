@@ -6,7 +6,7 @@ import unittest
 import zipfile
 
 from tools.r3_linux_handoff import (bootstrap_verified_release, historical_event_manifest,
-                                    pinned, run_handoff, safe_unzip, validate_release_state)
+                                    pinned, run_handoff, safe_unzip, validate_release_state, verify_cli_version)
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -84,6 +84,12 @@ class R3LinuxHandoffTests(unittest.TestCase):
         lock["codeql"]["sha256"] = "393bf92b66596141ec93baf9b483f4a350f3749916c922fed0dd63c67706047d"
         with self.assertRaisesRegex(RuntimeError, "unreviewed CodeQL archive SHA"):
             pinned(lock)
+
+    def test_bootstrap_version_check_uses_the_selected_version(self):
+        output = "CodeQL command-line toolchain release 2.27.6.\nCopyright\n"
+        verify_cli_version(output, "2.27.6")
+        with self.assertRaisesRegex(RuntimeError, "CodeQL version mismatch"):
+            verify_cli_version(output, "2.27.4")
 
     def test_lock_accepts_versioned_prerelease_pin(self):
         pinned(populated_lock())

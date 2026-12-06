@@ -39,6 +39,11 @@ def need(ok: bool, message: str) -> None:
         raise RuntimeError(message)
 
 
+def verify_cli_version(output: str, expected: str) -> None:
+    version_line = f"CodeQL command-line toolchain release {expected}."
+    need(version_line in output.splitlines(), "CodeQL version mismatch")
+
+
 def digest(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as stream:
@@ -254,7 +259,7 @@ def bootstrap_verified_release(run: Run, lock: dict, *, release_env: dict | None
     safe_unzip(cli_zip, cli_root)
     codeql = cli_root / "codeql/codeql"
     version = run.call("codeql-version", [codeql, "version"])
-    need(re.search(r"(?m)^CodeQL command-line toolchain release 2\.27\.4\.$", version) is not None, "CodeQL version mismatch")
+    verify_cli_version(version, cli["version"])
     need(digest(codeql) == release["codeql_binary_sha256"], "CodeQL executable digest mismatch")
     run.env["PATH"] = str(codeql.parent) + os.pathsep + run.env.get("PATH", "")
     for part in ("lib", "src"):
