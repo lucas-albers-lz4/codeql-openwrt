@@ -338,7 +338,18 @@
           "line": 40,
           "column": 4,
           "disposition": "dynamic",
-          "target": null
+          "target": null,
+          "configuration_fixture": {
+            "configured_themes": {
+              "bootstrap": "usr/share/ucode/luci/template/themes/bootstrap/footer.ut",
+              "footstrap": "usr/share/ucode/luci/template/themes/footstrap/footer.ut",
+              "material": "usr/share/ucode/luci/template/themes/material/footer.ut"
+            },
+            "missing_configured_theme_first_eligible_fallback": "usr/share/ucode/luci/template/themes/material/footer.ut",
+            "missing_header_no_fallback": null,
+            "malformed_header_no_fallback": null,
+            "scope": "Named configuration and compile controls with a relocated runtime, UCI stub, and compile-time luci.core stub."
+          }
         }
       ],
       "expression_check": {
@@ -370,7 +381,18 @@
           "line": 7,
           "column": 2,
           "disposition": "dynamic",
-          "target": null
+          "target": null,
+          "configuration_fixture": {
+            "configured_themes": {
+              "bootstrap": "usr/share/ucode/luci/template/themes/bootstrap/header.ut",
+              "footstrap": "usr/share/ucode/luci/template/themes/footstrap/header.ut",
+              "material": "usr/share/ucode/luci/template/themes/material/header.ut"
+            },
+            "missing_configured_theme_first_eligible_fallback": "usr/share/ucode/luci/template/themes/material/header.ut",
+            "missing_header_no_fallback": null,
+            "malformed_header_no_fallback": null,
+            "scope": "Named configuration and compile controls with a relocated runtime, UCI stub, and compile-time luci.core stub."
+          }
         }
       ],
       "expression_check": {
@@ -504,7 +526,17 @@
           "line": 59,
           "column": 3,
           "disposition": "static_unresolved",
-          "target": null
+          "target": null,
+          "configuration_fixture": {
+            "lua_unavailable": {
+              "bridge_calls": 0
+            },
+            "lua_enabled": {
+              "bridge_target": "admin_status/luaindex",
+              "bridge_calls": 1
+            },
+            "scope": "Stubbed bridge dispatch control. The pinned Lua view is outside the ucode profile."
+          }
         },
         {
           "line": 69,
