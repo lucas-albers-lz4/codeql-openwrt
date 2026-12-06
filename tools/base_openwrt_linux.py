@@ -78,6 +78,12 @@ PROFILES = {
         "4204583638f7dfbdf4b9bf4cc49662f27c33aaa1",
         "3735d699ed6056bcc2ee631e5127ec3ad6b2247ac6f4b8df610a611ab22d7068",
         "openwrt-packages-source-manifest-v1", 69, 4),
+    "packages-wave-batch-one": SourceProfile(
+        "packages", "https://github.com/openwrt/packages.git",
+        "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+        "d9c0c5c93350b430bad2d6444fe44285bf70e62e",
+        "40b34fff29ee63a260ab941b2c310d9af186b1f914c52fb2e7f4a9cb8d39aaa7",
+        "openwrt-packages-source-manifest-v1", 48, 3),
     "prometheus-collectors": SourceProfile(
         "packages", "https://github.com/openwrt/packages.git",
         "07e0d16305d2b5903b37ad7913e33e18795f81a4",
