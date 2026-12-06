@@ -73,6 +73,18 @@ class R3LinuxHandoffTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "versioned release kind"):
             pinned(lock)
 
+    def test_lock_accepts_reviewed_cli_and_rejects_mismatched_digest(self):
+        lock = populated_lock()
+        lock["codeql"] = {
+            "version": "2.27.6",
+            "url": "https://github.com/github/codeql-cli-binaries/releases/download/v2.27.6/codeql-linux64.zip",
+            "sha256": "6c79af6d18c48f23a05fc11810f35061a70134b9e143dd40d8e563703af1525a",
+        }
+        pinned(lock)
+        lock["codeql"]["sha256"] = "393bf92b66596141ec93baf9b483f4a350f3749916c922fed0dd63c67706047d"
+        with self.assertRaisesRegex(RuntimeError, "unreviewed CodeQL archive SHA"):
+            pinned(lock)
+
     def test_lock_accepts_versioned_prerelease_pin(self):
         pinned(populated_lock())
 
