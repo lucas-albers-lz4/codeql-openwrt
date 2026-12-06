@@ -10,6 +10,7 @@ RUN=${1:?pass a new absolute run directory}
   exit 2
 }
 export PACKAGES_IPK_PROFILE="${PACKAGES_IPK_PROFILE:-baseline}"
+packages_pin=07e0d16305d2b5903b37ad7913e33e18795f81a4
 case "$PACKAGES_IPK_PROFILE" in
   baseline)
     selected_packages=(adblock-fast uvol)
@@ -20,6 +21,12 @@ case "$PACKAGES_IPK_PROFILE" in
     selected_packages=(librespeed-common)
     oracle=oracle-librespeed.json
     extra_sources=(utils/librespeed-common/LICENSE)
+    ;;
+  pbr)
+    selected_packages=(pbr)
+    oracle=oracle-pbr.json
+    extra_sources=()
+    packages_pin=3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32
     ;;
   *) echo 'unsupported package profile' >&2; exit 2 ;;
 esac
@@ -150,7 +157,7 @@ record_resources source-checkout-before
 timed clone-openwrt git clone --no-checkout https://git.openwrt.org/openwrt/openwrt.git "$RUN/openwrt"
 timed checkout-openwrt git -C "$RUN/openwrt" checkout --detach 4e9642517b48bae612ff10fb72fb9199e559500e
 timed clone-packages git clone --no-checkout https://git.openwrt.org/feed/packages.git "$RUN/packages"
-timed checkout-packages git -C "$RUN/packages" checkout --detach 07e0d16305d2b5903b37ad7913e33e18795f81a4
+timed checkout-packages git -C "$RUN/packages" checkout --detach "$packages_pin"
 
 OPENWRT="$RUN/openwrt"
 PACKAGES="$RUN/packages"
@@ -161,7 +168,7 @@ for repo in openwrt packages; do
   [[ ! -s "$RUN/output/$repo.status-before" ]] || fail_run "$repo checkout is dirty before configuration"
 done
 [[ $(git -C "$OPENWRT" rev-parse HEAD) == 4e9642517b48bae612ff10fb72fb9199e559500e ]] || fail_run 'OpenWrt pin mismatch'
-[[ $(git -C "$PACKAGES" rev-parse HEAD) == 07e0d16305d2b5903b37ad7913e33e18795f81a4 ]] || fail_run 'packages feed pin mismatch'
+[[ $(git -C "$PACKAGES" rev-parse HEAD) == "$packages_pin" ]] || fail_run 'packages feed pin mismatch'
 
 python3 - "$HERE/$oracle" > "$RUN/output/selected-source-paths.txt" <<'PYTHON'
 import json
@@ -191,7 +198,7 @@ timed feeds-install ./scripts/feeds install -p packages "${selected_packages[@]}
   printf 'CONFIG_PACKAGE_%s=m\n' "${selected_packages[@]}"
   if [[ "$PACKAGES_IPK_PROFILE" == baseline ]]; then
     printf '%s\n' '# CONFIG_PACKAGE_autopart is not set'
-  else
+  elif [[ "$PACKAGES_IPK_PROFILE" == librespeed ]]; then
     printf '%s\n' 'CONFIG_PACKAGE_librespeed-cli=m' 'CONFIG_PACKAGE_rpcd=m'
   fi
   printf '%s\n' 'CONFIG_USE_APK=n'
@@ -202,7 +209,7 @@ cp .config "$RUN/output/config-final"
 cp feeds.conf "$RUN/output/feeds.conf"
 sha256sum "$OPENWRT/.config" "$OPENWRT/feeds.conf" > "$RUN/output/build-input-digests.txt"
 ./scripts/feeds list -s > "$RUN/output/feed-package-list.txt"
-grep -E '^(CONFIG_(TARGET_x86|TARGET_x86_64|PACKAGE_(adblock-fast|uvol|autopart|librespeed-common|librespeed-cli|rpcd|ucode|ucode-mod-fs|ucode-mod-uci|ucode-mod-ubus|ucode-mod-uloop|ucode-mod-math|blockd|curl|resolveip|gawk|grep|sed|coreutils-sort)|BUSYBOX_DEFAULT_|USE_APK|PER_FEED_REPO))' .config > "$RUN/output/package-config-selection.txt" || true
+grep -E '^(CONFIG_(TARGET_x86|TARGET_x86_64|PACKAGE_(adblock-fast|uvol|autopart|librespeed-common|librespeed-cli|pbr|rpcd|ucode|ucode-mod-fs|ucode-mod-uci|ucode-mod-ubus|ucode-mod-uloop|ucode-mod-math|blockd|curl|resolveip|gawk|grep|sed|coreutils-sort)|BUSYBOX_DEFAULT_|USE_APK|PER_FEED_REPO))' .config > "$RUN/output/package-config-selection.txt" || true
 {
   for pkg in "${selected_packages[@]}"; do
     recipe=$(readlink -f "package/feeds/packages/$pkg/Makefile")

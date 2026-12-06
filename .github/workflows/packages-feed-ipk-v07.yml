@@ -5,7 +5,7 @@ on:
       profile:
         type: choice
         description: Pinned package build profile
-        options: [baseline, librespeed]
+        options: [baseline, librespeed, pbr]
         default: baseline
   pull_request:
     paths:
@@ -28,6 +28,7 @@ jobs:
           python3 -B -m unittest discover -s tools/packages-ipk-v07 -p 'test_*.py' -v
           python3 -m json.tool tools/packages-ipk-v07/oracle.json >/dev/null
           python3 -m json.tool tools/packages-ipk-v07/oracle-librespeed.json >/dev/null
+          python3 -m json.tool tools/packages-ipk-v07/oracle-pbr.json >/dev/null
           bash -n tools/packages-ipk-v07/run.sh
   experiment:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
