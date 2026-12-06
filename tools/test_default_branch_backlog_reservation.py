@@ -144,9 +144,9 @@ class DefaultBranchBacklogReservationTests(unittest.TestCase):
                          hashlib.sha256(self.policy_path.read_bytes()).hexdigest())
         self.assertEqual(result['policy']['release_lock_sha256'],
                          hashlib.sha256(self.release_lock.read_bytes()).hexdigest())
-        self.assertEqual(result['policy']['release_tag'], 'v0.1.0-rc.1')
-        self.assertEqual(result['policy']['release_commit'],
-                         '131605a726b7a79eb926886d07bf44eb721fe450')
+        locked_release = json.loads(self.release_lock.read_bytes())['release']
+        self.assertEqual(result['policy']['release_tag'], locked_release['tag'])
+        self.assertEqual(result['policy']['release_commit'], locked_release['commit'])
         self.assertEqual(result['expires_at'], '2026-11-27T12:00:00Z')
         with closing(sqlite3.connect(self.database)) as db:
             self.assertEqual(db.execute("SELECT COUNT(*) FROM commit_backlog WHERE status='pending'").fetchone()[0], 7)

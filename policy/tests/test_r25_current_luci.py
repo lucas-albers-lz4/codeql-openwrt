@@ -25,7 +25,7 @@ class CurrentLuciLaneTests(unittest.TestCase):
     def test_r3_release_lock_is_exactly_pinned_before_bootstrap(self):
         lock, raw = current.load_pinned_release_lock(ROOT / "docs/r3-release-lock.json")
         self.assertEqual(hashlib.sha256(raw).hexdigest(), current.RELEASE_LOCK_SHA256)
-        self.assertEqual(lock["release"]["tag"], "v0.1.0-rc.1")
+        self.assertEqual(lock["release"]["tag"], "v0.1.0-rc.2")
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "release-lock.json"
             altered = json.loads(raw)

@@ -3,19 +3,19 @@
   "source_oracle_sha256": "c3098f828d8df4817716030724a1041a6b9113d6b5ae77efac6e7acb3eccf0c2",
   "release": {
     "repository": "https://github.com/lucas-albers-lz4/codeql-ucode",
-    "tag": "v0.1.0-rc.1",
-    "commit": "131605a726b7a79eb926886d07bf44eb721fe450",
-    "asset_url": "https://github.com/lucas-albers-lz4/codeql-ucode/releases/download/v0.1.0-rc.1/codeql-ucode-linux-x64.tar.gz",
-    "asset_sha256": "efd10ca853ad94c63e12f40ce92b10523d5cb9be5e647fb4312f82ed62c1e153",
-    "manifest_sha256": "1d999c5d5b15eb8c7539b95eb64d2febeac14b7d3835be344712969b9b4f2bc9",
+    "tag": "v0.1.0-rc.2",
+    "commit": "6b9172a01752290e8eff96f764bff836141d174e",
+    "asset_url": "https://github.com/lucas-albers-lz4/codeql-ucode/releases/download/v0.1.0-rc.2/codeql-ucode-linux-x64.tar.gz",
+    "asset_sha256": "18b69fac391e6ca0f9cb9c5c922b4d645c91226bda2c62cc1907789632ce6926",
+    "manifest_sha256": "550c9d6e3721b90981b80ba7ea06dd63da1e6e7b8ba716da350c464b8e53b0e2",
     "verifier_sha256": "e155c87afdb7acf61b6ca3f70ee677aebaf4e5b76bf19044a19f561f2dcbccdc",
     "artifact_kind": "versioned-release",
     "expected_prerelease": true,
-    "extractor_sha256": "c8ec9e8951c7c069280be994a0c806ec8177750a39007b142567beff3c124a21",
+    "extractor_sha256": "6f86b397abd2344039d600d50d897ebc123bc09cfb2415e863cc508e896e1d50",
     "library_lock_sha256": "bce2891940f09fcac3337b250707047ba9fd06d307abdbc7cb42c2ed193751a3",
     "query_lock_sha256": "bce2891940f09fcac3337b250707047ba9fd06d307abdbc7cb42c2ed193751a3",
     "suite_sha256": "6d343f93e37c309b8461da9fafcf67d089737980d7ac42a5409e75df3bd442e5",
-    "codeql_binary_sha256": "bb3a754e126ed061b5f3356531cd5501872ab3864bd665b2d1afdbf8a67a146d",
+    "codeql_binary_sha256": "63a1703830e5c322eac4df1f911cbb6e2bf43bebadb94193a40f71a01a4a2b98",
     "packs": {
       "library": {
         "name": "lucas-albers-lz4/ucode-all",
@@ -33,8 +33,8 @@
     ]
   },
   "codeql": {
-    "version": "2.27.4",
-    "url": "https://github.com/github/codeql-cli-binaries/releases/download/v2.27.4/codeql-linux64.zip",
-    "sha256": "393bf92b66596141ec93baf9b483f4a350f3749916c922fed0dd63c67706047d"
+    "version": "2.27.6",
+    "url": "https://github.com/github/codeql-cli-binaries/releases/download/v2.27.6/codeql-linux64.zip",
+    "sha256": "6c79af6d18c48f23a05fc11810f35061a70134b9e143dd40d8e563703af1525a"
   }
 }
