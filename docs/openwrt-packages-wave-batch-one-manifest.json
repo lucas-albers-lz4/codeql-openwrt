@@ -1,0 +1,717 @@
+{
+  "schema": "openwrt-packages-source-manifest-v1",
+  "source": {
+    "commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+    "tree": "d9c0c5c93350b430bad2d6444fe44285bf70e62e"
+  },
+  "configuration_assumptions": [
+    "Source bytes staged at recipe-derived installed locations for gst-rtsp-launch, shunt, travelmate, unbound and telldus-mqtt. Archive bytes have not been verified.",
+    "The optional GStreamer test fixtures are outside the package install glob."
+  ],
+  "selected": [
+    {
+      "package_owner": "gst-rtsp-launch",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "multimedia/gst1-rtsp-server/files/capture.uc",
+      "git_blob": "cdcf3bbc47d1c0ea4cd31be8063943515aa79b63",
+      "git_mode": "100644",
+      "source_sha256": "d210cc27dc53d0527e1ca00d6664476f9dccf1e5047efdb2e5632a21366eeb2e",
+      "proposed_installed_path": "usr/share/gst-rtsp/capture.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      }
+    },
+    {
+      "package_owner": "gst-rtsp-launch",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "multimedia/gst1-rtsp-server/files/config.uc",
+      "git_blob": "2947e0c297c38e43ef10fa434c4f03d1ef7f7bcd",
+      "git_mode": "100644",
+      "source_sha256": "6c6a65c6a65e99f290df81aa441a748ba0745123a92cc30d66facfeef2fdfe8f",
+      "proposed_installed_path": "usr/share/gst-rtsp/config.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "package_owner": "gst-rtsp-launch",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "multimedia/gst1-rtsp-server/files/discover.uc",
+      "git_blob": "6961d26b8a5fc4dfd5b7317ab429b784989e345e",
+      "git_mode": "100644",
+      "source_sha256": "cf7be2f6da72bc87bf1d087dbe24707ee204ff8eb5f00f33b0476b1e0617e0ce",
+      "proposed_installed_path": "usr/share/gst-rtsp/discover.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      }
+    },
+    {
+      "package_owner": "gst-rtsp-launch",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "multimedia/gst1-rtsp-server/files/model.uc",
+      "git_blob": "f30d03526c1e0c6fb6f485deea8e5a045248e8c2",
+      "git_mode": "100644",
+      "source_sha256": "0cf5cc04706feac564c60f732e2f069dda85c55e2628ac751e54b75c43f3527b",
+      "proposed_installed_path": "usr/share/gst-rtsp/model.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "package_owner": "gst-rtsp-launch",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "multimedia/gst1-rtsp-server/files/onvif-model.uc",
+      "git_blob": "d584df52e695484d906b865ed38a742de22bee49",
+      "git_mode": "100644",
+      "source_sha256": "19ac0d2f67bd914b1d0e081f4b867096f7dbbaaf1bcf83261639c583180bf92c",
+      "proposed_installed_path": "usr/share/gst-rtsp/onvif-model.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "package_owner": "gst-rtsp-launch",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "multimedia/gst1-rtsp-server/files/onvif.uc",
+      "git_blob": "2cb62dc33ce914a6205806c9c16740b42574e707",
+      "git_mode": "100644",
+      "source_sha256": "cabf72d4a8551d8c59fed2bcafcb60e16f108ead13e3974db601ffbd47598dda",
+      "proposed_installed_path": "usr/share/gst-rtsp/onvif.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      }
+    },
+    {
+      "package_owner": "gst-rtsp-launch",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "multimedia/gst1-rtsp-server/files/pipeline.uc",
+      "git_blob": "6df268fc89508dbfbc8794fc1d8304ecef5bbbde",
+      "git_mode": "100644",
+      "source_sha256": "4fb70e6eafbc7fe16d96c7afbc2d92ca4c3ec63c23009bc9c2eaa494e6bdaa08",
+      "proposed_installed_path": "usr/share/gst-rtsp/pipeline.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      }
+    },
+    {
+      "package_owner": "gst-rtsp-launch",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "multimedia/gst1-rtsp-server/files/watch.uc",
+      "git_blob": "b568a77c11553a3902a93201193567ca9f7973a5",
+      "git_mode": "100644",
+      "source_sha256": "aa529411391dc1ccaf6a34db8126f04d231a880007658a6e05224799743f995f",
+      "proposed_installed_path": "usr/share/gst-rtsp/watch.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "package_owner": "shunt",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/shunt/src/config.uc",
+      "git_blob": "f365203717702d58ec9f3e5f3238958763cbc422",
+      "git_mode": "100644",
+      "source_sha256": "bb7c981643449cc915c4fe672863c7fff0b9b88d61b3ab0011b8b605b37bb06d",
+      "proposed_installed_path": "usr/share/ucode/shunt/config.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "package_owner": "shunt",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/shunt/src/dedupe.uc",
+      "git_blob": "d2bbf843646bf82c67eb4ed094ad8c7fd4dad224",
+      "git_mode": "100644",
+      "source_sha256": "169583ed60fd1b205dda1aae44f344d4368630f44297179b1c1a120198bad6d1",
+      "proposed_installed_path": "usr/share/ucode/shunt/dedupe.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "package_owner": "shunt",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/shunt/src/dns.uc",
+      "git_blob": "0c6847ab1ca7e9509d4fb1ffbfc653db2bb653f1",
+      "git_mode": "100644",
+      "source_sha256": "52828a635c8be106766e636e9c8baef4ea761e42e790e5cf343c14f19a4a5f1b",
+      "proposed_installed_path": "usr/share/ucode/shunt/dns.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "package_owner": "shunt",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/shunt/src/frame.uc",
+      "git_blob": "34bcfb1f05d3de3eb2f099426078451d2f324758",
+      "git_mode": "100644",
+      "source_sha256": "3e747d0bbb047d2529cf81cac11335ae9652e9054d44cd40d05b0b14a43ce33b",
+      "proposed_installed_path": "usr/share/ucode/shunt/frame.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "package_owner": "shunt",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/shunt/src/learned.uc",
+      "git_blob": "6afb73cfe8c23d3f2e848f94560538e92de3bcfc",
+      "git_mode": "100644",
+      "source_sha256": "7401793c0f872df65929e71ca66f8208a80be0b560d5c6914c7fe9df3ae22510",
+      "proposed_installed_path": "usr/share/ucode/shunt/learned.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "package_owner": "shunt",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/shunt/src/list_file.uc",
+      "git_blob": "c403ab6512d719981de1ea587b7cd89131ce7481",
+      "git_mode": "100644",
+      "source_sha256": "1387d419c7919bd1d0285d1f5d5dcc676bfd9276a35269c953ff4c08f927c827",
+      "proposed_installed_path": "usr/share/ucode/shunt/list_file.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "package_owner": "shunt",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/shunt/src/match.uc",
+      "git_blob": "2a576c7cccb211af4280ace5f2ec4b1f508ff61f",
+      "git_mode": "100644",
+      "source_sha256": "b506b549f71cfb7d1711e3ea0cedee042aa10285517401b60b07e27f179c3c88",
+      "proposed_installed_path": "usr/share/ucode/shunt/match.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "package_owner": "shunt",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/shunt/src/netifd.uc",
+      "git_blob": "ba81774afc671393560d2a1f6db4e8081ffad977",
+      "git_mode": "100644",
+      "source_sha256": "626c3bd51586bab3b1c84f0216c5f54c8562ba32cab38848de18f2bddcdc8555",
+      "proposed_installed_path": "usr/share/ucode/shunt/netifd.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "package_owner": "shunt",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/shunt/src/nft.uc",
+      "git_blob": "529449cd8cf2f35ca4c140c1aae4a6d319ceef44",
+      "git_mode": "100644",
+      "source_sha256": "4d2467701e6f7ad501066418bd2cdcd361903c12d29e67af04f9a4c3cde3d45d",
+      "proposed_installed_path": "usr/share/ucode/shunt/nft.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "package_owner": "shunt",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/shunt/src/poll.uc",
+      "git_blob": "83677918cfcb9a00bf94fe8fc579ea8424ea87fb",
+      "git_mode": "100644",
+      "source_sha256": "ae258d98584bfbcfaa926e3a40b1bc540476999556425ceda1ce0dac61c9ea75",
+      "proposed_installed_path": "usr/share/ucode/shunt/poll.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "package_owner": "shunt",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/shunt/src/probe.uc",
+      "git_blob": "bc520d05a96c9a9070c3fbf10ed74c27aa62342d",
+      "git_mode": "100644",
+      "source_sha256": "eb72494c26a061d2f37c5d3af888f3ca1dcddcb183cd541ce07eac896f362a05",
+      "proposed_installed_path": "usr/share/ucode/shunt/probe.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "package_owner": "shunt",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/shunt/src/route.uc",
+      "git_blob": "6b34c0207d9e8d5fbd4a3d71e73e0b01f60d3f84",
+      "git_mode": "100644",
+      "source_sha256": "cf731454c2d82a95c334b73ec6e4fc9c5813646d1dfb6f10845cb4eda850ec91",
+      "proposed_installed_path": "usr/share/ucode/shunt/route.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "package_owner": "shunt",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/shunt/src/rt.uc",
+      "git_blob": "9c5e4922dafca0cdbf30f7ab4444a4e4e5c97106",
+      "git_mode": "100644",
+      "source_sha256": "c98964fd3f8fb32bbae6dfd4c84b34fae926d5afec44f929256b7ad9e36bf53f",
+      "proposed_installed_path": "usr/share/ucode/shunt/rt.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "package_owner": "shunt",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/shunt/src/snoop.uc",
+      "git_blob": "bfef43e58dbfc55c7fef1f8f202ca56e799ab488",
+      "git_mode": "100644",
+      "source_sha256": "134677e62c8f7fb524439e3e7a305105e28bf7e9f1c5ac24f742ac441af003e3",
+      "proposed_installed_path": "usr/share/ucode/shunt/snoop.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "package_owner": "shunt",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/shunt/src/snoop_bpf.uc",
+      "git_blob": "b31ffdb90138aa5a1f0e149f6759c38d3082180d",
+      "git_mode": "100644",
+      "source_sha256": "3d373753037f8fec76e59167e39996480146e79e8b039775eecd7974e23b2964",
+      "proposed_installed_path": "usr/share/ucode/shunt/snoop_bpf.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "package_owner": "shunt",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/shunt/src/track.uc",
+      "git_blob": "72bcf888c064b575eb4768ea5a4d5887d12d2216",
+      "git_mode": "100644",
+      "source_sha256": "53e785ee808c6930cb09b9e3b8b244f5993b1bd19503d0917de19d003e94bb80",
+      "proposed_installed_path": "usr/share/ucode/shunt/track.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "package_owner": "shunt",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/shunt/files/shunt.uc",
+      "git_blob": "7c24e4965058079e1cddcbfaa8b984791c351462",
+      "git_mode": "100755",
+      "source_sha256": "de2517af226aba2a7ad6e9043ef0c10cff497810d23f273a61a5e802dbf8586d",
+      "proposed_installed_path": "usr/sbin/shunt",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      }
+    },
+    {
+      "package_owner": "shunt",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/shunt/files/shunt.rpcd",
+      "git_blob": "96eced3196aecf6fc1b578ed34dcc339fb15c40a",
+      "git_mode": "100644",
+      "source_sha256": "9a74b3d776454471c0309b30b94bc44c6664f196edf25b38d3f90f433ba31df6",
+      "proposed_installed_path": "usr/share/rpcd/ucode/shunt",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "rpcd_raw_mode_full_path"
+      }
+    },
+    {
+      "package_owner": "travelmate",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/travelmate/src/check.uc",
+      "git_blob": "327451a0be8336cab26d94b61e95ad0d1968c5dd",
+      "git_mode": "100644",
+      "source_sha256": "6685d0e1dca64e6485d342f8a5c8c80a3b6bcd581927088b9cd3f41ce140b413",
+      "proposed_installed_path": "usr/share/ucode/travelmate/check.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "package_owner": "travelmate",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/travelmate/src/common.uc",
+      "git_blob": "bb57a90c77ea354455c66ed04fac29b244eeb055",
+      "git_mode": "100644",
+      "source_sha256": "2872ce9ea259ea387216344720e13a2a2ae418703276a1fd5835172840f901f1",
+      "proposed_installed_path": "usr/share/ucode/travelmate/common.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "package_owner": "travelmate",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/travelmate/src/daemon.uc",
+      "git_blob": "3e472a28f3c212cd53211b4becf1235060aa818f",
+      "git_mode": "100644",
+      "source_sha256": "a8cad4d139be9642769081aa13bbfff4c8c2ff5429c8d0927943923ec0ce4857",
+      "proposed_installed_path": "usr/share/ucode/travelmate/daemon.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "package_owner": "travelmate",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/travelmate/src/login.uc",
+      "git_blob": "8d0c23ace07d69cb9b74fcade8fa83db1b03f176",
+      "git_mode": "100644",
+      "source_sha256": "a145779f80ce6802ba01c4e561d15eda7a7eeef9e404744a579ab8b388d24359",
+      "proposed_installed_path": "usr/share/ucode/travelmate/login.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "package_owner": "travelmate",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/travelmate/src/net.uc",
+      "git_blob": "5f65b9dd9f56e775e641146f9b5d8a4c43a69121",
+      "git_mode": "100644",
+      "source_sha256": "6594b3be05e7ed35ea8fd500c9b26948953b7b5391160c3d3826ae4eb9ad575f",
+      "proposed_installed_path": "usr/share/ucode/travelmate/net.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "package_owner": "travelmate",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/travelmate/src/probe.uc",
+      "git_blob": "ed1b79a0ef0fd75da49cfce06f3ce38d4cdaa81e",
+      "git_mode": "100644",
+      "source_sha256": "a156411bb236f4f7859e3342ba979b48158202b9320e7290d3af714de0a7a1b0",
+      "proposed_installed_path": "usr/share/ucode/travelmate/probe.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "package_owner": "travelmate",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/travelmate/src/scan.uc",
+      "git_blob": "f8d80736d061699dbb6781dd60b7bae836875fb6",
+      "git_mode": "100644",
+      "source_sha256": "f8035fe999d265af66eaa73910503e4d7f4acaf1a692885d19b662a3393211b3",
+      "proposed_installed_path": "usr/share/ucode/travelmate/scan.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "package_owner": "travelmate",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/travelmate/src/select.uc",
+      "git_blob": "fb0f687bb75960eb7c6e9168e55eaabbbf986c79",
+      "git_mode": "100644",
+      "source_sha256": "00ccea4d7f7ac4d1eaca296e62ce26121877ab670a7a5b4537ff94d5ecc1de9b",
+      "proposed_installed_path": "usr/share/ucode/travelmate/select.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "package_owner": "travelmate",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/travelmate/src/status.uc",
+      "git_blob": "fe057fb5e2e8c6b61b672d3a9af9be1523fdc3ba",
+      "git_mode": "100644",
+      "source_sha256": "3bfcfdb2ec4e605751392b057a1cde11c055ff97aa8f099c1a480fd9bc38ccff",
+      "proposed_installed_path": "usr/share/ucode/travelmate/status.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "package_owner": "travelmate",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/travelmate/src/uplink.uc",
+      "git_blob": "605f39607b6b53480100deb1a3f17736031568a0",
+      "git_mode": "100644",
+      "source_sha256": "26a75bb5ad6efe70d71cb25dc459b44749949f666e69d29bcbbd9558200f2f5b",
+      "proposed_installed_path": "usr/share/ucode/travelmate/uplink.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "package_owner": "travelmate",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/travelmate/src/vpn.uc",
+      "git_blob": "6dd5da51907d6703100a43a7120e2ae99df8d0db",
+      "git_mode": "100644",
+      "source_sha256": "038e71896190b65610b6a4a5aad8abbec48725a5feb7d44cce457dda26c729cd",
+      "proposed_installed_path": "usr/share/ucode/travelmate/vpn.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "package_owner": "travelmate",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/travelmate/files/travelmate.uc",
+      "git_blob": "1597a89192aa60dd01abbd66266817ac8c86bca1",
+      "git_mode": "100755",
+      "source_sha256": "bd7cbc95e9672db2b5edd0ed3c639f111b17d7c521817e99b372a9b68edbcd10",
+      "proposed_installed_path": "usr/sbin/travelmate",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      }
+    },
+    {
+      "package_owner": "travelmate",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/travelmate/files/login/generic-user-pass.uc",
+      "git_blob": "7a478002a4179eb4ef1274d3d95670c8ca74b8e4",
+      "git_mode": "100755",
+      "source_sha256": "37767a2416579245c872a62a9dadbb98105f9fb066a729d9fd6d9b7f5eb75464",
+      "proposed_installed_path": "etc/travelmate/generic-user-pass.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      }
+    },
+    {
+      "package_owner": "travelmate",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/travelmate/files/login/telekom.uc",
+      "git_blob": "d698e1efcce604990b4fd178ee437c04194de127",
+      "git_mode": "100755",
+      "source_sha256": "760640bcbb674e389317ba9b2015aa5ff069075744687655c40753a8950ef80f",
+      "proposed_installed_path": "etc/travelmate/telekom.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      }
+    },
+    {
+      "package_owner": "travelmate",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/travelmate/files/login/vodafone.uc",
+      "git_blob": "7739034efbf1413bf14abe36ec2e9118e9dca762",
+      "git_mode": "100755",
+      "source_sha256": "d7deebf81295fec18e61d7f132d6728541aa5985c3a634a0a716cb16bcdbf2b0",
+      "proposed_installed_path": "etc/travelmate/vodafone.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      }
+    },
+    {
+      "package_owner": "travelmate",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/travelmate/files/login/wifibahn.uc",
+      "git_blob": "9d6ea3e24feb030d9a8975e02fbfb3877154ba67",
+      "git_mode": "100755",
+      "source_sha256": "f6e41ab2d3c0a117ad099a426631b8f086e08a7693f3880e093829162e4cae68",
+      "proposed_installed_path": "etc/travelmate/wifibahn.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      }
+    },
+    {
+      "package_owner": "unbound",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/unbound/files/odhcpd.uc",
+      "git_blob": "b7c361611cf70714154c2a577635fed26d3e0d62",
+      "git_mode": "100644",
+      "source_sha256": "0a81f193c627529a5d696aa4214da294736fb84d0d17323cfbc94699f46fa7ee",
+      "proposed_installed_path": "usr/lib/unbound/odhcpd.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      }
+    },
+    {
+      "package_owner": "telldus-mqtt",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/telldus-mqtt/files/telldus-mqtt-json2uci.uc",
+      "git_blob": "249e02e7d7aa9098ed42953074222af34becdff6",
+      "git_mode": "100755",
+      "source_sha256": "462ff214d7f5aa879be6be93f611eb38211da7b18bb3c799930cca23f9494914",
+      "proposed_installed_path": "usr/share/telldus-mqtt/telldus-mqtt-json2uci.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      }
+    },
+    {
+      "package_owner": "telldus-mqtt",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/telldus-mqtt/files/telldus-mqtt-tellstick.uc",
+      "git_blob": "f6df0f20b8f51bc8e0a31eca5115c4b369d3d959",
+      "git_mode": "100644",
+      "source_sha256": "f985e47a0478e78994ef2ecbc564cc79ddf1f4de243833204548be8406364b9c",
+      "proposed_installed_path": "usr/share/telldus-mqtt/telldus-mqtt-tellstick.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "package_owner": "telldus-mqtt",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/telldus-mqtt/files/telldus-mqtt-tellstick2uci.uc",
+      "git_blob": "2dce9d6377276c79e7a500657c0dec871499ed53",
+      "git_mode": "100644",
+      "source_sha256": "76f2ee77575a21383463c34775d79a8a82ea123f6ef23d5c8e19383f38a07cc2",
+      "proposed_installed_path": "usr/share/telldus-mqtt/telldus-mqtt-tellstick2uci.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      }
+    },
+    {
+      "package_owner": "telldus-mqtt",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/telldus-mqtt/files/telldus-mqtt-uci2json.uc",
+      "git_blob": "e6a74238dd6154d102bd9fc2b3e2f8900fa9291f",
+      "git_mode": "100755",
+      "source_sha256": "a0a7b357eb52f12eaa8cfc404dfa12cc041fdc8ca70eb34d97b154e86539bdd9",
+      "proposed_installed_path": "usr/share/telldus-mqtt/telldus-mqtt-uci2json.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      }
+    },
+    {
+      "package_owner": "telldus-mqtt",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/telldus-mqtt/files/telldus-mqtt-uci2tellstick.uc",
+      "git_blob": "1158c16c8ee21c712774e7180f37741775b1e64a",
+      "git_mode": "100644",
+      "source_sha256": "79774340e14d033be452b760b79f24bf41bf6464a20820b6c8f79796edb4cd11",
+      "proposed_installed_path": "usr/share/telldus-mqtt/telldus-mqtt-uci2tellstick.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "package_owner": "gst-rtsp-launch",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "multimedia/gst1-rtsp-server/tests/model.uc",
+      "git_blob": "a613063b3e95d03fc72baac29e8e82259965887c",
+      "git_mode": "100644",
+      "source_sha256": "cd19923cdc5b436887cd9e529ef3014540c3d0190b781965eac084bbb7ef1b15",
+      "reason": "test fixture outside reviewed package install rules"
+    },
+    {
+      "package_owner": "gst-rtsp-launch",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "multimedia/gst1-rtsp-server/tests/onvif.uc",
+      "git_blob": "6461f47c585d43e7fde73b27f91c585410eec06f",
+      "git_mode": "100644",
+      "source_sha256": "c372f4a7c7a221f13b6c83f7cc00e6bd48dfce891b7165d88e2958f6bffe17a0",
+      "reason": "test fixture outside reviewed package install rules"
+    },
+    {
+      "package_owner": "gst-rtsp-launch",
+      "repo": "packages",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "multimedia/gst1-rtsp-server/tests/watch.uc",
+      "git_blob": "8ac1157b25dd93748b970039553404c5ab000593",
+      "git_mode": "100644",
+      "source_sha256": "6b2f3a87c31b396d410ba9ea75627b8bce0d7873de52525d1e82f167b5b4bc0b",
+      "reason": "test fixture outside reviewed package install rules"
+    }
+  ]
+}
