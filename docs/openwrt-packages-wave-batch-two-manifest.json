@@ -1,0 +1,495 @@
+{
+  "schema": "openwrt-packages-source-manifest-v1",
+  "source": {
+    "commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+    "tree": "d9c0c5c93350b430bad2d6444fe44285bf70e62e"
+  },
+  "configuration_assumptions": [
+    "Pinned source bytes staged at reviewed package-installed locations. This is not an installed archive run.",
+    "OpenVPN variants share the reviewed install block. Only its ten explicitly installed ucode hooks are selected.",
+    "PBR pkg.uc, LibreSpeed aggregate, and the uvol entry point undergo package version substitution. This profile stages their pinned source bytes before substitution.",
+    "The previous uvol uci.uc path is absent at this revision. Current uvol installs mount.uc, common.uc and the uvol rpcd executable in this scope."
+  ],
+  "selected": [
+    {
+      "repo": "packages",
+      "package_owner": "pbr",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/pbr/files/lib/pbr/pbr.uc",
+      "git_blob": "188fb902c78a1f4c1668f9f7e7786f89730b48e1",
+      "git_mode": "100644",
+      "source_sha256": "a568639f3bc25ab6d8f9412123741ec19ad237f8dda7aca51f7f53d3779835ae",
+      "proposed_installed_path": "lib/pbr/pbr.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "pbr",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/pbr/files/lib/pbr/pkg.uc",
+      "git_blob": "bfd862a87d9ac6d094be5faf68bc45035aa5d0a1",
+      "git_mode": "100644",
+      "source_sha256": "09231ce3a231d044ef360eaa4a98e772f6521d3eedf97025d6ac8173fc5affc1",
+      "proposed_installed_path": "lib/pbr/pkg.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "pbr",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/pbr/files/lib/pbr/cli.uc",
+      "git_blob": "49583d4602e1fd61b5922a417f3580458e69d88f",
+      "git_mode": "100644",
+      "source_sha256": "660c00d1d8f550d7a0691e9e783ad86f21b5c28a2af835d7bb1069aa36b6eed3",
+      "proposed_installed_path": "lib/pbr/cli.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "pbr",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/pbr/files/lib/pbr/sys.uc",
+      "git_blob": "f0a23f35fb62a5adc839b5084bdbcefce60182b1",
+      "git_mode": "100644",
+      "source_sha256": "422b4054391877a909b4613cc33c4566b932d37e6edf8e87a0f7944470b8f7f6",
+      "proposed_installed_path": "lib/pbr/sys.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "pbr",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/pbr/files/lib/pbr/validators.uc",
+      "git_blob": "bf182e27d20338290d0786324f0979437df1f36d",
+      "git_mode": "100644",
+      "source_sha256": "c607714c1eec6e1f389bf22a9476a47c0beb836dd24602ddcc92aeb6b58ebca0",
+      "proposed_installed_path": "lib/pbr/validators.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "pbr",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/pbr/files/lib/pbr/output.uc",
+      "git_blob": "d23683498bc8c7c5df0be01926329acec8adf5d1",
+      "git_mode": "100644",
+      "source_sha256": "6f02c400e049d4cba5d5f438588fc99ea79d62dd6a091f89dbe945283bd7f845",
+      "proposed_installed_path": "lib/pbr/output.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "pbr",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/pbr/files/lib/pbr/config.uc",
+      "git_blob": "0bd7d3fc47c110ba2153ec888ac6695df84825be",
+      "git_mode": "100644",
+      "source_sha256": "adf1d8dc85dbdac2c451995fd63f2dffa89ace056046267f182ffbbdabf24ee3",
+      "proposed_installed_path": "lib/pbr/config.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "pbr",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/pbr/files/lib/pbr/platform.uc",
+      "git_blob": "85569515c537a393c7af6ae558ae2070c648afd4",
+      "git_mode": "100644",
+      "source_sha256": "ea1d006f7c288e133ce713bc62c7aba72f80d793078b5d6a344379c2f3c3c0e6",
+      "proposed_installed_path": "lib/pbr/platform.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "pbr",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/pbr/files/lib/pbr/network.uc",
+      "git_blob": "2cf7df029ef9eeaad39e58835cc5cc5fd69f06be",
+      "git_mode": "100644",
+      "source_sha256": "19dc7bc9e32266567d2c56863f953014274fefb0b4807029820aeeac01ad6bf3",
+      "proposed_installed_path": "lib/pbr/network.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "pbr",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/pbr/files/lib/pbr/nft.uc",
+      "git_blob": "375081681f6b3f6f8222f0ef6f51774b44af583c",
+      "git_mode": "100644",
+      "source_sha256": "7444a791c41b0e4b699e961375e96b597e0e4151bd96d5520a684341bf2f0a54",
+      "proposed_installed_path": "lib/pbr/nft.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "pbr",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/pbr/files/usr/share/pbr/pbr.user.aws.uc",
+      "git_blob": "8fe6b9716f6f7c56bcb959c61abba79fb47f29f7",
+      "git_mode": "100644",
+      "source_sha256": "3c2a86ef077cbcc3d73ec19e2b2fd114a57709937eb5f87fccd3aec3939efa31",
+      "proposed_installed_path": "usr/share/pbr/pbr.user.aws.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "pbr",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/pbr/files/usr/share/pbr/pbr.user.netflix.uc",
+      "git_blob": "f8075eb5ee6cc090342e0a93d80e13f7c1aa8433",
+      "git_mode": "100644",
+      "source_sha256": "e42aec793e0d66f5d33e66e3b924b95deb76b24c6598f67836a5a73094862070",
+      "proposed_installed_path": "usr/share/pbr/pbr.user.netflix.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "openvpn",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/openvpn/files/usr/share/openvpn/up.uc",
+      "git_blob": "eb38d6d86c9ebb80398c0610f691d32bc3a0fc6e",
+      "git_mode": "100644",
+      "source_sha256": "48210248fc01cdaa35abc1f87c2d3cca2d597e186db8eba63a0c3c4705e5a0c6",
+      "proposed_installed_path": "usr/share/openvpn/up.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "openvpn",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/openvpn/files/usr/share/openvpn/down.uc",
+      "git_blob": "132dc9976d8b86ea55eea80a2f0c8ad06b333155",
+      "git_mode": "100644",
+      "source_sha256": "fc6f9578fb98a62f97952747ca60b91febf3e1fe08dbdefefcd907aa1c6f686e",
+      "proposed_installed_path": "usr/share/openvpn/down.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "openvpn",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/openvpn/files/usr/share/openvpn/route-pre-down.uc",
+      "git_blob": "eefe5f78b08511e515c47f6175e56c6b73dc8145",
+      "git_mode": "100644",
+      "source_sha256": "fbf1190bc29d8f87e24d8e3314c76881bb00a95d5bc8a685dfd3803db7522503",
+      "proposed_installed_path": "usr/share/openvpn/route-pre-down.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "openvpn",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/openvpn/files/usr/share/openvpn/route-up.uc",
+      "git_blob": "654e7e2d49c47588fafb89539f82468c13c4a74e",
+      "git_mode": "100644",
+      "source_sha256": "0d66406e86abcab8ed028f6512f47dffef52c3182cc406ac9b723f784ab3eae4",
+      "proposed_installed_path": "usr/share/openvpn/route-up.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "openvpn",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/openvpn/files/usr/share/openvpn/ipchange.uc",
+      "git_blob": "7402c9e8a503990ca1ef4d7437de5a863da8fd98",
+      "git_mode": "100644",
+      "source_sha256": "cf8892173230f360249923d76db5bd69f41059580faa72d1d891f3ce65504636",
+      "proposed_installed_path": "usr/share/openvpn/ipchange.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "openvpn",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/openvpn/files/usr/share/openvpn/client-connect.uc",
+      "git_blob": "111c49fc93d2701254ba9a7d283b0433bd860c23",
+      "git_mode": "100644",
+      "source_sha256": "45689e082dea9b44b05f8c0cb9ab28c9e463669f768c299de00ae8f185dac43a",
+      "proposed_installed_path": "usr/share/openvpn/client-connect.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "openvpn",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/openvpn/files/usr/share/openvpn/client-disconnect.uc",
+      "git_blob": "59ddf8aaec9ff40616672db7071998c8be8d8569",
+      "git_mode": "100644",
+      "source_sha256": "ceefead3b2903ba5f57aae36dc75c2a5806281022fe7634b269bb5fc63153801",
+      "proposed_installed_path": "usr/share/openvpn/client-disconnect.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "openvpn",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/openvpn/files/usr/share/openvpn/client-crresponse.uc",
+      "git_blob": "3c17a8802f3a4c7dd3be0fbfd7c45fdbe6594591",
+      "git_mode": "100644",
+      "source_sha256": "7926dae7eea5b4baff69ac621fcf69d060ef925e3f6d8264e987da4ab9656665",
+      "proposed_installed_path": "usr/share/openvpn/client-crresponse.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "openvpn",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/openvpn/files/usr/share/openvpn/auth-user-pass-verify.uc",
+      "git_blob": "40a68d6f1a55bfc6006431779769d5fe5f2fa156",
+      "git_mode": "100644",
+      "source_sha256": "150d285713b8062366c533d362e2387c1000c2f32e00856ca9efa0ccb1f5a5ac",
+      "proposed_installed_path": "usr/share/openvpn/auth-user-pass-verify.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "openvpn",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/openvpn/files/usr/share/openvpn/tls-verify.uc",
+      "git_blob": "1d257e7915dee457f51a76b92cd778a7e38f24d1",
+      "git_mode": "100644",
+      "source_sha256": "168a6a478b105003fc36cdd8b36deb0b7d786bf15492f719927fae5fc97545f8",
+      "proposed_installed_path": "usr/share/openvpn/tls-verify.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "mwan3",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/mwan3/files/usr/share/rpcd/ucode/mwan3",
+      "git_blob": "913aae32582da2a8de30632de4d0edb5b039f17a",
+      "git_mode": "100644",
+      "source_sha256": "9dd55330080a54312eb41d6ed9c6c0145497e3f48c18d8f5bff1a70b9c66be6e",
+      "proposed_installed_path": "usr/share/rpcd/ucode/mwan3",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "rpcd_raw_mode_full_path"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "librespeed-common",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/librespeed-common/files/librespeed-aggregate",
+      "git_blob": "60b86f6209c692ffe26777398770fa7c7a3a634c",
+      "git_mode": "100755",
+      "source_sha256": "4a909dfb636e52635d510681b6e9fa36d468ab820179edd65444ebfa9a4d8dde",
+      "proposed_installed_path": "usr/libexec/librespeed-aggregate",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "librespeed-common",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/librespeed-common/files/librespeed.uc",
+      "git_blob": "d9c1d581cd68ac9cc5d2270dfb8837ce7393355b",
+      "git_mode": "100644",
+      "source_sha256": "25287480a2a8d0765a84a6373db9749b742a4c994235c6adad085e3f1e13cb5e",
+      "proposed_installed_path": "usr/share/rpcd/ucode/librespeed.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "rpcd_raw_mode_full_path"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "uvol",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/uvol/files/blockdev_common.uc",
+      "git_blob": "b14842ca289b4a5ac6bb070635fab64958ec3d9b",
+      "git_mode": "100644",
+      "source_sha256": "1e663686dbb8bc65fc7bb5f2100a96c0ec5148840f768d3397be4d529c79a7e1",
+      "proposed_installed_path": "usr/lib/uvol/blockdev_common.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "uvol",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/uvol/files/common.uc",
+      "git_blob": "779db7324a5c2d1bdf34030dbeeee34e478669af",
+      "git_mode": "100644",
+      "source_sha256": "e9e4e60a32327b3a0a51f68a09df22f4a32bb996cf1b01f4ce6a2c398d820557",
+      "proposed_installed_path": "usr/lib/uvol/common.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "uvol",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/uvol/files/mount.uc",
+      "git_blob": "b5f47fd235d51e0bd7fe2f0212799fbe80598889",
+      "git_mode": "100644",
+      "source_sha256": "0db1bc82df53dd39e6ea011f293f62ce6a6121c92561f6520771d4d34aa34d50",
+      "proposed_installed_path": "usr/lib/uvol/mount.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "uvol",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/uvol/files/lvm.uc",
+      "git_blob": "144aedda3114d24f3914ec900e42e848ad8e94b7",
+      "git_mode": "100644",
+      "source_sha256": "35a33dface18a71f93a574b69504816c4aa462b1e30f5a997b25802bb348a5d0",
+      "proposed_installed_path": "usr/lib/uvol/backends/lvm.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "uvol",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/uvol/files/ubi.uc",
+      "git_blob": "01f65a779b15472048c2b404eb1d7f9d4934f507",
+      "git_mode": "100644",
+      "source_sha256": "08aa8e28644f65047ba57751d10750e8cb7af062287ad85665bffd9f3571bd21",
+      "proposed_installed_path": "usr/lib/uvol/backends/ubi.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "uvol",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/uvol/files/uvol",
+      "git_blob": "af691db51af68b7b125255f34fd86fabaee035be",
+      "git_mode": "100644",
+      "source_sha256": "f0cf31f75592e886069cf4034da39f59dcb4eeea02f1e1e306ce62bde6d7a3d3",
+      "proposed_installed_path": "usr/sbin/uvol",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "uvol",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/uvol/files/uvol-rpcd",
+      "git_blob": "105e8d23b06322f79048a1be8c6ee4f7134509a0",
+      "git_mode": "100644",
+      "source_sha256": "4a5bae3a8f3375cab92c10123df81e96509540dc76e7457bfcc23f6b08f7b4c8",
+      "proposed_installed_path": "usr/libexec/rpcd/uvol",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "repo": "packages",
+      "package_owner": "openvpn",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/openvpn/files/lib/netifd/proto/openvpn.uc",
+      "git_blob": "2a6f42a51dc21f06a86c00455fef8558eb8b738b",
+      "git_mode": "100755",
+      "source_sha256": "ca68196d519af4036c9b6b8f2c417656e17322e53cef1cce449d16ec309fb295",
+      "reason": "tracked ucode file outside the pinned install rule, which selects openvpn.sh"
+    },
+    {
+      "repo": "packages",
+      "package_owner": "mwan3",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "net/mwan3/test-rpcd.uc",
+      "git_blob": "ec85758c512bfa44803c78efb5ac09a27d6e828c",
+      "git_mode": "100644",
+      "source_sha256": "f9388133cc7ccd5de1f2f46d0e55714af5c09cc957ef6295ecc763a7965c5927",
+      "reason": "test source outside the package install rule"
+    },
+    {
+      "repo": "packages",
+      "package_owner": "librespeed-common",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/librespeed-common/files/librespeed-run",
+      "git_blob": "2d6c3527367e88f0602dc23f0087d6b9c98643fa",
+      "git_mode": "100755",
+      "source_sha256": "e1eb7fedb126ed3ec00fe34fbfeb3474b09c44e2d91c4336b0e80ca38a3e7990",
+      "reason": "installed shell near miss outside ucode routing"
+    }
+  ]
+}
