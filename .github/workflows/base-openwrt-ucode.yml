@@ -18,6 +18,8 @@ on:
           - luci-refreshed
           - prometheus-collectors
           - packages-wave-batch-one
+          - luci-dec06
+          - base-dec06
   pull_request:
     paths:
       - '.github/workflows/base-openwrt-ucode.yml'
@@ -31,6 +33,8 @@ on:
       - 'docs/openwrt-luci-refreshed-source-manifest.json'
       - 'docs/openwrt-prometheus-collectors-source-manifest.json'
       - 'docs/openwrt-packages-wave-batch-one-manifest.json'
+      - 'docs/openwrt-base-dec06-source-manifest.json'
+      - 'docs/openwrt-luci-dec06-source-manifest.json'
       - 'docs/r3-release-lock.json'
       - 'docs/r25-package-lock.json'
       - 'tools/base_openwrt_linux.py'
@@ -93,6 +97,8 @@ jobs:
             luci-refreshed) manifest=docs/openwrt-luci-refreshed-source-manifest.json ;;
             prometheus-collectors) manifest=docs/openwrt-prometheus-collectors-source-manifest.json ;;
             packages-wave-batch-one) manifest=docs/openwrt-packages-wave-batch-one-manifest.json ;;
+            base-dec06) manifest=docs/openwrt-base-dec06-source-manifest.json ;;
+            luci-dec06) manifest=docs/openwrt-luci-dec06-source-manifest.json ;;
             *) exit 2 ;;
           esac
           python3 -B -m tools.base_openwrt_linux \
