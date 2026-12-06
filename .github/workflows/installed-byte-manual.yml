@@ -1,39 +1,71 @@
-name: Manual pinned luci-base IPK byte experiment
+name: Verify retained LibreSpeed IPK with immutable rc.2
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
-      - '.github/workflows/installed-byte-manual.yml'
-      - 'tools/installed-byte/**'
 permissions:
+  actions: read
   contents: read
 jobs:
-  contract:
+  verify:
+    if: github.ref == 'refs/heads/evidence/librespeed-rc2-handoff'
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - name: Check comparator and shell contract
-        run: |
-          python3 -B -m unittest discover -s tools/installed-byte -p 'test_*.py' -v
-          bash -n tools/installed-byte/run.sh
-  experiment:
-    if: github.event_name == 'workflow_dispatch'
-    needs: contract
-    runs-on: ubuntu-24.04
-    timeout-minutes: 360
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - name: Install OpenWrt host prerequisites
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y build-essential clang flex bison g++ gawk gcc-multilib g++-multilib gettext git libncurses-dev libssl-dev python3 python3-setuptools rsync swig unzip zlib1g-dev file wget time
-      - name: Build and compare pinned bytes
-        run: tools/installed-byte/run.sh "$RUNNER_TEMP/luci-ipk-byte"
-      - name: Retain logs and small receipt, including failures
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          name: luci-ipk-byte-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/luci-ipk-byte/output/
-          if-no-files-found: warn
-          retention-days: 14
+          persist-credentials: false
+      - name: Fetch the exact completed LibreSpeed build artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/librespeed-evidence"
+          mkdir -m 700 "$root"
+          repo=repos/lucas-albers-lz4/codeql-openwrt
+          build=47686386613
+          gh api "$repo/actions/runs/$build" > "$root/build.json"
+          jq -e --argjson id "$build" '
+            .id == $id and .head_sha == "b51709d234f9729505faf7314d056cfcfd5e7205" and
+            .head_branch == "main" and .event == "workflow_dispatch" and
+            .conclusion == "success" and .run_attempt == 1 and
+            .path == ".github/workflows/packages-feed-ipk-v07.yml"
+          ' "$root/build.json" >/dev/null
+          gh api "$repo/actions/runs/$build/artifacts" |
+            jq -e '[.artifacts[] | select(.name == "packages-ipk-v07-47686386613-1" and
+                 (.expired|not) and .size_in_bytes <= 134217728 and
+                 (.digest|test("^sha256:[0-9a-f]{64}$")))] |
+                 if length == 1 then .[0] else error("expected one pinned artifact") end' > "$root/artifact.json"
+          artifact_id="$(jq -er '.id | select(type == "number")' "$root/artifact.json")"
+          gh api "$repo/actions/artifacts/$artifact_id/zip" > "$root/build.zip"
+      - name: Verify archive bytes and stage the two members
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/librespeed-evidence"
+          h=tools/librespeed-handoff-evidence
+          p=tools/packages-ipk-v07
+          hash="$(jq -er '.digest | sub("^sha256:"; "")' "$root/artifact.json")"
+          python3 -B "$h/read-librespeed-build-artifact.py" "$root/build.zip" "$hash" "$root/retained"
+          python3 -B "$h/stage-verified-ipk-members.py" --comparator "$p/compare.py" \
+            --oracle "$p/oracle-librespeed.json" --archive "$root/retained/librespeed-common.ipk" \
+            --comparison "$root/retained/byte-comparison.json" --package librespeed-common --output "$root/stage"
+      - name: Run the released producer and verify consumer evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/librespeed-evidence"
+          PYTHONPATH="$PWD" python3 -B tools/librespeed-handoff-evidence/run-librespeed-handoff.py \
+            "$root/stage" "$root/handoff" "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" > "$root/receipt.json"
+      - name: Retain the handoff evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: librespeed-handoff-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/librespeed-evidence/*.json
+            ${{ runner.temp }}/librespeed-evidence/retained/*.json
+            ${{ runner.temp }}/librespeed-evidence/stage/stage-oracle.json
+            ${{ runner.temp }}/librespeed-evidence/handoff/commands.json
+            ${{ runner.temp }}/librespeed-evidence/handoff/commands/*.stderr
+            ${{ runner.temp }}/librespeed-evidence/handoff/producer/*.json
+            ${{ runner.temp }}/librespeed-evidence/handoff/producer/output/**
