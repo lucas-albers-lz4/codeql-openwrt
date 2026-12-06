@@ -1,0 +1,336 @@
+{
+  "schema": "openwrt-packages-source-manifest-v1",
+  "source": {
+    "commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+    "tree": "d9c0c5c93350b430bad2d6444fe44285bf70e62e"
+  },
+  "configuration_assumptions": [
+    "Pinned source-stage profile selecting the base Prometheus ucode exporter and its optional Wi-Fi collector. Other optional collector packages are excluded."
+  ],
+  "selected": [
+    {
+      "repo": "packages",
+      "package_owner": "prometheus-node-exporter-ucode",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/prometheus-node-exporter-ucode/files/base/conntrack.uc",
+      "git_blob": "b3ee3f3bc94938c14fed46022a28b0d47d98ac2a",
+      "git_mode": "100644",
+      "source_sha256": "4024c9b34c57c4b1cf9f6079834ddb99a23ec36823125f8ab82096468905b98b",
+      "proposed_installed_path": "usr/share/ucode/node-exporter/lib/conntrack.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "prometheus-node-exporter-ucode",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/prometheus-node-exporter-ucode/files/base/cpu.uc",
+      "git_blob": "574655df8e5a0c5c3affc7904994a8a93335df52",
+      "git_mode": "100644",
+      "source_sha256": "cf383d336f4e5b9a3a1d6b2c1e76d1b3779f341a90c613b7ffda535d216207a9",
+      "proposed_installed_path": "usr/share/ucode/node-exporter/lib/cpu.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "prometheus-node-exporter-ucode",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/prometheus-node-exporter-ucode/files/base/entropy.uc",
+      "git_blob": "f97012fd28a7902f3ad491ec0c5f4e1c5b60e344",
+      "git_mode": "100644",
+      "source_sha256": "f16f1719b97a441358ea6ef35aecbacaa3313df64b812754155f25aa41721a92",
+      "proposed_installed_path": "usr/share/ucode/node-exporter/lib/entropy.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "prometheus-node-exporter-ucode",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/prometheus-node-exporter-ucode/files/base/filefd.uc",
+      "git_blob": "359cffd4ebc059059cea5363c7a30f1531a5ea2f",
+      "git_mode": "100644",
+      "source_sha256": "271f7dfc8b36ff678a8a2b2eed9133d1acb494bb9b18bce4de16106f59f9bb82",
+      "proposed_installed_path": "usr/share/ucode/node-exporter/lib/filefd.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "prometheus-node-exporter-ucode",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/prometheus-node-exporter-ucode/files/base/loadavg.uc",
+      "git_blob": "ba67dafe34878de07e6c106d5e0ce3377084b68e",
+      "git_mode": "100644",
+      "source_sha256": "03a49b6acb5dcab4f813c23029b233318aafc96496090f5edaaed5c8684c225e",
+      "proposed_installed_path": "usr/share/ucode/node-exporter/lib/loadavg.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "prometheus-node-exporter-ucode",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/prometheus-node-exporter-ucode/files/base/meminfo.uc",
+      "git_blob": "3cecb124dcd87a96f5263913b94088d5c8d1050f",
+      "git_mode": "100644",
+      "source_sha256": "4feb8531e2c24059e8036cc2d5b6c9731307af980d4fe7008e5d859b34b33bea",
+      "proposed_installed_path": "usr/share/ucode/node-exporter/lib/meminfo.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "prometheus-node-exporter-ucode",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/prometheus-node-exporter-ucode/files/base/netclass.uc",
+      "git_blob": "10b3cfd34391748d5a1e949507e86f9c311398bb",
+      "git_mode": "100644",
+      "source_sha256": "0af2dac8c378df529c053528a89041795618b327ea8c8de5af0b5294536662e9",
+      "proposed_installed_path": "usr/share/ucode/node-exporter/lib/netclass.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "prometheus-node-exporter-ucode",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/prometheus-node-exporter-ucode/files/base/netdev.uc",
+      "git_blob": "f8fc68de44f4354970bdf3969d0a5d300ccddc76",
+      "git_mode": "100644",
+      "source_sha256": "2d48f65884df951910121e62df3161487d9c305ea657b8da435b8fbcf34fadc6",
+      "proposed_installed_path": "usr/share/ucode/node-exporter/lib/netdev.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "prometheus-node-exporter-ucode",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/prometheus-node-exporter-ucode/files/base/selinux.uc",
+      "git_blob": "11840a8305b8b794786cdb22b04a565c5a3d2714",
+      "git_mode": "100644",
+      "source_sha256": "6e73a1c2863e92e09c4e5703eb25c5785e5ee0c736be11daa0452921e7f09312",
+      "proposed_installed_path": "usr/share/ucode/node-exporter/lib/selinux.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "prometheus-node-exporter-ucode",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/prometheus-node-exporter-ucode/files/base/time.uc",
+      "git_blob": "4d845beab18af505a7a57b1f7d0e354b6b6dae39",
+      "git_mode": "100644",
+      "source_sha256": "74a780f1c6dcb8ac410eac8f6e7859935aed96b9b29fdce4f0fe932c08a75af2",
+      "proposed_installed_path": "usr/share/ucode/node-exporter/lib/time.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "prometheus-node-exporter-ucode",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/prometheus-node-exporter-ucode/files/base/uname.uc",
+      "git_blob": "5ff1b0c630a36837eebe1ec6eb16db8e9bea2378",
+      "git_mode": "100644",
+      "source_sha256": "429cf304e5205509150028a2199be9070e850849a64d9da1f6415f5c2bd8c332",
+      "proposed_installed_path": "usr/share/ucode/node-exporter/lib/uname.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "prometheus-node-exporter-ucode-wifi",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/prometheus-node-exporter-ucode/files/extra/wifi.uc",
+      "git_blob": "20d5ea98bb40e74719540b4568d51112a4a31b0c",
+      "git_mode": "100644",
+      "source_sha256": "940a01a4b6d8980eed9de79b1b3a8d0e43e1dea1aaade07bf7b19b51d017b3b7",
+      "proposed_installed_path": "usr/share/ucode/node-exporter/lib/wifi.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "packages",
+      "package_owner": "prometheus-node-exporter-ucode",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/prometheus-node-exporter-ucode/files/metrics.uc",
+      "git_blob": "bb6cdc833eb9fe8fbe68cadc7835d6f7e0115548",
+      "git_mode": "100644",
+      "source_sha256": "834cb78d47b66a25d9624e8d1dae1db8c3972228320105d03482314d932694a5",
+      "proposed_installed_path": "usr/share/ucode/node-exporter/metrics.uc",
+      "expected_route": {
+        "classification": "markup",
+        "reason": "markup_tag_content"
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "repo": "packages",
+      "package_owner": "prometheus-node-exporter-ucode-dnsmasq",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/prometheus-node-exporter-ucode/files/extra/dnsmasq.uc",
+      "git_blob": "3644b20f29f856f22284deb5ba59a48c1fefec6a",
+      "git_mode": "100644",
+      "source_sha256": "1fa541fd9d747544570831fa907d4d1ca0898bd5f1a1f4b846915f15fda06244",
+      "reason": "separate optional collector package outside the selected base and Wi-Fi set"
+    },
+    {
+      "repo": "packages",
+      "package_owner": "prometheus-node-exporter-ucode-hwmon",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/prometheus-node-exporter-ucode/files/extra/hwmon.uc",
+      "git_blob": "167f9ead04d60608365090fee078d1ecb9042556",
+      "git_mode": "100644",
+      "source_sha256": "42f9d7a5744b7922f8fc4057c5cce54dff19cce4047cedf6fd6a9dc549a4b796",
+      "reason": "separate optional collector package outside the selected base and Wi-Fi set"
+    },
+    {
+      "repo": "packages",
+      "package_owner": "prometheus-node-exporter-ucode-ltq-dsl",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/prometheus-node-exporter-ucode/files/extra/ltq-dsl.uc",
+      "git_blob": "164449722edabc1e71b4e7b56371e3b489e2e89b",
+      "git_mode": "100644",
+      "source_sha256": "af463015c580a26b2e7e0df45ffcaf01d823908548c3c5ad17d6200acbcd8b8a",
+      "reason": "separate optional collector package outside the selected base and Wi-Fi set"
+    },
+    {
+      "repo": "packages",
+      "package_owner": "prometheus-node-exporter-ucode-nat_traffic",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/prometheus-node-exporter-ucode/files/extra/nat_traffic.uc",
+      "git_blob": "e42924bb97112c001816d474dc5643ed78566156",
+      "git_mode": "100644",
+      "source_sha256": "5b8be6d0087202b6e3379eb59b7d0aeadf2762449d4357ca2907be671bbf0dce",
+      "reason": "separate optional collector package outside the selected base and Wi-Fi set"
+    },
+    {
+      "repo": "packages",
+      "package_owner": "prometheus-node-exporter-ucode-netstat",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/prometheus-node-exporter-ucode/files/extra/netstat.uc",
+      "git_blob": "7449305145366ac4ad9ecc5f1edb9dfca288b365",
+      "git_mode": "100644",
+      "source_sha256": "8c13e6f951b71f78b751dde48eb5849e520b422e3ad29d43ce82e5e863b38eb9",
+      "reason": "separate optional collector package outside the selected base and Wi-Fi set"
+    },
+    {
+      "repo": "packages",
+      "package_owner": "prometheus-node-exporter-ucode-odhcp6c",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/prometheus-node-exporter-ucode/files/extra/odhcp6c.uc",
+      "git_blob": "e6413b8de3b73d023a618c8fc0ed95c54014b2ff",
+      "git_mode": "100644",
+      "source_sha256": "e2e96a025c7a8e5fbe06f5a4d48e44207fb11152228f0e8dba5be13deb087a1a",
+      "reason": "separate optional collector package outside the selected base and Wi-Fi set"
+    },
+    {
+      "repo": "packages",
+      "package_owner": "prometheus-node-exporter-ucode-openwrt",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/prometheus-node-exporter-ucode/files/extra/openwrt.uc",
+      "git_blob": "10c15a10ca59138701c204b82f9864728a81d291",
+      "git_mode": "100644",
+      "source_sha256": "1cbc508f0a82958a9e6a5b55ad89afe5f5ab9af1d1073bd7e5cd6919a1811db6",
+      "reason": "separate optional collector package outside the selected base and Wi-Fi set"
+    },
+    {
+      "repo": "packages",
+      "package_owner": "prometheus-node-exporter-ucode-realtek-poe",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/prometheus-node-exporter-ucode/files/extra/realtek-poe.uc",
+      "git_blob": "b26324134953f450334d53ca522d0ce77ea5b010",
+      "git_mode": "100644",
+      "source_sha256": "b88621a9d2a229701bbb66b93a9c7fadfc79440fd6a39c48fa7164e11781d3e3",
+      "reason": "separate optional collector package outside the selected base and Wi-Fi set"
+    },
+    {
+      "repo": "packages",
+      "package_owner": "prometheus-node-exporter-ucode-snmp6",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/prometheus-node-exporter-ucode/files/extra/snmp6.uc",
+      "git_blob": "d440a889e28ac99a086884dfadf664c7286dd0ca",
+      "git_mode": "100644",
+      "source_sha256": "b0224a7b23242d4791c8de1db8516b99087adaa8daf4101cb1f2833f455cf460",
+      "reason": "separate optional collector package outside the selected base and Wi-Fi set"
+    },
+    {
+      "repo": "packages",
+      "package_owner": "prometheus-node-exporter-ucode-thermal",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/prometheus-node-exporter-ucode/files/extra/thermal.uc",
+      "git_blob": "7330941228d7c624ac5676d76c205c9adec1116f",
+      "git_mode": "100644",
+      "source_sha256": "5e8ec5d3a6f38fc740137d3794791273b953e0d5b2a4c864061d9be8b80eb3e9",
+      "reason": "separate optional collector package outside the selected base and Wi-Fi set"
+    },
+    {
+      "repo": "packages",
+      "package_owner": "prometheus-node-exporter-ucode-uci_dhcp_host",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/prometheus-node-exporter-ucode/files/extra/uci_dhcp_host.uc",
+      "git_blob": "0d55724f9778b3e7b243959054329cd84e6b902b",
+      "git_mode": "100644",
+      "source_sha256": "d0ff8fd6f527686fcac80fdb09632560e94edcf0779c1a378d9cfc1ee5b7c527",
+      "reason": "separate optional collector package outside the selected base and Wi-Fi set"
+    },
+    {
+      "repo": "packages",
+      "package_owner": "prometheus-node-exporter-ucode-watchdog",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/prometheus-node-exporter-ucode/files/extra/watchdog.uc",
+      "git_blob": "0c3e6db4f5f574ded0a6286dcc53183297222c4a",
+      "git_mode": "100644",
+      "source_sha256": "ca089d65ef52d871d9671f4cf225fcd5c43defb584f74721cf72cea7ca150e56",
+      "reason": "separate optional collector package outside the selected base and Wi-Fi set"
+    },
+    {
+      "repo": "packages",
+      "package_owner": "prometheus-node-exporter-ucode-wireguard",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/prometheus-node-exporter-ucode/files/extra/wireguard.uc",
+      "git_blob": "12ae56af9127dd71c2a83ce16095230a99db4416",
+      "git_mode": "100644",
+      "source_sha256": "adf5d92fe3c48a40813fa0ab6aba7e96f96d85f86246a6010947c889a357bcc3",
+      "reason": "separate optional collector package outside the selected base and Wi-Fi set"
+    },
+    {
+      "repo": "packages",
+      "package_owner": "prometheus-node-exporter-ucode",
+      "source_commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "source_path": "utils/prometheus-node-exporter-ucode/files/run.sh",
+      "git_blob": "a7cefeff38d9b26cb7dd6e382a64c4e41ab5359b",
+      "git_mode": "100755",
+      "source_sha256": "5023edbfa1364d04a4d66f81a1bf34d661f57a2b5b5aeb46c0f17c7c601f6c5b",
+      "reason": "installed shell wrapper, not selected as ucode"
+    }
+  ]
+}
