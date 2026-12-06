@@ -19,6 +19,7 @@ on:
           - prometheus-collectors
           - packages-wave-batch-one
           - packages-wave-batch-two
+          - prometheus-dec06
           - luci-dec06
           - base-dec06
   pull_request:
@@ -37,6 +38,7 @@ on:
       - 'docs/openwrt-base-dec06-source-manifest.json'
       - 'docs/openwrt-luci-dec06-source-manifest.json'
       - 'docs/openwrt-packages-wave-batch-two-manifest.json'
+      - 'docs/openwrt-prometheus-dec06-source-manifest.json'
       - 'docs/r3-release-lock.json'
       - 'docs/r25-package-lock.json'
       - 'tools/base_openwrt_linux.py'
@@ -102,6 +104,7 @@ jobs:
             base-dec06) manifest=docs/openwrt-base-dec06-source-manifest.json ;;
             luci-dec06) manifest=docs/openwrt-luci-dec06-source-manifest.json ;;
             packages-wave-batch-two) manifest=docs/openwrt-packages-wave-batch-two-manifest.json ;;
+            prometheus-dec06) manifest=docs/openwrt-prometheus-dec06-source-manifest.json ;;
             *) exit 2 ;;
           esac
           python3 -B -m tools.base_openwrt_linux \
