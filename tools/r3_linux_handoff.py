@@ -23,6 +23,10 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 HEX40 = re.compile(r"[0-9a-f]{40}\Z")
 HEX64 = re.compile(r"[0-9a-f]{64}\Z")
+CODEQL_LINUX_ARCHIVES = {
+    "2.27.4": "393bf92b66596141ec93baf9b483f4a350f3749916c922fed0dd63c67706047d",
+    "2.27.6": "6c79af6d18c48f23a05fc11810f35061a70134b9e143dd40d8e563703af1525a",
+}
 EXPECTED_QUERIES = {
     "m4/DirectRpcShellWord.ql": "ucode/m4/direct-rpc-shell-word",
     "diagnostics/ExtractionErrors.ql": "ucode/diagnostics/extraction-errors",
@@ -33,6 +37,11 @@ EXPECTED_QUERIES = {
 def need(ok: bool, message: str) -> None:
     if not ok:
         raise RuntimeError(message)
+
+
+def verify_cli_version(output: str, expected: str) -> None:
+    version_line = f"CodeQL command-line toolchain release {expected}."
+    need(version_line in output.splitlines(), "CodeQL version mismatch")
 
 
 def digest(path: Path) -> str:
@@ -68,7 +77,13 @@ def pinned(lock: dict) -> None:
     repo = "https://github.com/lucas-albers-lz4/codeql-ucode"
     need(release.get("repository") == repo, "unexpected producer repository")
     need(release.get("asset_url") == f"{repo}/releases/download/{release['tag']}/codeql-ucode-linux-x64.tar.gz", "unreviewed release URL")
-    need(cli.get("version") == "2.27.4" and cli.get("url") == "https://github.com/github/codeql-cli-binaries/releases/download/v2.27.4/codeql-linux64.zip", "unreviewed CodeQL URL/version")
+    version = cli.get("version")
+    need(isinstance(version, str) and version in CODEQL_LINUX_ARCHIVES,
+         "unreviewed CodeQL URL/version")
+    cli_repo = "https://github.com/github/codeql-cli-binaries"
+    need(cli.get("url") == f"{cli_repo}/releases/download/v{version}/codeql-linux64.zip",
+         "unreviewed CodeQL URL/version")
+    need(cli["sha256"] == CODEQL_LINUX_ARCHIVES[version], "unreviewed CodeQL archive SHA")
     need(release.get("artifact_kind") == "versioned-release", "bundle must declare versioned release kind")
     need(type(release.get("expected_prerelease")) is bool,
          "missing/invalid expected prerelease status")
@@ -244,7 +259,7 @@ def bootstrap_verified_release(run: Run, lock: dict, *, release_env: dict | None
     safe_unzip(cli_zip, cli_root)
     codeql = cli_root / "codeql/codeql"
     version = run.call("codeql-version", [codeql, "version"])
-    need(re.search(r"(?m)^CodeQL command-line toolchain release 2\.27\.4\.$", version) is not None, "CodeQL version mismatch")
+    verify_cli_version(version, cli["version"])
     need(digest(codeql) == release["codeql_binary_sha256"], "CodeQL executable digest mismatch")
     run.env["PATH"] = str(codeql.parent) + os.pathsep + run.env.get("PATH", "")
     for part in ("lib", "src"):
