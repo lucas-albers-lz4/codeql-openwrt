@@ -20,7 +20,7 @@ import zlib
 
 
 HERE = Path(__file__).resolve().parent
-PROFILE_ORACLES = {"baseline": "oracle.json", "librespeed": "oracle-librespeed.json"}
+PROFILE_ORACLES = {"baseline": "oracle.json", "librespeed": "oracle-librespeed.json", "pbr": "oracle-pbr.json"}
 ORACLE_PATH = HERE / PROFILE_ORACLES[os.environ.get("PACKAGES_IPK_PROFILE", "baseline")]
 ORACLE = json.loads(ORACLE_PATH.read_text())
 PINS = {name: value["commit"] for name, value in ORACLE["sources"].items()}
@@ -36,6 +36,7 @@ CONFIG_KEEP_PREFIXES = (
     "CONFIG_PACKAGE_uvol",
     "CONFIG_PACKAGE_autopart",
     "CONFIG_PACKAGE_librespeed-common",
+    "CONFIG_PACKAGE_pbr",
     "CONFIG_PACKAGE_ucode",
     "CONFIG_PACKAGE_blockd",
     "CONFIG_PACKAGE_curl",

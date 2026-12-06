@@ -1,0 +1,226 @@
+{
+  "schema": "packages-feed-ipk-v07-oracle-v1",
+  "scope": "Pinned PBR package archive and exact installed ucode members",
+  "sources": {
+    "openwrt": {
+      "commit": "4e9642517b48bae612ff10fb72fb9199e559500e",
+      "tree": "328d4df01c038d365176b72753b778e10c3ff413"
+    },
+    "packages": {
+      "commit": "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
+      "tree": "d9c0c5c93350b430bad2d6444fe44285bf70e62e"
+    }
+  },
+  "build_config": {
+    "required": {
+      "CONFIG_TARGET_x86": "y",
+      "CONFIG_TARGET_x86_64": "y",
+      "CONFIG_PACKAGE_pbr": "m"
+    },
+    "disabled": [
+      "CONFIG_USE_APK"
+    ]
+  },
+  "packages": {
+    "pbr": {
+      "recipe": "net/pbr/Makefile",
+      "recipe_sha256": "eba9a6145c9015d590de5d358b45ddf78aabcf07945d3d806a6c4fcd1cc5fa73",
+      "architecture": "all",
+      "version": "1.2.4-r2",
+      "empty_build_hooks": [
+        "Configure",
+        "Compile"
+      ],
+      "prepare_behavior": "default prepare with no PKG_SOURCE assignment",
+      "declared_runtime_dependencies": [
+        "ip-full",
+        "jshn",
+        "resolveip",
+        "ucode",
+        "ucode-mod-fs",
+        "ucode-mod-uci",
+        "ucode-mod-ubus",
+        "!BUSYBOX_DEFAULT_GREP:grep",
+        "!BUSYBOX_DEFAULT_SED:sed",
+        "kmod-nft-core",
+        "kmod-nft-nat",
+        "nftables-json"
+      ],
+      "ucode_members": [
+        {
+          "source_path": "net/pbr/files/lib/pbr/pbr.uc",
+          "git_blob": "188fb902c78a1f4c1668f9f7e7786f89730b48e1",
+          "source_sha256": "a568639f3bc25ab6d8f9412123741ec19ad237f8dda7aca51f7f53d3779835ae",
+          "source_mode": "100644",
+          "member_path": "lib/pbr/pbr.uc",
+          "expected_sha256": "a568639f3bc25ab6d8f9412123741ec19ad237f8dda7aca51f7f53d3779835ae",
+          "member_mode": "0644",
+          "transform": null,
+          "recipe_source_operand": "./files/lib/pbr/pbr.uc",
+          "install_destination_kind": "file",
+          "stage_mode": "0644"
+        },
+        {
+          "source_path": "net/pbr/files/lib/pbr/pkg.uc",
+          "git_blob": "bfd862a87d9ac6d094be5faf68bc45035aa5d0a1",
+          "source_sha256": "09231ce3a231d044ef360eaa4a98e772f6521d3eedf97025d6ac8173fc5affc1",
+          "source_mode": "100644",
+          "member_path": "lib/pbr/pkg.uc",
+          "expected_sha256": "4e9bea6aa2b07548b1e78c6d1617450c30b8f412f5272de49161489533a06163",
+          "member_mode": "0644",
+          "transform": {
+            "kind": "replace-once",
+            "before": "\tversion: 'dev-test',",
+            "after": "\tversion: '1.2.4-r2',"
+          },
+          "recipe_source_operand": "./files/lib/pbr/pkg.uc",
+          "install_destination_kind": "file",
+          "stage_mode": "0644"
+        },
+        {
+          "source_path": "net/pbr/files/lib/pbr/cli.uc",
+          "git_blob": "49583d4602e1fd61b5922a417f3580458e69d88f",
+          "source_sha256": "660c00d1d8f550d7a0691e9e783ad86f21b5c28a2af835d7bb1069aa36b6eed3",
+          "source_mode": "100644",
+          "member_path": "lib/pbr/cli.uc",
+          "expected_sha256": "660c00d1d8f550d7a0691e9e783ad86f21b5c28a2af835d7bb1069aa36b6eed3",
+          "member_mode": "0644",
+          "transform": null,
+          "recipe_source_operand": "./files/lib/pbr/cli.uc",
+          "install_destination_kind": "file",
+          "stage_mode": "0644"
+        },
+        {
+          "source_path": "net/pbr/files/lib/pbr/sys.uc",
+          "git_blob": "f0a23f35fb62a5adc839b5084bdbcefce60182b1",
+          "source_sha256": "422b4054391877a909b4613cc33c4566b932d37e6edf8e87a0f7944470b8f7f6",
+          "source_mode": "100644",
+          "member_path": "lib/pbr/sys.uc",
+          "expected_sha256": "422b4054391877a909b4613cc33c4566b932d37e6edf8e87a0f7944470b8f7f6",
+          "member_mode": "0644",
+          "transform": null,
+          "recipe_source_operand": "./files/lib/pbr/sys.uc",
+          "install_destination_kind": "file",
+          "stage_mode": "0644"
+        },
+        {
+          "source_path": "net/pbr/files/lib/pbr/validators.uc",
+          "git_blob": "bf182e27d20338290d0786324f0979437df1f36d",
+          "source_sha256": "c607714c1eec6e1f389bf22a9476a47c0beb836dd24602ddcc92aeb6b58ebca0",
+          "source_mode": "100644",
+          "member_path": "lib/pbr/validators.uc",
+          "expected_sha256": "c607714c1eec6e1f389bf22a9476a47c0beb836dd24602ddcc92aeb6b58ebca0",
+          "member_mode": "0644",
+          "transform": null,
+          "recipe_source_operand": "./files/lib/pbr/validators.uc",
+          "install_destination_kind": "file",
+          "stage_mode": "0644"
+        },
+        {
+          "source_path": "net/pbr/files/lib/pbr/output.uc",
+          "git_blob": "d23683498bc8c7c5df0be01926329acec8adf5d1",
+          "source_sha256": "6f02c400e049d4cba5d5f438588fc99ea79d62dd6a091f89dbe945283bd7f845",
+          "source_mode": "100644",
+          "member_path": "lib/pbr/output.uc",
+          "expected_sha256": "6f02c400e049d4cba5d5f438588fc99ea79d62dd6a091f89dbe945283bd7f845",
+          "member_mode": "0644",
+          "transform": null,
+          "recipe_source_operand": "./files/lib/pbr/output.uc",
+          "install_destination_kind": "file",
+          "stage_mode": "0644"
+        },
+        {
+          "source_path": "net/pbr/files/lib/pbr/config.uc",
+          "git_blob": "0bd7d3fc47c110ba2153ec888ac6695df84825be",
+          "source_sha256": "adf1d8dc85dbdac2c451995fd63f2dffa89ace056046267f182ffbbdabf24ee3",
+          "source_mode": "100644",
+          "member_path": "lib/pbr/config.uc",
+          "expected_sha256": "adf1d8dc85dbdac2c451995fd63f2dffa89ace056046267f182ffbbdabf24ee3",
+          "member_mode": "0644",
+          "transform": null,
+          "recipe_source_operand": "./files/lib/pbr/config.uc",
+          "install_destination_kind": "file",
+          "stage_mode": "0644"
+        },
+        {
+          "source_path": "net/pbr/files/lib/pbr/platform.uc",
+          "git_blob": "85569515c537a393c7af6ae558ae2070c648afd4",
+          "source_sha256": "ea1d006f7c288e133ce713bc62c7aba72f80d793078b5d6a344379c2f3c3c0e6",
+          "source_mode": "100644",
+          "member_path": "lib/pbr/platform.uc",
+          "expected_sha256": "ea1d006f7c288e133ce713bc62c7aba72f80d793078b5d6a344379c2f3c3c0e6",
+          "member_mode": "0644",
+          "transform": null,
+          "recipe_source_operand": "./files/lib/pbr/platform.uc",
+          "install_destination_kind": "file",
+          "stage_mode": "0644"
+        },
+        {
+          "source_path": "net/pbr/files/lib/pbr/network.uc",
+          "git_blob": "2cf7df029ef9eeaad39e58835cc5cc5fd69f06be",
+          "source_sha256": "19dc7bc9e32266567d2c56863f953014274fefb0b4807029820aeeac01ad6bf3",
+          "source_mode": "100644",
+          "member_path": "lib/pbr/network.uc",
+          "expected_sha256": "19dc7bc9e32266567d2c56863f953014274fefb0b4807029820aeeac01ad6bf3",
+          "member_mode": "0644",
+          "transform": null,
+          "recipe_source_operand": "./files/lib/pbr/network.uc",
+          "install_destination_kind": "file",
+          "stage_mode": "0644"
+        },
+        {
+          "source_path": "net/pbr/files/lib/pbr/nft.uc",
+          "git_blob": "375081681f6b3f6f8222f0ef6f51774b44af583c",
+          "source_sha256": "7444a791c41b0e4b699e961375e96b597e0e4151bd96d5520a684341bf2f0a54",
+          "source_mode": "100644",
+          "member_path": "lib/pbr/nft.uc",
+          "expected_sha256": "7444a791c41b0e4b699e961375e96b597e0e4151bd96d5520a684341bf2f0a54",
+          "member_mode": "0644",
+          "transform": null,
+          "recipe_source_operand": "./files/lib/pbr/nft.uc",
+          "install_destination_kind": "file",
+          "stage_mode": "0644"
+        },
+        {
+          "source_path": "net/pbr/files/usr/share/pbr/pbr.user.aws.uc",
+          "git_blob": "8fe6b9716f6f7c56bcb959c61abba79fb47f29f7",
+          "source_sha256": "3c2a86ef077cbcc3d73ec19e2b2fd114a57709937eb5f87fccd3aec3939efa31",
+          "source_mode": "100644",
+          "member_path": "usr/share/pbr/pbr.user.aws.uc",
+          "expected_sha256": "3c2a86ef077cbcc3d73ec19e2b2fd114a57709937eb5f87fccd3aec3939efa31",
+          "member_mode": "0644",
+          "transform": null,
+          "recipe_source_operand": "./files/usr/share/pbr/pbr.user.aws.uc",
+          "install_destination_kind": "file",
+          "stage_mode": "0644"
+        },
+        {
+          "source_path": "net/pbr/files/usr/share/pbr/pbr.user.netflix.uc",
+          "git_blob": "f8075eb5ee6cc090342e0a93d80e13f7c1aa8433",
+          "source_sha256": "e42aec793e0d66f5d33e66e3b924b95deb76b24c6598f67836a5a73094862070",
+          "source_mode": "100644",
+          "member_path": "usr/share/pbr/pbr.user.netflix.uc",
+          "expected_sha256": "e42aec793e0d66f5d33e66e3b924b95deb76b24c6598f67836a5a73094862070",
+          "member_mode": "0644",
+          "transform": null,
+          "recipe_source_operand": "./files/usr/share/pbr/pbr.user.netflix.uc",
+          "install_destination_kind": "file",
+          "stage_mode": "0644"
+        }
+      ],
+      "negative_controls": [],
+      "non_ucode_controls": [
+        {
+          "source_path": "net/pbr/files/usr/share/pbr/pbr.user.dnsprefetch",
+          "git_blob": "5cb12ea5d23953ee89000efbe86c8094ecd815ce",
+          "source_mode": "100644",
+          "member_path": "usr/share/pbr/pbr.user.dnsprefetch",
+          "member_mode": "0644",
+          "source_sha256": "dd4d469eb57042fa0b0e1b9465f3eb0920f944cc5c3f97b92eae6f605fc85368",
+          "expected_sha256": "dd4d469eb57042fa0b0e1b9465f3eb0920f944cc5c3f97b92eae6f605fc85368",
+          "transform": null
+        }
+      ]
+    }
+  }
+}
