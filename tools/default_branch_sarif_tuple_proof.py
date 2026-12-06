@@ -197,7 +197,8 @@ def verify(sarif_raw: bytes, reference_raw: bytes, manifest_raw: bytes,
     need(digest(oracle_raw) == ORACLE_SHA256,
          'source-first oracle bytes differ from frozen ledger oracle')
     lock_raw = replay._read_regular(Path(__file__).resolve().parents[1] /
-                                    'docs/r3-release-lock.json', MAX_JSON, 'release lock')
+                                    'tools/fixtures/default-branch-tuple-proof/rc1-release-lock.json',
+                                    MAX_JSON, 'release lock')
     need(digest(lock_raw) == LOCK_SHA256,
          'release lock bytes differ from reviewed pin')
     lock = _object(lock_raw, 'release lock')
