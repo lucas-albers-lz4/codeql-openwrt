@@ -20,7 +20,8 @@ The configuration fixture compiled pinned headers and footers for Bootstrap,
 Footstrap, and Material. Missing and malformed configured headers had no
 target without a fallback. The ordered fallback selected the first compiling
 eligible theme. The Lua control verified the call at the stubbed bridge
-boundary. These observations are scoped to the tested configurations.
+boundary. These observations are scoped to the tested configurations. The per-file receipt
+links those controls to the exact header, footer, and guarded Lua call sites.
 
 The [per-file receipt](pinned-luci-markup-checks.json) records the exact
 25 paths and source hashes, include call locations and outcomes, and
