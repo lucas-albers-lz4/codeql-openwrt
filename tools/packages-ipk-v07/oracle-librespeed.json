@@ -16,7 +16,9 @@
       "CONFIG_TARGET_x86": "y",
       "CONFIG_TARGET_x86_64": "y",
       "CONFIG_PACKAGE_librespeed-common": "m",
-      "CONFIG_PACKAGE_librespeed-cli": "m"
+      "CONFIG_PACKAGE_librespeed-cli": "m",
+      "CONFIG_PACKAGE_rpcd": "m",
+      "CONFIG_PACKAGE_rpcd-mod-ucode": "m"
     },
     "disabled": [
       "CONFIG_USE_APK"
