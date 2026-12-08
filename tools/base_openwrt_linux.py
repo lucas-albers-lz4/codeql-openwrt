@@ -94,6 +94,12 @@ PROFILES = {
         "59a64516b2d899e4c199c7fb915f1d9f9f1983db", "50eefd8ce4760914baf69d316cc030990b963c92",
         "a62970de66125f4696f6be4c988ce6e03b66e24ed1d68b41b64c69c39d578294",
         "openwrt-packages-source-manifest-v1", 70, 4),
+    "luci-dec07": SourceProfile(
+        "luci", "https://github.com/openwrt/luci.git",
+        "20ec61d6bb3d980e03b498a9546a682ee8e8e280",
+        "34a21921435c66d4297d3d2dfeddd6cb18f05105",
+        "0d77f7cbbb98b06b42acc1360c52768e5dc10d2a4133d22bef223f5acf22d62f",
+        "openwrt-packages-source-manifest-v1", 77, 8),
     "packages-wave-batch-two": SourceProfile(
         "packages", "https://github.com/openwrt/packages.git",
         "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
