@@ -100,6 +100,12 @@ PROFILES = {
         "34a21921435c66d4297d3d2dfeddd6cb18f05105",
         "0d77f7cbbb98b06b42acc1360c52768e5dc10d2a4133d22bef223f5acf22d62f",
         "openwrt-packages-source-manifest-v1", 77, 8),
+    "uvol-25-12": SourceProfile(
+        "packages", "https://github.com/openwrt/packages.git",
+        "40d6f1daaf7f79ddf48f049cdcfc20c4b3e501a5",
+        "39466c726f8a63e7d26cd18188f98c8e619fd5e5",
+        "f803594f7b04f46a5b48e50c8125818f2b40dc8dc11ce627e00b9155509c9722",
+        "openwrt-packages-source-manifest-v1", 5, 3),
     "packages-wave-batch-two": SourceProfile(
         "packages", "https://github.com/openwrt/packages.git",
         "3bb823c6154eb44c1ab5bd7c772d1ab3b7ea1a32",
