@@ -100,6 +100,12 @@ PROFILES = {
         "34a21921435c66d4297d3d2dfeddd6cb18f05105",
         "0d77f7cbbb98b06b42acc1360c52768e5dc10d2a4133d22bef223f5acf22d62f",
         "openwrt-packages-source-manifest-v1", 77, 8),
+    "luci-themes-25-12": SourceProfile(
+        "luci", "https://github.com/openwrt/luci.git",
+        "397a3fe3ec07ed6a9c7860fbd3acaffd7682ef33",
+        "b18194acdf7c4a99ae341f9e13b1128f77021165",
+        "51cc5f57357847d4189e81b609298aebf62c4f51e672f9089ecb5000c7b47dcb",
+        "openwrt-packages-source-manifest-v1", 4, 0),
     "uvol-25-12": SourceProfile(
         "packages", "https://github.com/openwrt/packages.git",
         "40d6f1daaf7f79ddf48f049cdcfc20c4b3e501a5",

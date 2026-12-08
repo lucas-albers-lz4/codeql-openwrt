@@ -1,0 +1,69 @@
+{
+  "schema": "openwrt-packages-source-manifest-v1",
+  "source": {
+    "commit": "397a3fe3ec07ed6a9c7860fbd3acaffd7682ef33",
+    "tree": "b18194acdf7c4a99ae341f9e13b1128f77021165"
+  },
+  "configuration_assumptions": [
+    "Stage tracked ucode from both OpenWrt themes on the paired 25.12 LuCI feed. Package build substitution is outside the source projection."
+  ],
+  "selected": [
+    {
+      "repo": "luci",
+      "source_commit": "397a3fe3ec07ed6a9c7860fbd3acaffd7682ef33",
+      "source_path": "themes/luci-theme-openwrt/ucode/template/themes/openwrt.org/footer.ut",
+      "git_blob": "12249ed75e50cc93c6581146bcce001086ae7ca1",
+      "git_mode": "100644",
+      "source_sha256": "26a157017e3d7afe52486760b737e590e98ac3faf52659a4b413d68e1c4c37a7",
+      "package_owner": "luci-theme-openwrt",
+      "proposed_installed_path": "usr/share/ucode/luci/template/themes/openwrt.org/footer.ut",
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      }
+    },
+    {
+      "repo": "luci",
+      "source_commit": "397a3fe3ec07ed6a9c7860fbd3acaffd7682ef33",
+      "source_path": "themes/luci-theme-openwrt/ucode/template/themes/openwrt.org/header.ut",
+      "git_blob": "8cc6cc02553d4879e0f966b3f33350f2d35700de",
+      "git_mode": "100644",
+      "source_sha256": "e637d00a1ad5efc15d2f54a0e296775edf1175a4c49f73521b2dd86cb05f8844",
+      "package_owner": "luci-theme-openwrt",
+      "proposed_installed_path": "usr/share/ucode/luci/template/themes/openwrt.org/header.ut",
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      }
+    },
+    {
+      "repo": "luci",
+      "source_commit": "397a3fe3ec07ed6a9c7860fbd3acaffd7682ef33",
+      "source_path": "themes/luci-theme-openwrt-2020/ucode/template/themes/openwrt2020/footer.ut",
+      "git_blob": "6d165f15021f82b649e667ce27f84316b038767f",
+      "git_mode": "100644",
+      "source_sha256": "9a9bcb8168db705f5d1816943b58cbfdacb2bae2dbb46fe2bf66bffad5429316",
+      "package_owner": "luci-theme-openwrt-2020",
+      "proposed_installed_path": "usr/share/ucode/luci/template/themes/openwrt2020/footer.ut",
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      }
+    },
+    {
+      "repo": "luci",
+      "source_commit": "397a3fe3ec07ed6a9c7860fbd3acaffd7682ef33",
+      "source_path": "themes/luci-theme-openwrt-2020/ucode/template/themes/openwrt2020/header.ut",
+      "git_blob": "17734e487e6b3527d55794ff05d9161f71e72d7c",
+      "git_mode": "100644",
+      "source_sha256": "61c541f0bcac66a60d132975f78d7368a683753e72e2b430607d2e804f938a5e",
+      "package_owner": "luci-theme-openwrt-2020",
+      "proposed_installed_path": "usr/share/ucode/luci/template/themes/openwrt2020/header.ut",
+      "expected_route": {
+        "classification": "markup",
+        "reason": "ut_markup_extension"
+      }
+    }
+  ],
+  "excluded": []
+}
