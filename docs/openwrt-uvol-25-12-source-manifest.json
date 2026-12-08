@@ -1,0 +1,111 @@
+{
+  "schema": "openwrt-packages-source-manifest-v1",
+  "source": {
+    "commit": "40d6f1daaf7f79ddf48f049cdcfc20c4b3e501a5",
+    "tree": "39466c726f8a63e7d26cd18188f98c8e619fd5e5"
+  },
+  "configuration_assumptions": [
+    "Select the uvol package on the paired OpenWrt 25.12 feeds. Stage reviewed tracked source bytes."
+  ],
+  "selected": [
+    {
+      "repo": "packages",
+      "source_commit": "40d6f1daaf7f79ddf48f049cdcfc20c4b3e501a5",
+      "source_path": "utils/uvol/files/blockdev_common.uc",
+      "git_blob": "f76508657feacc021f95d516d2bc134493f638f6",
+      "git_mode": "100644",
+      "source_sha256": "a2f9a68f7ba15355534abde0e7f6e5fb0c3b87e6abede9a1fca8a71da030da2e",
+      "package_owner": "uvol",
+      "proposed_installed_path": "usr/lib/uvol/blockdev_common.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "packages",
+      "source_commit": "40d6f1daaf7f79ddf48f049cdcfc20c4b3e501a5",
+      "source_path": "utils/uvol/files/uci.uc",
+      "git_blob": "be3bae13639b5632d62d9d4dc3e2ca0353c37fb7",
+      "git_mode": "100644",
+      "source_sha256": "10553087392f0785e070c27e5fad5c477b087dcd362ea4b22876412125c749e1",
+      "package_owner": "uvol",
+      "proposed_installed_path": "usr/lib/uvol/uci.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "packages",
+      "source_commit": "40d6f1daaf7f79ddf48f049cdcfc20c4b3e501a5",
+      "source_path": "utils/uvol/files/lvm.uc",
+      "git_blob": "c93a50e8e60ad046c9fec91c3b1f19c60a9e7bdb",
+      "git_mode": "100644",
+      "source_sha256": "13508790b0f326b68a9f19749a84799aa281dce95375ece12f2d1f6ea58d275f",
+      "package_owner": "uvol",
+      "proposed_installed_path": "usr/lib/uvol/backends/lvm.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "packages",
+      "source_commit": "40d6f1daaf7f79ddf48f049cdcfc20c4b3e501a5",
+      "source_path": "utils/uvol/files/ubi.uc",
+      "git_blob": "8b46112c75383c332f2578e64ef2055432c19483",
+      "git_mode": "100644",
+      "source_sha256": "5cba856ce13aad3c140b3169fa89a4affe8b2a2bcae38931f32dfb8edeb27f14",
+      "package_owner": "uvol",
+      "proposed_installed_path": "usr/lib/uvol/backends/ubi.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "packages",
+      "source_commit": "40d6f1daaf7f79ddf48f049cdcfc20c4b3e501a5",
+      "source_path": "utils/uvol/files/uvol",
+      "git_blob": "2e2ea2928bec244bb42dce8332af52e06f70d932",
+      "git_mode": "100644",
+      "source_sha256": "97dda9ef432ae84e4f8efb5d3903fad484fcf69ab043b77dd97ae059bb775498",
+      "package_owner": "uvol",
+      "proposed_installed_path": "usr/sbin/uvol",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "repo": "packages",
+      "source_commit": "40d6f1daaf7f79ddf48f049cdcfc20c4b3e501a5",
+      "source_path": "utils/uvol/files/uvol.init",
+      "git_blob": "d75187368a7155fb7e723ff8ecd5ba4d3699eadf",
+      "git_mode": "100644",
+      "source_sha256": "00bb0e04c6884572955cd2fb5c736135f2f37fc4f4a563189589f91daa9b0eed",
+      "reason": "uvol shell entry point"
+    },
+    {
+      "repo": "packages",
+      "source_commit": "40d6f1daaf7f79ddf48f049cdcfc20c4b3e501a5",
+      "source_path": "utils/uvol/files/uvol.defaults",
+      "git_blob": "927f8c115b78e7814762f04ba2c889743a83bfb8",
+      "git_mode": "100644",
+      "source_sha256": "0246fc54500df90fca7cd8cf4a31a4235a06786646d69b6df7e01bc4e0425b47",
+      "reason": "uvol shell entry point"
+    },
+    {
+      "repo": "packages",
+      "source_commit": "40d6f1daaf7f79ddf48f049cdcfc20c4b3e501a5",
+      "source_path": "utils/uvol/files/autopart.defaults",
+      "git_blob": "10119ce26513e46b9a004fd7e860c04ebeb7e9c3",
+      "git_mode": "100644",
+      "source_sha256": "7eedf7b665f9036c6af254dc9541557ce6312445c69ab8f471d263eac69a4f8c",
+      "reason": "separate autopart package; shell entry point"
+    }
+  ]
+}
