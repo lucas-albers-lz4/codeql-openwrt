@@ -1,0 +1,102 @@
+{
+  "schema": "openwrt-packages-source-manifest-v1",
+  "source": {
+    "commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+    "tree": "3a310d4ffeaafad808c3cadbd27583454e1feaf4"
+  },
+  "selected": [
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/config/netifd/files/lib/netifd/main.uc",
+      "git_blob": "69677bb159acaae8479e1aac0f19cbf7e472458e",
+      "git_mode": "100644",
+      "source_sha256": "f1a16867ac640108182e6fe2b5a02b18e66d302c55e2b9cd21ffefff3ee0cbf2",
+      "package_owner": "netifd",
+      "proposed_installed_path": "lib/netifd/main.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/config/netifd/files/lib/netifd/utils.uc",
+      "git_blob": "84db69d2fae2dd1bbf64019315b18a43fe76912e",
+      "git_mode": "100644",
+      "source_sha256": "9601c500d498103eb3b22010fd6fba0885840f10f32d8c8db7f05911e4aedeb9",
+      "package_owner": "netifd",
+      "proposed_installed_path": "lib/netifd/utils.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/config/netifd/files/usr/libexec/network/packet-steering.uc",
+      "git_blob": "34df46d18ef5d894c75da599e8ac958c59b225c7",
+      "git_mode": "100755",
+      "source_sha256": "f3621cb1b931cdff9f5359f9de043370f4c0014771a893a0f9324a4633026e60",
+      "package_owner": "netifd",
+      "proposed_installed_path": "usr/libexec/network/packet-steering.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      }
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/services/hostapd/files/hostapd.uc",
+      "git_blob": "7f8c55da70c296adf6b6a5fe4683def4904b605c",
+      "git_mode": "100644",
+      "source_sha256": "05f8881eb9f3d4458a7d5143f26396822fc43e8b560f1ee456de0480fa0694aa",
+      "package_owner": "wpad-basic",
+      "proposed_installed_path": "usr/share/hostap/hostapd.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/services/hostapd/files/wpa_supplicant.uc",
+      "git_blob": "c7da3bc1c4f30a1ca61b84e891112fc5db5a7630",
+      "git_mode": "100644",
+      "source_sha256": "d6726b52e3825489ce267e3aaea2fa0c3aa23daad5b6affcc7384e68d6bf0b66",
+      "package_owner": "wpad-basic",
+      "proposed_installed_path": "usr/share/hostap/wpa_supplicant.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/config/netifd/files/etc/init.d/network",
+      "git_blob": "b8b2a219b1848206cf11b0243170d25f031b9369",
+      "git_mode": "100755",
+      "source_sha256": "1c27ae29b6702f51e96d1aacd5181f0041e3672635ed9026fae179afa4e94b6e",
+      "reason": "shell init script outside the ucode source stage"
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/services/hostapd/files/wpad.init",
+      "git_blob": "65d46df982a50cc9bd8714252bdda25da10553f4",
+      "git_mode": "100644",
+      "source_sha256": "b6679419287fa73cfbf808a5330ee329a246af17efbb5d9ab31a1647743d3855",
+      "reason": "hostapd-common shell init outside the ucode source stage"
+    }
+  ],
+  "configuration_assumptions": [
+    "Select netifd and wpad-basic on OpenWrt 25.12. Stage the tracked ucode installed by those recipes."
+  ]
+}
