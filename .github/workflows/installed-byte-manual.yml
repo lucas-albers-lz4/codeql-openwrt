@@ -1,39 +1,52 @@
-name: Manual pinned luci-base IPK byte experiment
+name: Verify pinned 25.12 APK bytes with immutable rc.2
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
-      - '.github/workflows/installed-byte-manual.yml'
-      - 'tools/installed-byte/**'
 permissions:
   contents: read
 jobs:
-  contract:
+  verify:
+    if: github.ref == 'refs/heads/evidence/apk-25-12-rc2'
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - name: Check comparator and shell contract
-        run: |
-          python3 -B -m unittest discover -s tools/installed-byte -p 'test_*.py' -v
-          bash -n tools/installed-byte/run.sh
-  experiment:
-    if: github.event_name == 'workflow_dispatch'
-    needs: contract
-    runs-on: ubuntu-24.04
-    timeout-minutes: 360
-    steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - name: Install OpenWrt host prerequisites
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y build-essential clang flex bison g++ gawk gcc-multilib g++-multilib gettext git libncurses-dev libssl-dev python3 python3-setuptools rsync swig unzip zlib1g-dev file wget time
-      - name: Build and compare pinned bytes
-        run: tools/installed-byte/run.sh "$RUNNER_TEMP/luci-ipk-byte"
-      - name: Retain logs and small receipt, including failures
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          name: luci-ipk-byte-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/luci-ipk-byte/output/
+          persist-credentials: false
+      - name: Build the OpenWrt-pinned APK reader
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq meson ninja-build libssl-dev libzstd-dev zlib1g-dev zstd
+          src="$RUNNER_TEMP/apk-tools"
+          git init -q "$src"
+          git -C "$src" fetch --depth=1 https://github.com/alpinelinux/apk-tools.git b5a31c0d865342ad80be10d68f1bb3d3ad9b0866
+          git -C "$src" checkout --detach FETCH_HEAD
+          test "$(git -C "$src" rev-parse HEAD)" = b5a31c0d865342ad80be10d68f1bb3d3ad9b0866
+          meson setup "$RUNNER_TEMP/apk-build" "$src" -Durl_backend=wget -Ddocs=disabled -Dhelp=disabled -Dlua=disabled -Dpython=disabled -Dtests=disabled
+          ninja -C "$RUNNER_TEMP/apk-build" -j 2
+      - name: Verify archives and stage selected members
+        run: |
+          python3 -B tools/apk-25-12-evidence/stage.py tools/apk-25-12-evidence/oracle.json \
+            "$RUNNER_TEMP/apk-build/src/apk" "$RUNNER_TEMP/apk-evidence"
+      - name: Run the released producer and check its receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/apk-evidence"
+          PYTHONPATH="$PWD" python3 -B tools/apk-25-12-evidence/handoff.py \
+            "$root" "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" > "$root/result.json"
+      - name: Retain the handoff evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: apk-25-12-handoff-${{ github.run_id }}-${{ github.run_attempt }}
           if-no-files-found: warn
-          retention-days: 14
+          path: |
+            ${{ runner.temp }}/apk-evidence/result.json
+            ${{ runner.temp }}/apk-evidence/*/stage-oracle.json
+            ${{ runner.temp }}/apk-evidence/handoff/commands.json
+            ${{ runner.temp }}/apk-evidence/handoff/commands/*.stderr
+            ${{ runner.temp }}/apk-evidence/handoff/*/receipt.json
+            ${{ runner.temp }}/apk-evidence/handoff/*/output/*.json
+            ${{ runner.temp }}/apk-evidence/handoff/*/output/*.sarif

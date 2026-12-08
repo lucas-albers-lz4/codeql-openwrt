@@ -1,0 +1,93 @@
+{
+  "owut": {
+    "archives": [
+      {
+        "url": "https://downloads.openwrt.org/releases/25.12-SNAPSHOT/packages/x86_64/packages/owut-2026.11.26~66b7fee4-r1.apk",
+        "sha256": "2906ad930a2a103aece7040e5f32e985f21708b6afbc4df4eb52d9bef5c9201d"
+      }
+    ],
+    "files": [
+      {
+        "path": "usr/bin/owut",
+        "sha256": "37b87d35b8db8a8d727e6e1efe6fd0babd138387a52fea7026b91744b02c1659",
+        "reason": "ucode_shebang",
+        "archive": 0
+      },
+      {
+        "path": "usr/share/ucode/utils/argparse.uc",
+        "sha256": "f5137b48c97d1b43dcc6f1c77bd3d42ec83a070dfacb35ce8b34f257701297ab",
+        "reason": "ucode_extension",
+        "archive": 0
+      }
+    ],
+    "excluded": [
+      {
+        "path": "etc/owut.d/pre-install.sh",
+        "sha256": "231fcaf2b0d4151d57db160199337afc220b63fab54376e5053d0149a470f8e8",
+        "archive": 0
+      },
+      {
+        "path": "etc/uci-defaults/51-attendedsysupgrade-owut",
+        "sha256": "5b9f80e24aca75e9908d94dfafe39ceca5d79f532901839b22d481e58cd55ef6",
+        "archive": 0
+      }
+    ],
+    "control": {
+      "url": "https://sources.openwrt.org/owut-2026.11.26~66b7fee4.tar.zst",
+      "sha256": "8e2f904d5a9b79466c2fbb95371ba60fe3897ceeb4878851b184e804618a50e6",
+      "member": "owut-2026.11.26~66b7fee4/files/owut",
+      "path": "usr/bin/owut",
+      "member_sha256": "ba46526ce539701c9cdfd790b62685386ec7cd6fd407a0822e33d79e61d1c63f"
+    }
+  },
+  "ufp": {
+    "archives": [
+      {
+        "url": "https://downloads.openwrt.org/releases/25.12-SNAPSHOT/packages/x86_64/packages/ufp-2025.09.23~7d9f3bee-r1.apk",
+        "sha256": "61aa31093ce3b73e63741ad392fb82f01dfc354090683899aa16b2476eac805a"
+      },
+      {
+        "url": "https://downloads.openwrt.org/releases/25.12-SNAPSHOT/packages/x86_64/packages/ufp-neigh-2025.09.23~7d9f3bee-r1.apk",
+        "sha256": "38b1aeb0ed318fce0575ba1afca8a9cdaed4255ad13e77b202c2f7ffd77240b9"
+      }
+    ],
+    "files": [
+      {
+        "path": "usr/share/ufp/plugin_dhcp.uc",
+        "sha256": "2e920d15dd3249f5e7accc0588641c5ce87aa99e146ee781849a08be1e68b179",
+        "reason": "ucode_extension",
+        "archive": 0
+      },
+      {
+        "path": "usr/share/ufp/plugin_mdns.uc",
+        "sha256": "04e3b00f61fce868c0ca6c7f5d5e1dec555b524c5607ead54f71633077ad0de8",
+        "reason": "ucode_extension",
+        "archive": 0
+      },
+      {
+        "path": "usr/share/ufp/plugin_wifi.uc",
+        "sha256": "c3e3b54a5b05ef6c84a8bb0e8a86327c3c662b64f29c9d8a5eecd400982ac464",
+        "reason": "ucode_extension",
+        "archive": 0
+      },
+      {
+        "path": "usr/share/ufp/plugin_neigh.uc",
+        "sha256": "42cd8ff5e3b536c35f2ca71f7bb1443372bc3f9dfae3bfd3f736bf0aad3b3ac2",
+        "reason": "ucode_extension",
+        "archive": 1
+      }
+    ],
+    "excluded": [
+      {
+        "path": "usr/share/ufp/devices.bin",
+        "sha256": "0b77b98eb623dd1ab6b4b48c671ae0565c9bfcdae0717724bf85dd75acc87c14",
+        "archive": 0
+      },
+      {
+        "path": "usr/share/ufp/db/oui.bin",
+        "sha256": "9ec449636744a044b04a4065e49bfe19aec9e915255534a8d25c9ab278a61d11",
+        "archive": 1
+      }
+    ]
+  }
+}
