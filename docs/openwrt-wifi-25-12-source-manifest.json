@@ -1,0 +1,261 @@
+{
+  "schema": "openwrt-packages-source-manifest-v1",
+  "source": {
+    "commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+    "tree": "3a310d4ffeaafad808c3cadbd27583454e1feaf4"
+  },
+  "selected": [
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/config/wifi-scripts/files/lib/netifd/wireless-device.uc",
+      "git_blob": "8e6250e5cdb165b7d4ad99531743e17bedc053c9",
+      "git_mode": "100644",
+      "source_sha256": "d3e106d2fbc288d0af36c95bb97b9eae77630c4972c927c8d67a68a8822fa754",
+      "proposed_installed_path": "lib/netifd/wireless-device.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "package_owner": "wifi-scripts"
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/config/wifi-scripts/files/lib/netifd/wireless.uc",
+      "git_blob": "41f48848e48ece61ee29d7d9bef7df33541e039d",
+      "git_mode": "100644",
+      "source_sha256": "36888bcfbf04c8b35c30e10b3b186bc4295c1c5f3d7403779eedb51a450f557d",
+      "proposed_installed_path": "lib/netifd/wireless.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "package_owner": "wifi-scripts"
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/config/wifi-scripts/files-ucode/lib/netifd/wireless/mac80211.sh",
+      "git_blob": "6b709e4593ba768f88d8c2ae3226565fcd8db3a9",
+      "git_mode": "100755",
+      "source_sha256": "f7d6ae091777a8eb77ba55c2c1f09bf8caff1a4364dc6de4f19a1ecb322801aa",
+      "proposed_installed_path": "lib/netifd/wireless/mac80211.sh",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      },
+      "package_owner": "wifi-scripts"
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/config/wifi-scripts/files/lib/wifi/mac80211.uc",
+      "git_blob": "c6c973040eb8c01f8fb8618337f9d1cf3cce4447",
+      "git_mode": "100644",
+      "source_sha256": "36da7b5286c98b8e82433c3656e2c4f02e12648ba7cb75899ab5546702b2ec1c",
+      "proposed_installed_path": "lib/wifi/mac80211.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      },
+      "package_owner": "wifi-scripts"
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/config/wifi-scripts/files-ucode/usr/bin/iwinfo",
+      "git_blob": "d36268b06e96c9c6a4e08957d65260742facb97a",
+      "git_mode": "100755",
+      "source_sha256": "c279f6cc7000ee1cb7609a0a60f77a63500a85d6be1b1fe32afa333fe176ff1c",
+      "proposed_installed_path": "usr/bin/iwinfo",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      },
+      "package_owner": "wifi-scripts"
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/config/wifi-scripts/files/usr/share/hostap/common.uc",
+      "git_blob": "f801c4940c2b76947d34705e80305463b609768a",
+      "git_mode": "100644",
+      "source_sha256": "8f489d3c4fdde92b6dd027aadffc96880837664f3c2a1b1f6f3aeb9fdd484c0c",
+      "proposed_installed_path": "usr/share/hostap/common.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "package_owner": "wifi-scripts"
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/config/wifi-scripts/files/usr/share/hostap/wdev.uc",
+      "git_blob": "a4f9bf7b8448cca2d04f17b8e4e098c7c9adda54",
+      "git_mode": "100644",
+      "source_sha256": "84e0de1089f253d65272f1c29254ec890b46576565b4a92fd48ecc2f9b5156d2",
+      "proposed_installed_path": "usr/share/hostap/wdev.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      },
+      "package_owner": "wifi-scripts"
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/config/wifi-scripts/files/usr/share/hostap/wifi-detect.uc",
+      "git_blob": "db862d40c2a901a83c08d06ce937905a2248a22e",
+      "git_mode": "100644",
+      "source_sha256": "1b21c13ef3e8df83575303c9b75609f22b3e359e66128abc43ebd369652270ab",
+      "proposed_installed_path": "usr/share/hostap/wifi-detect.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      },
+      "package_owner": "wifi-scripts"
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/config/wifi-scripts/files-ucode/usr/share/ucode/iwinfo.uc",
+      "git_blob": "7fa5291de19c5d26ecf8612d59e2d6e7ad090131",
+      "git_mode": "100644",
+      "source_sha256": "df56c258702cb3bf60d4657031a2abf371df9ced2952da6ad13c04021fd4c3ea",
+      "proposed_installed_path": "usr/share/ucode/iwinfo.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "package_owner": "wifi-scripts"
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/ap.uc",
+      "git_blob": "57cacff14ab80aa3f0059d2afe7251c45ffd8de4",
+      "git_mode": "100644",
+      "source_sha256": "d036c64e14ae75297487ac4e572ee4e2504d5795e0c907267341d7b14931275a",
+      "proposed_installed_path": "usr/share/ucode/wifi/ap.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "package_owner": "wifi-scripts"
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/common.uc",
+      "git_blob": "de939b0c2f1385c2c7c1076f44ada6fdfbcf5b7c",
+      "git_mode": "100644",
+      "source_sha256": "92ecc237251e6dcb32ba0d230b339850adb9848cd7d6e1073e043bc3ae5d790d",
+      "proposed_installed_path": "usr/share/ucode/wifi/common.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "package_owner": "wifi-scripts"
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/hostapd.uc",
+      "git_blob": "4e3a6202d6928199b6335a56a9469bc56740dd8f",
+      "git_mode": "100644",
+      "source_sha256": "f9d09f41a61eb040c56ad56325fda025ce1ed1c05e9970492f9df6b700980df1",
+      "proposed_installed_path": "usr/share/ucode/wifi/hostapd.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "package_owner": "wifi-scripts"
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/iface.uc",
+      "git_blob": "ff72f5b677051b9ba5edefa342b4c3e0ce99285c",
+      "git_mode": "100644",
+      "source_sha256": "be89c76e55e9f838421b99328a9e84ac10b76dac64f4f8950660014123bdfc5f",
+      "proposed_installed_path": "usr/share/ucode/wifi/iface.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "package_owner": "wifi-scripts"
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/netifd.uc",
+      "git_blob": "5a4a9fafb37f25a9070d5cac4139446e1600e4f2",
+      "git_mode": "100644",
+      "source_sha256": "2a5f4c94d186d1be150c4bb8ba308810af41a4930fd1287636de3274595d7af6",
+      "proposed_installed_path": "usr/share/ucode/wifi/netifd.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "package_owner": "wifi-scripts"
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/supplicant.uc",
+      "git_blob": "a8fc00cd03fe11cd2c51da8599682ef89ca0a641",
+      "git_mode": "100644",
+      "source_sha256": "8bdbd9d2688f0ed008ad00e5d19c4baf589020853b615bafd9e9586dcc79e78d",
+      "proposed_installed_path": "usr/share/ucode/wifi/supplicant.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "package_owner": "wifi-scripts"
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/config/wifi-scripts/files/usr/share/ucode/wifi/utils.uc",
+      "git_blob": "147c16205aa8dc64706bbdc17d3ae33edb20faca",
+      "git_mode": "100644",
+      "source_sha256": "bffaaff3e9ad9962206fb15aec190cd0fc2747990392885d346e0f6b3f5d61af",
+      "proposed_installed_path": "usr/share/ucode/wifi/utils.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "package_owner": "wifi-scripts"
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/validate.uc",
+      "git_blob": "e675b7a6ca089364a0a1b333ba0e31b76a24f640",
+      "git_mode": "100644",
+      "source_sha256": "2710fca796071133b30abedb28a8615ad0172af2b66a7c47580dde2f804eb4ee",
+      "proposed_installed_path": "usr/share/ucode/wifi/validate.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "package_owner": "wifi-scripts"
+    }
+  ],
+  "excluded": [
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/config/wifi-scripts/files/lib/netifd/wireless/mac80211.sh",
+      "git_blob": "30d08a301547ffe71794eefc8f3c4884cc1c3a4f",
+      "git_mode": "100755",
+      "source_sha256": "5f87f07cca56b20b0cf08cf02711c1c4fc4ddbbb17de7c8780282625c8d3be07",
+      "reason": "shell entry replaced by conditional ucode overlay"
+    }
+  ],
+  "configuration_assumptions": [
+    "OpenWrt 25.12 wifi-scripts with CONFIG_WIFI_SCRIPTS_UCODE=y and CONFIG_WIFI_SCRIPTS_WPS_BUTTON_DISABLED=n."
+  ]
+}
