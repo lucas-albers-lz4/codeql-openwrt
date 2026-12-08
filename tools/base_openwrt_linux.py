@@ -100,6 +100,18 @@ PROFILES = {
         "34a21921435c66d4297d3d2dfeddd6cb18f05105",
         "0d77f7cbbb98b06b42acc1360c52768e5dc10d2a4133d22bef223f5acf22d62f",
         "openwrt-packages-source-manifest-v1", 77, 8),
+    "network-25-12": SourceProfile(
+        "openwrt", "https://github.com/openwrt/openwrt.git",
+        "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+        "3a310d4ffeaafad808c3cadbd27583454e1feaf4",
+        "302597fcea1090f6999f7847213ef8d87e8c11e2ec8768a8feed2a28e92583da",
+        "openwrt-packages-source-manifest-v1", 5, 2),
+    "exporter-25-12": SourceProfile(
+        "packages", "https://github.com/openwrt/packages.git",
+        "40d6f1daaf7f79ddf48f049cdcfc20c4b3e501a5",
+        "39466c726f8a63e7d26cd18188f98c8e619fd5e5",
+        "d006b8cd1bcc978bf58a52800b33a4d9c0b2b6f1a50be2db80fc58679592535b",
+        "openwrt-packages-source-manifest-v1", 14, 7),
     "wifi-25-12": SourceProfile(
         "openwrt", "https://github.com/openwrt/openwrt.git",
         "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",

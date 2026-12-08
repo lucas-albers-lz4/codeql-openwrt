@@ -25,6 +25,8 @@ on:
           - uvol-25-12
           - luci-themes-25-12
           - wifi-25-12
+          - exporter-25-12
+          - network-25-12
           - base-dec06
   pull_request:
     paths:
@@ -45,6 +47,8 @@ on:
       - 'docs/openwrt-uvol-25-12-source-manifest.json'
       - 'docs/openwrt-luci-themes-25-12-source-manifest.json'
       - 'docs/openwrt-wifi-25-12-source-manifest.json'
+      - 'docs/openwrt-exporter-25-12-source-manifest.json'
+      - 'docs/openwrt-network-25-12-source-manifest.json'
       - 'docs/openwrt-packages-wave-batch-two-manifest.json'
       - 'docs/openwrt-prometheus-dec06-source-manifest.json'
       - 'docs/r3-release-lock.json'
@@ -115,6 +119,8 @@ jobs:
             uvol-25-12) manifest=docs/openwrt-uvol-25-12-source-manifest.json ;;
             luci-themes-25-12) manifest=docs/openwrt-luci-themes-25-12-source-manifest.json ;;
             wifi-25-12) manifest=docs/openwrt-wifi-25-12-source-manifest.json ;;
+            exporter-25-12) manifest=docs/openwrt-exporter-25-12-source-manifest.json ;;
+            network-25-12) manifest=docs/openwrt-network-25-12-source-manifest.json ;;
             packages-wave-batch-two) manifest=docs/openwrt-packages-wave-batch-two-manifest.json ;;
             prometheus-dec06) manifest=docs/openwrt-prometheus-dec06-source-manifest.json ;;
             *) exit 2 ;;
