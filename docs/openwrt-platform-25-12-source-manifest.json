@@ -1,0 +1,289 @@
+{
+  "schema": "openwrt-packages-source-manifest-v1",
+  "source": {
+    "commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+    "tree": "3a310d4ffeaafad808c3cadbd27583454e1feaf4"
+  },
+  "configuration_assumptions": [
+    "Select cli, provision, and unetmsg for this source projection."
+  ],
+  "selected": [
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/utils/cli/files/usr/sbin/cli",
+      "git_blob": "90889f996a3805e86e910ab9eec951549146c6ec",
+      "git_mode": "100755",
+      "source_sha256": "f71b2a73fd6b2bd4a44cdb4fcbab896c5d2a945954c035a244d49603e4d87707",
+      "package_owner": "cli",
+      "proposed_installed_path": "usr/sbin/cli",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      }
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/utils/cli/files/usr/share/ucode/cli/cache.uc",
+      "git_blob": "27cc049f73ffbee099931352db1eb24de71eaf17",
+      "git_mode": "100644",
+      "source_sha256": "4f9c21ab7517480ba50c7e7a41fcc17a788152d797abe99cdfd5ac748ee57c72",
+      "package_owner": "cli",
+      "proposed_installed_path": "usr/share/ucode/cli/cache.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/utils/cli/files/usr/share/ucode/cli/color.uc",
+      "git_blob": "39e5863533a73984affcd1f927b236893ab007c9",
+      "git_mode": "100644",
+      "source_sha256": "89ab6b082fc5e41567f70b88bd644f80f96a439ada5f9295ef2e1c37772b5d4d",
+      "package_owner": "cli",
+      "proposed_installed_path": "usr/share/ucode/cli/color.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/utils/cli/files/usr/share/ucode/cli/context-call.uc",
+      "git_blob": "18d6eb202ec44b7fd42d1ad54255b2562ea5ca47",
+      "git_mode": "100644",
+      "source_sha256": "fad2f165e6f78c9d310a912832e0cfa585e3341c34b240da6051e3179e0258c0",
+      "package_owner": "cli",
+      "proposed_installed_path": "usr/share/ucode/cli/context-call.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/utils/cli/files/usr/share/ucode/cli/context.uc",
+      "git_blob": "53b5f57047fd15b5bce9e65794cabf3e1716725c",
+      "git_mode": "100644",
+      "source_sha256": "190d5186e277eacfac80c1c3e80eaa483465f24ec19f0faefea08c318a1698d3",
+      "package_owner": "cli",
+      "proposed_installed_path": "usr/share/ucode/cli/context.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/utils/cli/files/usr/share/ucode/cli/datamodel.uc",
+      "git_blob": "f6d9454dd7e3db5cb3ef575f09e5f8f2ed435bbf",
+      "git_mode": "100644",
+      "source_sha256": "0e271bdfff8da423e2e87f8fff95203f74e53aa1433d84a9b16d09f213500065",
+      "package_owner": "cli",
+      "proposed_installed_path": "usr/share/ucode/cli/datamodel.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/utils/cli/files/usr/share/ucode/cli/modules/network.uc",
+      "git_blob": "3d5ef5b058ee6fcab9c658e1321f8c7f7eafe574",
+      "git_mode": "100644",
+      "source_sha256": "9d1fbe9682cafff2d4e55d89944de6b204130b82c272bba7f747623df106b19b",
+      "package_owner": "cli",
+      "proposed_installed_path": "usr/share/ucode/cli/modules/network.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/utils/cli/files/usr/share/ucode/cli/modules/service.uc",
+      "git_blob": "a280f6559e862943b71b248cc1fd61036a3c3c2f",
+      "git_mode": "100644",
+      "source_sha256": "d0daab4ea0754ab059072a949b3ccc99e9a33c911396679be0c8055269522a75",
+      "package_owner": "cli",
+      "proposed_installed_path": "usr/share/ucode/cli/modules/service.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/utils/cli/files/usr/share/ucode/cli/object-editor.uc",
+      "git_blob": "639313b72f4315b95ddf7755cef03a95a3f54138",
+      "git_mode": "100644",
+      "source_sha256": "e2cd1b56ca4468ab2d1ebf629c9fa2b5511e4f2775212dcde8ba6c6847f71e2a",
+      "package_owner": "cli",
+      "proposed_installed_path": "usr/share/ucode/cli/object-editor.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/utils/cli/files/usr/share/ucode/cli/types.uc",
+      "git_blob": "62f9683b45dae6a5b7305895a4e52634ab6b4890",
+      "git_mode": "100644",
+      "source_sha256": "124c3a1e35955492502bbe301ef8466de67480438f143ffd514020636baec2d5",
+      "package_owner": "cli",
+      "proposed_installed_path": "usr/share/ucode/cli/types.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/utils/cli/files/usr/share/ucode/cli/utils.uc",
+      "git_blob": "f299ad361d667963f2c91d701cd8b42ec4d88d07",
+      "git_mode": "100644",
+      "source_sha256": "72d6ef87319f6658885f989e834fd1193175c3dafdca2dfb4aa2a4d1e16ccd53",
+      "package_owner": "cli",
+      "proposed_installed_path": "usr/share/ucode/cli/utils.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/utils/provision/files/usr/sbin/provision",
+      "git_blob": "49542e5b8d2247260b19d851d5b261a992e4e5cb",
+      "git_mode": "100755",
+      "source_sha256": "1f520a39df42a6ff3b6316e5fd51c7a1758e2c73cc27c595dc65bfb253df879b",
+      "package_owner": "provision",
+      "proposed_installed_path": "usr/sbin/provision",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      }
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/utils/provision/files/usr/share/ucode/provision.uc",
+      "git_blob": "3f43331d00e76b933c7abf8af7f7e535c85c148a",
+      "git_mode": "100644",
+      "source_sha256": "4fe7b27fa214871b3042976d15f5eadebd2ab57830025852377f8f86f4c780d5",
+      "package_owner": "provision",
+      "proposed_installed_path": "usr/share/ucode/provision.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/services/unetmsg/files/usr/sbin/unetmsgd",
+      "git_blob": "727ac3be3fa17b5ecb3df82a0346eb735a734aa8",
+      "git_mode": "100755",
+      "source_sha256": "26cec8f7966a5a961518cc9360b3202716c197dd70c8f1f692887372d466ea9a",
+      "package_owner": "unetmsg",
+      "proposed_installed_path": "usr/sbin/unetmsgd",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      }
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/services/unetmsg/files/usr/share/ucode/unetmsg/client.uc",
+      "git_blob": "6519eac560c3a657dc390c1844e34dcd6cd0418b",
+      "git_mode": "100644",
+      "source_sha256": "72d3f45e4a91ecfe829e410e8c935c5d15fd592fba220b95a872a17d1add8b04",
+      "package_owner": "unetmsg",
+      "proposed_installed_path": "usr/share/ucode/unetmsg/client.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/services/unetmsg/files/usr/share/ucode/unetmsg/unetmsgd-client.uc",
+      "git_blob": "6d38909347e0eee21aeca272fdb83e02853e840e",
+      "git_mode": "100644",
+      "source_sha256": "d853535f70b7a43940beb6096a6ba9abbee7af3716d1819ad6aa3ca5714ceffe",
+      "package_owner": "unetmsg",
+      "proposed_installed_path": "usr/share/ucode/unetmsg/unetmsgd-client.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/services/unetmsg/files/usr/share/ucode/unetmsg/unetmsgd-remote.uc",
+      "git_blob": "a02ba08c671a18c8914b4db279336ae114769f41",
+      "git_mode": "100644",
+      "source_sha256": "78e666b350f5d4e6177b4103786ec592578f3e08429c9af6f3f6d477b1861e95",
+      "package_owner": "unetmsg",
+      "proposed_installed_path": "usr/share/ucode/unetmsg/unetmsgd-remote.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/services/unetmsg/files/usr/share/ucode/unetmsg/unetmsgd.uc",
+      "git_blob": "775d87b9c0bbee83cbefcc93c75026cdc11c4d02",
+      "git_mode": "100644",
+      "source_sha256": "e225e37f9f78f202c9b891eaee63550169f8c1439c908bfc7b722180b8a7e92b",
+      "package_owner": "unetmsg",
+      "proposed_installed_path": "usr/share/ucode/unetmsg/unetmsgd.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    },
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/services/unetmsg/files/usr/share/ucode/unetmsg/utils.uc",
+      "git_blob": "3bad212e4133782819f5512b1092c97631a7852e",
+      "git_mode": "100644",
+      "source_sha256": "4003b2ec8667473e29264e106794f605dcc5456eaa11918d1f4239600881b228",
+      "package_owner": "unetmsg",
+      "proposed_installed_path": "usr/share/ucode/unetmsg/utils.uc",
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/services/unetmsg/files/etc/init.d/unetmsg",
+      "git_blob": "0960be366ddd15ca9ba936aca510ed43dd9d089c",
+      "git_mode": "100755",
+      "source_sha256": "4d0048af3cdf5c6d2c64846a82d770b46d5988c6675db9eaeb0130f8d8c2a787",
+      "reason": "procd shell init script outside the ucode source stage"
+    }
+  ]
+}
