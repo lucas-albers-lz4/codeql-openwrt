@@ -17,8 +17,8 @@ import time
 import zipfile
 
 from tools.r25_package_stage import (MAX_IPK_BYTES, ROOT, _check_workspace_path,
-                                     _load_lock, digest, need, stage_locked_package,
-                                     validate_oracle)
+                                     _load_lock, _write_new_file, digest, need,
+                                     stage_locked_package, validate_oracle)
 from tools.r3_linux_handoff import pinned as validate_release_lock
 
 
@@ -26,6 +26,7 @@ HEX40 = re.compile(r"[0-9a-f]{40}\Z")
 HEX64 = re.compile(r"[0-9a-f]{64}\Z")
 MAX_ARTIFACT_ZIP_BYTES = MAX_IPK_BYTES + 1024 * 1024
 MAX_ARTIFACT_MEMBERS = 64
+MAX_HANDOFF_MEMBERS = 1024
 MAX_ARTIFACT_MEMBER_BYTES = 64 * 1024 * 1024
 MAX_ARTIFACT_TOTAL_BYTES = 128 * 1024 * 1024
 MAX_ARTIFACT_STDERR_BYTES = 1024 * 1024
@@ -239,24 +240,25 @@ def run_binary_download(label: str, argv: list[str], cwd: Path, env: dict[str, s
             "command_label": label}
 
 
-def extract_pinned_ipk(archive_path: Path, filename: str, expected_sha256: str,
-                       output_path: Path, workspace: Path) -> dict:
-    """Validate one artifact ZIP member before writing the pinned IPK."""
+def _extract_pinned_member(archive_path: Path, filename: str, expected_sha256: str,
+                           output_path: Path, workspace: Path, *,
+                           max_members: int, max_output_bytes: int) -> dict:
+    """Validate the archive and write only the exact pinned regular member."""
     workspace = require_real_dir(workspace)
     archive_path = _check_workspace_path(archive_path, workspace, must_exist=True)
     output_path = _check_workspace_path(output_path, workspace, must_exist=False)
     need(0 < archive_path.stat().st_size <= MAX_ARTIFACT_ZIP_BYTES,
          "artifact ZIP is empty or exceeds byte budget")
     need(HEX64.fullmatch(expected_sha256 or "") is not None,
-         "invalid expected IPK SHA-256")
+         "invalid expected artifact member SHA-256")
 
     with zipfile.ZipFile(archive_path, "r") as archive:
         infos = archive.infolist()
-        need(0 < len(infos) <= MAX_ARTIFACT_MEMBERS,
+        need(0 < len(infos) <= max_members,
              "artifact ZIP member count is invalid or exceeds budget")
         seen_names = set()
         total_uncompressed = 0
-        ipk_infos = []
+        selected = []
         for member in infos:
             member_name = member.filename
             member_path = PurePosixPath(member_name)
@@ -286,12 +288,12 @@ def extract_pinned_ipk(archive_path: Path, filename: str, expected_sha256: str,
                      member.file_size <= member.compress_size * 100,
                      f"artifact ZIP member compression ratio exceeds budget: {member_name}")
             if member_name == filename:
-                ipk_infos.append(member)
-        need(len(ipk_infos) == 1,
-             "pinned package artifact must contain exactly one expected IPK member")
-        info = ipk_infos[0]
-        need(0 < info.file_size <= MAX_IPK_BYTES,
-             "pinned IPK member size is invalid or exceeds budget")
+                selected.append(member)
+        need(len(selected) == 1,
+             "pinned package artifact must contain exactly one expected member")
+        info = selected[0]
+        need(0 < info.file_size <= max_output_bytes,
+             "pinned artifact member size is invalid or exceeds budget")
         flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0)
         fd = os.open(output_path, flags, 0o600)
         total = 0
@@ -303,21 +305,21 @@ def extract_pinned_ipk(archive_path: Path, filename: str, expected_sha256: str,
                     if not block:
                         break
                     total += len(block)
-                    need(total <= info.file_size and total <= MAX_IPK_BYTES,
+                    need(total <= info.file_size and total <= max_output_bytes,
                          "artifact ZIP member expands beyond its declared or allowed size")
                     hasher.update(block)
                     output.write(block)
                 output.flush()
             need(total == info.file_size, "artifact ZIP member size differs from its header")
-            ipk_sha256 = hasher.hexdigest()
-            need(ipk_sha256 == expected_sha256,
-                 "downloaded IPK digest differs from independent package pin")
+            member_sha256 = hasher.hexdigest()
+            need(member_sha256 == expected_sha256,
+                 "artifact member digest differs from independent pin")
         except Exception:
             output_path.unlink(missing_ok=True)
             raise
         finally:
             os.close(fd)
-    return {"ipk_sha256": ipk_sha256, "ipk_bytes": total,
+    return {"member_sha256": member_sha256, "member_bytes": total,
             "member_name": filename, "archive_member_count": len(infos),
             "archive_declared_uncompressed_bytes": total_uncompressed,
             "other_ipk_members": sorted(member.filename for member in infos
@@ -325,10 +327,22 @@ def extract_pinned_ipk(archive_path: Path, filename: str, expected_sha256: str,
                                          member.filename != filename)}
 
 
+def extract_pinned_ipk(archive_path: Path, filename: str, expected_sha256: str,
+                       output_path: Path, workspace: Path) -> dict:
+    extracted = _extract_pinned_member(archive_path, filename, expected_sha256,
+                                       output_path, workspace, max_members=MAX_ARTIFACT_MEMBERS,
+                                       max_output_bytes=MAX_IPK_BYTES)
+    extracted["ipk_sha256"] = extracted.pop("member_sha256")
+    extracted["ipk_bytes"] = extracted.pop("member_bytes")
+    return extracted
+
+
 def download_pinned_artifact(repo: str, package_id: str, profile: dict, root: Path,
-                             log_root: Path, records: list[dict]) -> tuple[Path, dict]:
+                             log_root: Path, records: list[dict], *,
+                             retained_handoff: dict | None = None) -> tuple[Path, dict]:
     artifact = profile["ipk"]
-    run_id, artifact_id = artifact["run_id"], artifact["artifact_id"]
+    transport = artifact if retained_handoff is None else retained_handoff
+    run_id, artifact_id = transport["run_id"], transport["artifact_id"]
     need(type(run_id) is int and type(artifact_id) is int and run_id > 0 and artifact_id > 0,
          f"invalid package artifact pin: {package_id}")
     api_path = f"/repos/{repo}/actions/runs/{run_id}/artifacts?per_page=100"
@@ -338,7 +352,7 @@ def download_pinned_artifact(repo: str, package_id: str, profile: dict, root: Pa
     artifacts = metadata.get("artifacts")
     need(isinstance(artifacts, list), f"artifact listing malformed: {package_id}")
     matches = [item for item in artifacts if item.get("id") == artifact_id and
-               item.get("name") == artifact["artifact_name"]]
+               item.get("name") == transport["artifact_name"]]
     need(len(matches) == 1 and matches[0].get("expired") is False,
          f"pinned package artifact missing, changed or expired: {package_id}")
     workflow_run = matches[0].get("workflow_run")
@@ -348,7 +362,7 @@ def download_pinned_artifact(repo: str, package_id: str, profile: dict, root: Pa
     if type(reported_size) is int:
         need(0 < reported_size <= MAX_ARTIFACT_ZIP_BYTES,
              f"pinned package artifact exceeds the archive byte budget: {package_id}")
-    expected_archive_sha = artifact.get("archive_sha256")
+    expected_archive_sha = transport.get("archive_sha256")
     need(HEX64.fullmatch(expected_archive_sha or "") is not None,
          f"reviewed artifact ZIP digest is missing: {package_id}")
     api_digest = matches[0].get("digest")
@@ -357,20 +371,34 @@ def download_pinned_artifact(repo: str, package_id: str, profile: dict, root: Pa
              f"GitHub artifact metadata differs from reviewed ZIP digest: {package_id}")
     download_dir = make_new_dir(root / package_id, root)
     archive_path = download_dir / "artifact.zip"
-    archive_info = run_binary_download(
+    download_path = archive_path if retained_handoff is None else download_dir / "handoff.zip"
+    download = run_binary_download(
         f"{package_id}-artifact-download",
         ["gh", "api", "-H", "Accept: application/vnd.github+json",
          f"/repos/{repo}/actions/artifacts/{artifact_id}/zip"], ROOT,
-        clean_environment(include_gh=True), archive_path, log_root, records)
-    need(archive_info["archive_sha256"] == expected_archive_sha,
+        clean_environment(include_gh=True), download_path, log_root, records)
+    need(download["archive_sha256"] == expected_archive_sha,
          f"downloaded artifact archive differs from consumer lock: {package_id}")
     if isinstance(api_digest, str) and api_digest:
-        need(api_digest == f"sha256:{archive_info['archive_sha256']}",
+        need(api_digest == f"sha256:{download['archive_sha256']}",
              f"downloaded artifact archive differs from GitHub digest: {package_id}")
+    archive_info = {**download, "api_digest": api_digest}
+    if retained_handoff is not None:
+        member_name = f"r25-package/incoming/{package_id}/artifact.zip"
+        member = _extract_pinned_member(
+            download_path, member_name, artifact["archive_sha256"], archive_path,
+            download_dir, max_members=MAX_HANDOFF_MEMBERS,
+            max_output_bytes=MAX_ARTIFACT_ZIP_BYTES)
+        archive_info = {
+            "archive_sha256": member["member_sha256"], "archive_bytes": member["member_bytes"],
+            "command_label": download["command_label"], "api_digest": None,
+            "retained_handoff": {**download, "run_id": run_id, "artifact_id": artifact_id,
+                                 "member_name": member_name, "api_digest": api_digest},
+        }
     ipk = download_dir / artifact["filename"]
     extracted = extract_pinned_ipk(archive_path, artifact["filename"], artifact["sha256"],
                                    ipk, download_dir)
-    return ipk, {**archive_info, **extracted, "api_digest": api_digest}
+    return ipk, {**archive_info, **extracted}
 
 
 def verify_bundle_inputs(r3_root: Path, release_lock: dict,
@@ -559,7 +587,8 @@ def verify_coverage(package_id: str, profile: dict, oracle: dict,
 
 def run_package_lane(r3_root: Path, run_id: str,
                      release_lock_path: Path, package_lock_path: Path, *,
-                     profile_set: str = "historical", after_stage=None) -> dict:
+                     profile_set: str = "historical", after_stage=None,
+                     retained_ipks: dict[str, tuple[bytes, dict]] | None = None) -> dict:
     release_lock = json.loads(release_lock_path.read_text())
     validate_release_lock(release_lock)
     consumer_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
@@ -567,6 +596,11 @@ def run_package_lane(r3_root: Path, run_id: str,
     need(HEX40.fullmatch(consumer_sha) is not None and not consumer_dirty,
          "consumer source checkout must be clean for released package handoff")
     package_lock, package_lock_raw = _load_lock(package_lock_path, profile_set=profile_set)
+    if profile_set == "current-luci":
+        need(retained_ipks is not None and retained_ipks.keys() == package_lock["packages"].keys(),
+             "current LuCI requires its exact retained Git package set")
+    else:
+        need(retained_ipks is None, "unexpected retained IPKs for the historical lane")
     oracle_data = {}
     for package_id, profile in package_lock["packages"].items():
         oracle_path = ROOT / profile["oracle"]["path"]
@@ -582,8 +616,17 @@ def run_package_lane(r3_root: Path, run_id: str,
     input_repo = package_lock["artifact_repository"]
     summaries = {}
     for package_id, profile in package_lock["packages"].items():
-        ipk_path, artifact_archive = download_pinned_artifact(
-            input_repo, package_id, profile, root / "incoming", root / "commands", records)
+        if retained_ipks is None:
+            ipk_path, artifact_archive = download_pinned_artifact(
+                input_repo, package_id, profile, root / "incoming", root / "commands", records,
+                retained_handoff=package_lock.get("retained_handoff"))
+        else:
+            data, provenance = retained_ipks[package_id]
+            need(provenance["commit"] == consumer_sha and digest(data) == profile["ipk"]["sha256"],
+                 f"retained IPK differs from checkout or package pin: {package_id}")
+            incoming = make_new_dir(root / "incoming" / package_id, root / "incoming")
+            ipk_path = incoming / profile["ipk"]["filename"]
+            _write_new_file(ipk_path, data)
         need(ipk_path.parent == root / "incoming" / package_id,
              f"download path differs from package input root: {package_id}")
         stage = root / "stages" / package_id
@@ -672,7 +715,10 @@ def run_package_lane(r3_root: Path, run_id: str,
         summaries[package_id]["stage_receipt_sha256"] = digest(
             stage_receipt.read_bytes())
         summaries[package_id]["ipk_sha256"] = staged["ipk_sha256"]
-        summaries[package_id]["artifact_archive"] = artifact_archive
+        if retained_ipks is None:
+            summaries[package_id]["artifact_archive"] = artifact_archive
+        else:
+            summaries[package_id]["retained_ipk"] = provenance
 
     receipt = {
         "schema": "openwrt-r25-package-handoff-v1",

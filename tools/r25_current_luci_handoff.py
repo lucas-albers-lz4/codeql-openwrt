@@ -9,6 +9,7 @@ import os
 from pathlib import Path, PurePosixPath
 import shutil
 import stat
+import subprocess
 import sys
 import tarfile
 from urllib.parse import unquote, urlsplit
@@ -51,6 +52,20 @@ PINNED_ARTIFACTS = {
         "7432735425f220c12c0a51acc7cc2ef16ae68d14f157a7d33fdb239bd1d55dd2",
         "bfa86d24ef4fcdd32e0343fc88322c6ef57417be88fe357323959ae80b9e611a",
         "luci-mod-status", "26.284.22350~8125d12", "x86_64", "luci-mod-status.ipk", "issue173-core-module-batches-45761966404-1"),
+}
+RETAINED_GIT = {
+    "luci-app-adblock-fast": (
+        "evidence/issue173-adblock-batches-20261126/raw/luci-app-adblock-fast.ipk",
+        "df6fab3f1bd5d8b717121010eb4d462a66877a85",
+    ),
+    "luci-base-cb87": (
+        "evidence/issue173-luci-base-20261126/raw/luci-base.ipk",
+        "d15600e9f698976bdccf5bdc646f0b38a4eab1aa",
+    ),
+    "luci-mod-status": (
+        "evidence/issue173-core-packages-20261126/raw/luci-mod-status.ipk",
+        "7b52e0396bdfa895b939711839a8d80ea2b96c8f",
+    ),
 }
 RUNNER_ID = "0480553ff6598438bbcaf7d973f8dfef20097728480a94cdcdea0f011b0611fa"
 STAGE_HELPER_ID = "991c92bb72f5c7a048d25b12021ff03b28c2d3c462a977b6a596d070aa7122a9"
@@ -109,6 +124,9 @@ def load_current_lock(path: Path) -> tuple[dict, bytes]:
                     ipk.get("sha256"), package.get("name"), package.get("version"),
                     package.get("architecture"), ipk.get("filename"), ipk.get("artifact_name")) == expected,
                    f"artifact/control identity differs from reviewed pin: {package_id}")
+        path, blob = RETAINED_GIT[package_id]
+        stage.need(profile.get("retained_git") == {"path": path, "blob": blob},
+                   f"retained Git source differs from reviewed pin: {package_id}")
         stage.need(profile.get("source_revisions") == EXPECTED_SOURCE_REVISIONS and
                    profile.get("expected_default_suite_result_count") == 0 and
                    "pre-run hypothesis" in profile.get("expected_count_basis", ""),
@@ -142,6 +160,29 @@ def load_current_lock(path: Path) -> tuple[dict, bytes]:
         stage.need(len(rows) == member_index["packages"][source_name]["regular_member_count"],
                    f"whole-package raw row count changed: {package_id}")
     return lock, raw
+
+
+def read_retained_ipks(lock: dict, consumer_sha: str) -> dict[str, tuple[bytes, dict]]:
+    stage.need(handoff.HEX40.fullmatch(consumer_sha) is not None, "invalid consumer revision")
+    env = handoff.clean_environment()
+
+    def git(*args: str) -> bytes:
+        return subprocess.check_output(["git", "--no-replace-objects", *args], cwd=ROOT, env=env)
+
+    inputs = {}
+    for package_id, profile in lock["packages"].items():
+        path, blob = RETAINED_GIT[package_id]
+        entry = git("ls-tree", "-z", consumer_sha, "--", path)
+        stage.need(entry == f"100644 blob {blob}\t{path}\0".encode(),
+                   f"retained Git blob identity differs: {package_id}")
+        size = int(git("cat-file", "-s", blob))
+        stage.need(0 < size <= stage.MAX_IPK_BYTES, f"retained IPK size outside budget: {package_id}")
+        data = git("cat-file", "blob", blob)
+        stage.need(len(data) == size and digest(data) == profile["ipk"]["sha256"],
+                   f"retained IPK differs from independent package pin: {package_id}")
+        inputs[package_id] = (data, {"commit": consumer_sha, "path": path, "blob": blob,
+                                     "sha256": digest(data), "size_bytes": size})
+    return inputs
 
 
 def preserve_stage_archive(lane_root: Path, package_id: str,
@@ -309,6 +350,7 @@ def run_current_lane(release_lock_path: Path, package_lock_path: Path,
     dirty = handoff.subprocess.check_output(
         ["git", "status", "--porcelain=v1"], cwd=ROOT, text=True).strip()
     stage.need(not dirty, "consumer source checkout must be clean")
+    retained_ipks = read_retained_ipks(lock, consumer_sha)
     run_root = Path(os.path.abspath(run_root))
     parent = run_root.parent
     stage.need(parent.is_dir() and not parent.is_symlink() and
@@ -325,6 +367,8 @@ def run_current_lane(release_lock_path: Path, package_lock_path: Path,
         "release_lock_sha256": digest(release_lock_raw),
         "package_lock_sha256": digest(package_lock_raw),
         "package_allowlist": sorted(PROFILE_IDS),
+        "retained_ipks": {package_id: provenance
+                          for package_id, (_, provenance) in retained_ipks.items()},
         "package_default_suite_result_count": "pre-run source-derived hypothesis: zero per package",
         "actual_results_observed": False,
     }, indent=2, sort_keys=True) + "\n")
@@ -337,7 +381,7 @@ def run_current_lane(release_lock_path: Path, package_lock_path: Path,
         write_stage_preservation(lane_root, preservation)
     result = handoff.run_package_lane(run.root, run_id, release_lock_path,
                                       package_lock_path, profile_set="current-luci",
-                                      after_stage=retain_after_stage)
+                                      after_stage=retain_after_stage, retained_ipks=retained_ipks)
     raw_audit = audit_raw_producer_outputs(run.root / "r25-package", lock,
                                            bootstrap["resolved_query_paths"])
     stage.need(package_lock_path.read_bytes() == package_lock_raw,
