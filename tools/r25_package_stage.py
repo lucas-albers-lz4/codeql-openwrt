@@ -289,6 +289,15 @@ def _load_lock(path: Path, *, profile_set: str = "historical") -> tuple[dict, by
          "unsupported R2.5 package lock/profile set")
     need(lock.get("artifact_repository") == "lucas-albers-lz4/codeql-openwrt",
          "package artifact repository is not the reviewed consumer")
+    if "retained_handoff" in lock:
+        handoff = lock["retained_handoff"]
+        need(profile_set == "historical" and isinstance(handoff, dict) and
+             set(handoff) == {"run_id", "artifact_id", "artifact_name", "archive_sha256"} and
+             type(handoff["run_id"]) is int and handoff["run_id"] > 0 and
+             type(handoff["artifact_id"]) is int and handoff["artifact_id"] > 0 and
+             isinstance(handoff["artifact_name"], str) and bool(handoff["artifact_name"]) and
+             isinstance(handoff["archive_sha256"], str) and HEX64.fullmatch(handoff["archive_sha256"]),
+             "invalid retained historical handoff pin")
     producer = lock.get("producer")
     need(isinstance(producer, dict) and
          HEX64.fullmatch(producer.get("stage_helper", {}).get("sha256", "")) and

@@ -145,6 +145,55 @@ class PackageHandoffTests(unittest.TestCase):
                         profile, input_root, logs, [])
         self.assertEqual(len(calls), 0)
 
+    def test_retained_handoff_recovers_exact_original_zip_and_ipk(self):
+        package = "wifi-scripts-ucode-y"
+        filename = "y-wifi-scripts.ipk"
+        member_name = f"r25-package/incoming/{package}/artifact.zip"
+        ipk = b"pinned package bytes"
+        inner = artifact_zip(filename, ipk)
+        profile = {"ipk": {"filename": filename, "sha256": hashlib.sha256(ipk).hexdigest(),
+                           "archive_sha256": hashlib.sha256(inner).hexdigest()}}
+        logs = self.root / "logs"
+        logs.mkdir()
+        for index, (member, data, matches_pin, error) in enumerate([
+            (member_name, inner, True, None),
+            ("unrelated/artifact.zip", inner, True, "exactly one expected member"),
+            (member_name, b"different inner archive", True, "member digest differs"),
+            (member_name, inner, False, "downloaded artifact archive differs"),
+        ]):
+            with self.subTest(member=member, matches_pin=matches_pin, error=error):
+                outer = artifact_zip(member, data)
+                outer_sha = hashlib.sha256(outer).hexdigest()
+                transport = {"run_id": 12, "artifact_id": 34, "artifact_name": "handoff",
+                             "archive_sha256": outer_sha if matches_pin else "0" * 64}
+                metadata = {"artifacts": [{"id": 34, "name": "handoff", "expired": False,
+                                           "workflow_run": {"id": 12}}]}
+                root = self.root / str(index)
+                root.mkdir()
+
+                def retain_response(label, argv, cwd, env, target, log_root, records):
+                    self.assertTrue(argv[-1].endswith("/34/zip"))
+                    target.write_bytes(outer)
+                    return {"archive_sha256": outer_sha, "archive_bytes": len(outer),
+                            "command_label": label}
+
+                with patch.dict(os.environ, {"GH_TOKEN": "read-token"}), \
+                     patch.object(handoff, "run_checked", return_value=json.dumps(metadata)), \
+                     patch.object(handoff, "run_binary_download", side_effect=retain_response):
+                    if error is None:
+                        path, receipt = handoff.download_pinned_artifact(
+                            "repo", package, profile, root, logs, [], retained_handoff=transport)
+                        self.assertEqual(path.read_bytes(), ipk)
+                        self.assertEqual((path.parent / "artifact.zip").read_bytes(), inner)
+                        self.assertEqual(receipt["archive_sha256"], profile["ipk"]["archive_sha256"])
+                        self.assertEqual(receipt["retained_handoff"]["member_name"], member_name)
+                    else:
+                        with self.assertRaisesRegex(ValueError, error):
+                            handoff.download_pinned_artifact(
+                                "repo", package, profile, root, logs, [], retained_handoff=transport)
+                        self.assertFalse((root / package / filename).exists())
+                        self.assertFalse((root / package / "artifact.zip").exists())
+
     def test_artifact_zip_rejects_unsafe_paths_duplicate_entries_links_and_compression(self):
         workspace = self.root / "workspace"
         workspace.mkdir()
