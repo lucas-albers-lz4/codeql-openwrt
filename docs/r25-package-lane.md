@@ -1,8 +1,7 @@
 # Consumer R2.5 package-to-stage lane
 
-Status: consumer implementation prepared; no released R2.5 consumer run is
-claimed. The live package step is part of the R3 Linux job and remains skipped
-while `docs/r3-release-lock.json` is null.
+The live package step runs in the R3 Linux job when
+`docs/r3-release-lock.json` pins a released producer.
 
 ## Decision and contract
 
@@ -27,9 +26,10 @@ single-link IPK under the run-owned input root after validating the checked-in
 oracle. The artifact downloader streams the REST ZIP response into an
 exclusive run-owned file with a live byte cap and timeout, then accepts only
 bounded archives containing regular, unencrypted members with safe unique
-paths, sizes and supported compression. It writes only the exact pinned IPK
-member, using an exclusive output file, and leaves build logs and other
-artifact files unexpanded. It bounds compressed and decompressed package
+paths, sizes and supported compression. The retained R3 handoff transports
+the two original ZIPs. After checking the handoff ZIP digest, the consumer
+extracts only the exact nested ZIP path and verifies its original digest.
+It then writes the exact pinned IPK member exclusively. It bounds compressed and decompressed package
 inputs, rejects traversal, aliases, duplicate paths, symlinks and special
 files, checks all package member digests before staging, and creates output
 files exclusively below a new run-owned directory.
@@ -40,6 +40,10 @@ producer runner.
 ## Frozen inputs
 
 - Consumer package lock: [`r25-package-lock.json`](r25-package-lock.json).
+- Retained transport: R3 run `47684514548`, artifact ID `16002701505`.
+  Its pinned ZIP contains the two byte-identical original ZIPs at
+  `r25-package/incoming/<package>/artifact.zip`. The transport expires
+  March 6, 2027. The two original run and artifact IDs record build provenance.
 - Source-first producer fixtures, copied byte-for-byte from PR #170:
   [`r25-package-oracles/`](r25-package-oracles/README.md).
 - OpenWrt, LuCI, packages-feed and extractor route-source pins are recorded in
@@ -89,10 +93,9 @@ configuration.
   verified `bundle/`, CodeQL CLI and archive created earlier in that same R3
   job. It independently compares the CLI archive and executable hashes to
   the lock, checks the bundled runner against both its manifest and the
-  consumer package lock, downloads only the pinned package artifact IDs as
-  REST ZIPs, validates each bounded archive and extracts only the exact pinned
-  IPK before staging, then runs both actual package stages through the released
-  runner.
+  consumer package lock. It downloads the pinned handoff ZIP, validates
+  each original nested ZIP and the exact IPK before staging, then runs both
+  package stages through the released runner.
 - Each package is a separate run-owned stage/database/cache/output. The
   package parser is bounded to 4 MiB per compressed IPK/data archive, 2 MiB
   per regular member, 16 MiB total regular member bytes and 512 archive

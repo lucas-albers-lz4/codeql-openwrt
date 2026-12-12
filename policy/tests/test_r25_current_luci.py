@@ -2,8 +2,10 @@
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
+from unittest import mock
 
 from tools import r25_current_luci_handoff as current
 from tools import r25_package_stage as stage
@@ -42,6 +44,34 @@ class CurrentLuciLaneTests(unittest.TestCase):
             path.write_text(json.dumps(lock))
             with self.assertRaisesRegex(ValueError, "artifact/control identity differs"):
                 current.load_current_lock(path)
+
+    def test_current_profile_requires_reviewed_retained_git_pins(self):
+        lock = json.loads(LOCK.read_text())
+        lock["packages"]["luci-mod-status"]["retained_git"]["blob"] = "0" * 40
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "lock.json"
+            path.write_text(json.dumps(lock))
+            with self.assertRaisesRegex(ValueError, "retained Git source differs"):
+                current.load_current_lock(path)
+
+    def test_retained_ipks_bind_tree_entries_and_independent_package_digests(self):
+        lock, _ = current.load_current_lock(LOCK)
+        head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+        inputs = current.read_retained_ipks(lock, head)
+        self.assertEqual(set(inputs), current.PROFILE_IDS)
+        for package_id, (data, provenance) in inputs.items():
+            profile = lock["packages"][package_id]
+            self.assertEqual(provenance["commit"], head)
+            self.assertEqual(provenance["blob"], profile["retained_git"]["blob"])
+            self.assertEqual(hashlib.sha256(data).hexdigest(), profile["ipk"]["sha256"])
+        with mock.patch.object(current.subprocess, "check_output", return_value=b"") as git:
+            with self.assertRaisesRegex(ValueError, "retained Git blob identity differs"):
+                current.read_retained_ipks(lock, head)
+            git.assert_called_once()
+            self.assertEqual(git.call_args.args[0][2:5], ["ls-tree", "-z", head])
+        lock["packages"]["luci-mod-status"]["ipk"]["sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "retained IPK differs from independent package pin"):
+            current.read_retained_ipks(lock, head)
 
     def test_actual_pinned_status_ipk_stages_with_current_profile(self):
         lock, _raw_lock = current.load_current_lock(LOCK)
