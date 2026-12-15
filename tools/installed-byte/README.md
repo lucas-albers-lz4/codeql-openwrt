@@ -1,18 +1,14 @@
-# Manual luci-base IPK byte experiment
+# Historical luci-base IPK byte experiment
 
-This workflow is a proposed, manually dispatched experiment, not evidence of a
-package build. It uses fixed OpenWrt, LuCI, and packages-feed commits and a
-fresh x86/64 OpenWrt build root. It compares the two pinned Git blobs against
-prepared files, package staging files and IPK members. It does not establish a
-root filesystem installation, device behavior, or broader coverage.
+This historical experiment used fixed OpenWrt, LuCI, and packages-feed
+commits and an x86/64 build root. It compared two pinned Git blobs against
+prepared files, package staging files and IPK members.
+[Successful build](https://github.com/lucas-albers-lz4/codeql-openwrt/actions/runs/45513606386)
 
-Run `.github/workflows/installed-byte-manual.yml` only on a reviewed workflow
-revision. It retains the command log, GNU time records, configuration, source
-and feed provenance, and comparison receipt as a short-lived artifact even
-when a step fails. Source checkouts, downloads, build outputs, temporary files
-and caches are private to the job. The build may require substantial disk,
-network access and several hours. Failure, interruption, missing or duplicate
-paths, and a missing receipt are not passes.
+`installed-byte-manual.yml` now runs the supported 25.12 native APK gate.
+The IPK build scripts remain as historical evidence and their offline tests
+still run in the workflow contract.
+[Native APK inputs](../../evidence/native-apk-25-12/README.md)
 
 The pinned OpenWrt `scripts/ipkg-build` emits a gzip-compressed outer tar,
 with `debian-binary`, `data.tar.gz` and `control.tar.gz`. The comparator reads
@@ -29,9 +25,7 @@ pinned OpenWrt top-level recipe uses recursive `+` make, which executes under
 revision removes the probe and retains one verbose serial package build.
 The failed run has no IPK or installed-byte comparison result.
 
-The exact feed resolution, generated target and package-stage location have
-not yet been exercised on Linux. The script intentionally stops on unexpected
-resolution or multiplicity; inspect failure logs before changing it. The
+The script intentionally stops on unexpected resolution or multiplicity. The
 version value reproduces the pinned `luci.mk` non-translation `findrev` rule;
 the byte comparison checks it against the actual output, but it is not an
 independent assertion of the build system's internal variables.

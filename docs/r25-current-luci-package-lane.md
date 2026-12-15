@@ -53,20 +53,15 @@ IPK pin retain that separate mode evidence. Each stage archive is created
 before its package scan so a later scan or acceptance failure still retains
 that package's stage.
 
-The workflow's `run_scan` input defaults to false. Pull requests run offline
-contract tests only through this workflow. The existing R3 workflow also
-watches the shared bootstrap and R2.5 engine files; its existing released R3
-and historical package/corpus validation may run on a pull request touching
-those paths. The current three-package producer is never started by pull
-request automation and requires an explicit manual dispatch with `run_scan` set
-to true. No scan has been run by preparing this lane.
+The historical workflow runs only offline contract tests on pull requests.
+Its former `run_scan` dispatch and live producer job have been retired. The
+active 25.12 native package check is the `native-25-12` lane of
+`installed-byte-manual.yml`.
 
 ## Scope limits
 
 The three package builds and IPKs are retained evidence from the source-pinned
 OpenWrt/LuCI builds listed in the lock. The retained IPK blobs carry those exact
-package bytes. The expected zero SARIF count is
-not an observed result until a manual run completes and passes consumer
-validation. Extraction diagnostics only establish the declared package-stage
-outcomes for that run. They do not establish runtime behavior or security
-coverage beyond the released query and its accepted result set.
+package bytes. The expected zero SARIF count applies to that pinned case.
+The extraction diagnostics and released query establish the results for the
+declared historical package stages.
