@@ -79,8 +79,10 @@ Use `base-25-12` when the intended scan is the reviewed 25.12 component
 union; do not treat these source projections as complete base-system scans.
 
 The job uses the immutable released producer and CodeQL from
-[`r3-release-lock.json`](r3-release-lock.json). The separate historical R3
-regression checks the positive and fixed controls. See [issue #56](https://github.com/lucas-albers-lz4/codeql-openwrt/issues/56)
+[`r3-release-lock.json`](r3-release-lock.json). The separate
+[R3 handoff guide](r3-released-ucode-handoff.md) shows how to run the
+historical positive and fixed controls and inspect their SARIF. See
+[issue #56](https://github.com/lucas-albers-lz4/codeql-openwrt/issues/56)
 for the pilot acceptance criteria.
 
 Select `mwan3-uvol` to scan the separate packages-feed profile. It

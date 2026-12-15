@@ -1,12 +1,19 @@
 # Released ucode R3 Linux handoff
 
-The lock pins immutable producer prerelease `v0.1.0-rc.1` at commit
-`131605a726b7a79eb926886d07bf44eb721fe450`. The archive was
-independently downloaded after publication and hashed before the lock was
-filled. Pull requests with this populated lock run the live Linux handoff;
-the offline contract job runs as well. This page describes the acceptance
-contract, while the hosted R3 result must be inspected separately before
-claiming a released handoff.
+The [release lock](r3-release-lock.json) pins immutable producer prerelease
+`v0.1.0-rc.2` at commit `6b9172a01752290e8eff96f764bff836141d174e`.
+Pull requests that change the handoff contract run the offline checks and
+the released Linux job when the lock is populated.
+
+To run the controls manually, select **R3 released ucode Linux handoff**
+in GitHub Actions and choose **Run workflow** on `main`. Open the
+`r3-ucode-<run>-<attempt>` artifact. `receipt.json` records the accepted
+cases. The positive result is in `out/openvpn-parent/default-suite.sarif`
+and the fixed control is in `out/openvpn-fixed/default-suite.sarif`.
+They expect one and zero alerts, respectively. The `current-corpus/`
+subdirectory contains the separate frozen source scan.
+[Workflow](../.github/workflows/r3-released-ucode-handoff.yml) ·
+[Verified controls](https://github.com/lucas-albers-lz4/codeql-openwrt/actions/runs/49578663192)
 
 The lock reviewer must independently record the release tag, full tag commit,
 release asset URL and SHA-256, manifest and pinned-commit verifier hashes,

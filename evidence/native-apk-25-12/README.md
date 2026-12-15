@@ -36,8 +36,9 @@ routing JSON and SARIF in the `native-apk-25-12-*` artifact. This covers
 the pinned package members and resolved suite. The source-only dispatch
 continues to use its own pinned Git profiles.
 
-The R3 live handoff keeps its historical positive/fix check and frozen
-source corpus. The forced-IPK Wi-Fi, packages-feed, and cb87 LuCI workflows
+The [R3 handoff guide](../../docs/r3-released-ucode-handoff.md) shows where
+to run and read the historical positive/fix check and frozen source scan.
+The forced-IPK Wi-Fi, packages-feed, and cb87 LuCI workflows
 keep their offline contracts and previous evidence. Their former live
 experiments specifically forced IPK output from a 25.12 source pin.
 The standalone issue #173 inventory and build workflows are historical
