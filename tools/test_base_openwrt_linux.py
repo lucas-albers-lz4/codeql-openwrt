@@ -47,13 +47,29 @@ class BaseOpenWrtTests(unittest.TestCase):
             "tree": "3a310d4ffeaafad808c3cadbd27583454e1feaf4",
         })
         selected = {row["proposed_installed_path"] for row in profile["selected"]}
-        self.assertEqual(len(profile["selected"]), 41)
-        self.assertEqual(len(selected), 41)
+        self.assertEqual(len(profile["selected"]), 45)
+        self.assertEqual(len(selected), 45)
         self.assertEqual(len(profile["excluded"]), 4)
         self.assertEqual(len({row["source_path"] for row in
-                              profile["selected"] + profile["excluded"]}), 45)
+                              profile["selected"] + profile["excluded"]}), 49)
         self.assertIn("CONFIG_WIFI_SCRIPTS_UCODE=y",
                       " ".join(profile["configuration_assumptions"]))
+        extra_destinations = {
+            "usr/sbin/fw_loadenv",
+            "usr/share/ucode/cli/modules/mdns.uc",
+            "usr/share/ucode/cli/modules/unet.uc",
+            "usr/bin/pkgen",
+        }
+        self.assertTrue(extra_destinations <= selected)
+        extra_rows = {row["proposed_installed_path"]: row for row in profile["selected"]
+                      if row["proposed_installed_path"] in extra_destinations}
+        self.assertEqual({path: row["expected_route"]["reason"]
+                          for path, row in extra_rows.items()}, {
+            "usr/sbin/fw_loadenv": "ucode_shebang",
+            "usr/share/ucode/cli/modules/mdns.uc": "ucode_extension",
+            "usr/share/ucode/cli/modules/unet.uc": "ucode_extension",
+            "usr/bin/pkgen": "ucode_shebang",
+        })
 
         legacy = read_profile(ROOT / "docs/openwrt-base-only-manifest.json", PROFILES["base"])
         legacy_selected = {row["proposed_installed_path"] for row in legacy["selected"]}
@@ -64,11 +80,7 @@ class BaseOpenWrtTests(unittest.TestCase):
             "lib/netifd/proto/wireguard.uc",
             "lib/netifd/wireless-macaddr.uc",
             "usr/bin/base64decode.uc",
-            "usr/bin/pkgen",
             "usr/libexec/duid-generate",
-            "usr/sbin/fw_loadenv",
-            "usr/share/ucode/cli/modules/mdns.uc",
-            "usr/share/ucode/cli/modules/unet.uc",
         ])
 
     def test_base_25_12_composition_manifest_is_pinned(self):

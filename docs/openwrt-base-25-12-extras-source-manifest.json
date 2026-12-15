@@ -1,0 +1,81 @@
+{
+  "configuration_assumptions": [
+    "Stage these sources when their named packages are selected: uboot-envtools, umdns, unetd, and pkgen. The pkgen script package is distinct from the ucode-mod-pkgen module package; package selection and installed-image membership are not otherwise established."
+  ],
+  "excluded": [],
+  "schema": "openwrt-packages-source-manifest-v1",
+  "selected": [
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      },
+      "git_blob": "9fe302ce892315c2bcc36f0855e93a72ff296745",
+      "git_mode": "100644",
+      "install_recipe": "package/boot/uboot-tools/Makefile:105-111",
+      "installed_bytes_verified": false,
+      "package_or_target_condition": "package selected: uboot-envtools; ipq806x default package list includes it, but image config not established",
+      "package_owner": "uboot-envtools",
+      "proposed_installed_path": "usr/sbin/fw_loadenv",
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/boot/uboot-tools/uboot-envtools/files/fw_loadenv",
+      "source_sha256": "6a03dcf045db393a2bfbd94ca6dd56d635c425730f2118ff409d8c69f556d26a"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "5b767847aae059f3d6c8840b7cb9deb9fc783533",
+      "git_mode": "100644",
+      "install_recipe": "package/network/services/umdns/Makefile:39-46",
+      "installed_bytes_verified": false,
+      "package_or_target_condition": "package selected: umdns",
+      "package_owner": "umdns",
+      "proposed_installed_path": "usr/share/ucode/cli/modules/mdns.uc",
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/services/umdns/files/mdns.uc",
+      "source_sha256": "f2b409874d5e6370bf187806da0bd1e3bd120fe41de0e9f67b9ac92f74996a31"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_extension"
+      },
+      "git_blob": "44d1c83e5db23871c5495eff241a3fb967acdefa",
+      "git_mode": "100644",
+      "install_recipe": "package/network/services/unetd/Makefile:87-98",
+      "installed_bytes_verified": false,
+      "package_or_target_condition": "package selected: unetd; CONFIG_UNETD_VXLAN_SUPPORT affects separate BPF object only",
+      "package_owner": "unetd",
+      "proposed_installed_path": "usr/share/ucode/cli/modules/unet.uc",
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/network/services/unetd/files/unet.uc",
+      "source_sha256": "bfa969fe226982529551163433615a87e91bee9620176ec7138314093b43d6e1"
+    },
+    {
+      "expected_route": {
+        "classification": "plain",
+        "reason": "ucode_shebang"
+      },
+      "git_blob": "e37e5f5329d100b374bb4dcbd48a6f4aef6ccfdf",
+      "git_mode": "100755",
+      "install_recipe": "package/utils/ucode-mod-pkgen/Makefile:26-41",
+      "installed_bytes_verified": false,
+      "package_or_target_condition": "pkgen selected; distinct from ucode-mod-pkgen shared module and depends on ucode/module/fs",
+      "package_owner": "pkgen (script package)",
+      "proposed_installed_path": "usr/bin/pkgen",
+      "repo": "openwrt",
+      "source_commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+      "source_path": "package/utils/ucode-mod-pkgen/files/pkgen",
+      "source_sha256": "5927d4050793b5f5b68ebcd87ff0f26dae695b31e2a16933945645752bd350dd"
+    }
+  ],
+  "source": {
+    "commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+    "tree": "3a310d4ffeaafad808c3cadbd27583454e1feaf4"
+  }
+}

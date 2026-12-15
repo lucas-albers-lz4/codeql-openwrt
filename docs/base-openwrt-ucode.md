@@ -1,7 +1,7 @@
 # Run a pinned ucode scan
 
-In GitHub Actions, select **Pinned OpenWrt released ucode scan**, choose
-**Run workflow** on `main`, and select `base-25-12` for the stable base
+In GitHub Actions, select **Pinned OpenWrt released ucode scan** and choose
+**Run workflow** on `main`. The default is `base-25-12`, the stable base
 source pilot. Use `platform-25-12` for `cli`, `provision`, and `unetmsg`,
 `network-25-12` for the network slice, or `exporter-25-12` for the
 packages-feed Prometheus exporter and selected collectors. Select `base`
@@ -11,8 +11,8 @@ options and their source manifests.
 
 ## Read the run artifacts
 
-Open `base-openwrt-ucode-<run>-<attempt>` for `base` or
-`packages-openwrt-ucode-<run>-<attempt>` for any other profile.
+Open `base-openwrt-ucode-<run>-<attempt>` for `base` and `base-25-12`, or
+`packages-openwrt-ucode-<run>-<attempt>` for other profiles.
 
 | File | What to check |
 | --- | --- |
@@ -46,18 +46,22 @@ are outside this profile.
 ## OpenWrt 25.12 base profile
 
 Select `base-25-12` to combine the reviewed `platform-25-12`,
-`network-25-12`, and `wifi-25-12` source manifests at commit
+`network-25-12`, and `wifi-25-12` manifests with four additional
+package-owned sources at commit
 `3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5` (tree
-`3a310d4ffeaafad808c3cadbd27583454e1feaf4`). The composition stages 41
+`3a310d4ffeaafad808c3cadbd27583454e1feaf4`). The composition stages 45
 selected Git blobs and records four exclusions: 19 platform, five network,
-and 17 Wi-Fi selected sources; one, two, and one exclusions respectively.
-Its configuration assumptions are the ones recorded in those component
-manifests. The job verifies staged Git bytes and extractor accounting; it
-does not verify built package bytes or a target image.
+17 Wi-Fi, and four additional package sources; one, two, and one exclusions
+respectively. The additional sources are `fw_loadenv`, `mdns.uc`, `unet.uc`,
+and `pkgen`. Their package-selection assumptions are recorded in the extra
+source manifest. `pkgen` is a script package separate from the
+`ucode-mod-pkgen` module; this source profile does not assert package
+selection in a built image. The job verifies staged Git bytes and extractor
+accounting; it does not verify built package bytes or a target image.
 
 The legacy `base` and `base-dec06` mappings each select the same 51 installed
 destinations and exclude the competing shell Wi-Fi path. The 25.12 profile
-maps 41 of those destinations and adds none. These ten legacy destinations
+maps 45 of those destinations and adds none. These six legacy destinations
 are outside `base-25-12`:
 
 | Legacy destination | Owner |
@@ -67,11 +71,7 @@ are outside `base-25-12`:
 | `lib/netifd/proto/wireguard.uc` | `wireguard-tools` |
 | `lib/netifd/wireless-macaddr.uc` | `wifi-scripts` |
 | `usr/bin/base64decode.uc` | ipq806x target base-files overlay |
-| `usr/bin/pkgen` | `ucode-mod-pkgen` script package |
 | `usr/libexec/duid-generate` | `base-files` |
-| `usr/sbin/fw_loadenv` | `uboot-envtools` |
-| `usr/share/ucode/cli/modules/mdns.uc` | `umdns` |
-| `usr/share/ucode/cli/modules/unet.uc` | `unetd` |
 
 `base` remains pinned to `1887aaf81978cca4972659635b80b5ce4c227eb5`, and
 `base-dec06` remains pinned to `60ec95f791f326cd8b0d011ed4e7b324e9f3a07b`.
