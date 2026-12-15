@@ -33,6 +33,14 @@ class SourceProfile:
     schema: str
     selected: int
     excluded: int
+    components: tuple[str, ...] = ()
+
+
+PROFILE_MANIFESTS = {
+    "platform-25-12": "docs/openwrt-platform-25-12-source-manifest.json",
+    "network-25-12": "docs/openwrt-network-25-12-source-manifest.json",
+    "wifi-25-12": "docs/openwrt-wifi-25-12-source-manifest.json",
+}
 
 
 PROFILES = {
@@ -124,6 +132,13 @@ PROFILES = {
         "3a310d4ffeaafad808c3cadbd27583454e1feaf4",
         "f39795c2a97f807efc42a1222e4721ff90fcec6eca043e26fb61f33ee842d533",
         "openwrt-packages-source-manifest-v1", 17, 1),
+    "base-25-12": SourceProfile(
+        "openwrt", "https://github.com/openwrt/openwrt.git",
+        "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+        "3a310d4ffeaafad808c3cadbd27583454e1feaf4",
+        "ff3e705cd6d251e7531f3e839edfe4f60835ceeb713d2cb80f247960698981db",
+        "openwrt-source-profile-composition-v1", 41, 4,
+        ("platform-25-12", "network-25-12", "wifi-25-12")),
     "luci-themes-25-12": SourceProfile(
         "luci", "https://github.com/openwrt/luci.git",
         "397a3fe3ec07ed6a9c7860fbd3acaffd7682ef33",
@@ -170,6 +185,50 @@ def read_profile(path, spec=PROFILES["base"]):
     raw = path.read_bytes()
     need(hashlib.sha256(raw).hexdigest() == spec.digest, "source manifest digest drift")
     profile = json.loads(raw)
+    if spec.components:
+        need(profile["schema"] == spec.schema and
+             profile["source"] == {"commit": spec.commit, "tree": spec.tree},
+             "wrong composed source profile")
+        expected_components = [
+            {"profile": name, "manifest": PROFILE_MANIFESTS[name],
+             "sha256": PROFILES[name].digest}
+            for name in spec.components
+        ]
+        need(profile["components"] == expected_components,
+             "composed source profile components differ")
+        merged = {
+            "schema": "openwrt-packages-source-manifest-v1",
+            "source": profile["source"],
+            "configuration_assumptions": [],
+            "selected": [],
+            "excluded": [],
+        }
+        for name in spec.components:
+            component_spec = PROFILES[name]
+            component = read_profile(ROOT / PROFILE_MANIFESTS[name], component_spec)
+            need(component["source"].get("tree") == spec.tree,
+                 f"composed component source tree differs: {name}")
+            for assumption in component["configuration_assumptions"]:
+                if assumption not in merged["configuration_assumptions"]:
+                    merged["configuration_assumptions"].append(assumption)
+            merged["selected"].extend(component["selected"])
+            merged["excluded"].extend(component["excluded"])
+        need(profile["configuration_assumptions"] == merged["configuration_assumptions"],
+             "composed source assumptions differ")
+        need(profile["selection"] == {
+                 "selected_count": spec.selected,
+                 "excluded_count": spec.excluded,
+                 "selection_basis": "union of the listed component manifest rows",
+             }, "composed source selection differs")
+        selected_sources = [row["source_path"] for row in merged["selected"]]
+        excluded_sources = [row["source_path"] for row in merged["excluded"]]
+        destinations = [row["proposed_installed_path"] for row in merged["selected"]]
+        need(len(merged["selected"]) == spec.selected and
+             len(merged["excluded"]) == spec.excluded and
+             len(selected_sources + excluded_sources) == len(set(selected_sources + excluded_sources)) and
+             len(destinations) == len(set(destinations)),
+             "composed source rows overlap or differ in count")
+        return merged
     need(profile["schema"] == spec.schema and
          profile["source"]["commit"] == spec.commit, "wrong base source profile")
     need(len(profile["selected"]) == spec.selected and len(profile["excluded"]) == spec.excluded,

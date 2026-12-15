@@ -39,6 +39,46 @@ class BaseOpenWrtTests(unittest.TestCase):
         self.assertNotIn(profile["excluded"][0]["source_path"], sources)
         self.assertIn(profile["excluded"][0]["proposed_installed_path"], targets)
 
+    def test_base_25_12_composes_reviewed_profiles_and_records_legacy_omissions(self):
+        profile = read_profile(ROOT / "docs/openwrt-base-25-12-source-profile.json",
+                               PROFILES["base-25-12"])
+        self.assertEqual(profile["source"], {
+            "commit": "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+            "tree": "3a310d4ffeaafad808c3cadbd27583454e1feaf4",
+        })
+        selected = {row["proposed_installed_path"] for row in profile["selected"]}
+        self.assertEqual(len(profile["selected"]), 41)
+        self.assertEqual(len(selected), 41)
+        self.assertEqual(len(profile["excluded"]), 4)
+        self.assertEqual(len({row["source_path"] for row in
+                              profile["selected"] + profile["excluded"]}), 45)
+        self.assertIn("CONFIG_WIFI_SCRIPTS_UCODE=y",
+                      " ".join(profile["configuration_assumptions"]))
+
+        legacy = read_profile(ROOT / "docs/openwrt-base-only-manifest.json", PROFILES["base"])
+        legacy_selected = {row["proposed_installed_path"] for row in legacy["selected"]}
+        self.assertEqual(selected & legacy_selected, selected)
+        self.assertEqual(sorted(legacy_selected - selected), [
+            "lib/netifd/proto-ucode.uc",
+            "lib/netifd/proto.uc",
+            "lib/netifd/proto/wireguard.uc",
+            "lib/netifd/wireless-macaddr.uc",
+            "usr/bin/base64decode.uc",
+            "usr/bin/pkgen",
+            "usr/libexec/duid-generate",
+            "usr/sbin/fw_loadenv",
+            "usr/share/ucode/cli/modules/mdns.uc",
+            "usr/share/ucode/cli/modules/unet.uc",
+        ])
+
+    def test_base_25_12_composition_manifest_is_pinned(self):
+        original = ROOT / "docs/openwrt-base-25-12-source-profile.json"
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest = Path(tmp) / "profile.json"
+            manifest.write_bytes(original.read_bytes() + b" ")
+            with self.assertRaisesRegex(RuntimeError, "manifest digest drift"):
+                read_profile(manifest, PROFILES["base-25-12"])
+
     def test_manifest_mutation_fails_before_staging(self):
         original = ROOT / "docs/openwrt-base-only-manifest.json"
         with tempfile.TemporaryDirectory() as tmp:
