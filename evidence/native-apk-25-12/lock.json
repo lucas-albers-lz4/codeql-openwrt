@@ -2,6 +2,24 @@
   "architecture": "x86_64",
   "key_sha256": "27d61d827d64ccf2f46dce5f52aec6279404d4a00686dafb22f52f3b4ee675f8",
   "packages": {
+    "luci-app-adblock-fast": {
+      "archive": {
+        "name": "luci-app-adblock-fast-1.2.4-r4.apk",
+        "sha256": "2a4b047c44d50f7b35e5cff8f2b276f1b9b5d3d437049e5b29211f20b085e7a1"
+      },
+      "expected_default_suite_result_count": 0,
+      "feed_url": "https://downloads.openwrt.org/releases/25.12.6/packages/x86_64/luci/",
+      "index_sha256": "f7f37566b0df6da4e889d25199bdbccf8c236493239f5bef0b71bd41434cfc51",
+      "oracle": {
+        "regular_member_count": 10,
+        "route_counts": {
+          "excluded": 9,
+          "markup": 0,
+          "plain": 1
+        },
+        "sha256": "3ff68cb9439b6cf5c1f29d80fe0718f6d612882df476fc89e832952108045014"
+      }
+    },
     "luci-base": {
       "archive": {
         "name": "luci-base-26.345.78775~a82301f.apk",
@@ -18,6 +36,24 @@
           "plain": 10
         },
         "sha256": "f9bcb55850e7beea9502063d8e14975920b0fa177e212c99a579192f74f00e23"
+      }
+    },
+    "luci-mod-status": {
+      "archive": {
+        "name": "luci-mod-status-26.345.78775~a82301f.apk",
+        "sha256": "72864ad87e7509d958be9f98f8b04884766529ee4ab3de253340fc3731302389"
+      },
+      "expected_default_suite_result_count": 0,
+      "feed_url": "https://downloads.openwrt.org/releases/25.12.6/packages/x86_64/luci/",
+      "index_sha256": "f7f37566b0df6da4e889d25199bdbccf8c236493239f5bef0b71bd41434cfc51",
+      "oracle": {
+        "regular_member_count": 34,
+        "route_counts": {
+          "excluded": 33,
+          "markup": 1,
+          "plain": 0
+        },
+        "sha256": "96940a19c06f87f2faf1cbab3266b5d1718353495472284e0b5ee11488a6677c"
       }
     },
     "wifi-scripts": {

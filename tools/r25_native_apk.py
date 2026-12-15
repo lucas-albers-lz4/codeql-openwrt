@@ -16,7 +16,7 @@ from tools.r3_linux_handoff import ROOT, Run, bootstrap_verified_release, digest
 
 
 FIXTURES = ROOT / "evidence/native-apk-25-12"
-PACKAGE_IDS = ("luci-base", "wifi-scripts")
+PACKAGE_IDS = ("luci-base", "wifi-scripts", "luci-app-adblock-fast", "luci-mod-status")
 MAX_FIXTURE_BYTES = 2 * 1024 * 1024
 
 

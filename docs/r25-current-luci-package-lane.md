@@ -1,8 +1,8 @@
 # Historical LuCI R2.5 package lane
 
-The 25.12 native APK gate covers LuCI base and Wi-Fi scripts. The historical
-cb87 IPK fixtures retain the narrower adblock and status package evidence
-for their original pins. Their workflow now runs the offline contract.
+The 25.12 native APK gate covers LuCI base, adblock, status and Wi-Fi scripts.
+The historical cb87 IPK fixtures retain the package evidence for their
+original pins. Their workflow now runs the offline contract.
 [Native APK inputs](../evidence/native-apk-25-12/README.md)
 
 The historical adapter accepts these three identifiers:
