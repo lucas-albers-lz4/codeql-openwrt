@@ -1,12 +1,11 @@
 # Run a pinned ucode scan
 
 In GitHub Actions, select **Pinned OpenWrt released ucode scan**, choose
-**Run workflow** on `main`, and select a profile. Start with `base` for
-the pinned base OpenWrt sources. Use `platform-25-12` for the `cli`,
-`provision`, and `unetmsg` packages, `network-25-12` for the maintained
-network slice, `base-25-12` for their combined 25.12 base source profile,
-or `exporter-25-12` for the packages-feed Prometheus exporter and selected
-collectors. See the
+**Run workflow** on `main`, and select `base-25-12` for the stable base
+source pilot. Use `platform-25-12` for `cli`, `provision`, and `unetmsg`,
+`network-25-12` for the network slice, or `exporter-25-12` for the
+packages-feed Prometheus exporter and selected collectors. Select `base`
+to reproduce the original base pin. See the
 [workflow](../.github/workflows/base-openwrt-ucode.yml) for all profile
 options and their source manifests.
 
