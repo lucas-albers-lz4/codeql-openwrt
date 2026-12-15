@@ -13,7 +13,12 @@ class NativeApkFixtureTest(unittest.TestCase):
         lock = json.loads((FIXTURES / "lock.json").read_text())
         self.assertEqual(set(lock["packages"]), set(PACKAGE_IDS))
         read_pinned(FIXTURES / "openwrt-25.12.pem", lock["key_sha256"])
-        expected = {"luci-base": (79, 18, 8), "wifi-scripts": (32, 17, 0)}
+        expected = {
+            "luci-base": (79, 18, 8),
+            "wifi-scripts": (32, 17, 0),
+            "luci-app-adblock-fast": (10, 1, 0),
+            "luci-mod-status": (34, 1, 1),
+        }
         for name in PACKAGE_IDS:
             with self.subTest(package=name):
                 profile = lock["packages"][name]

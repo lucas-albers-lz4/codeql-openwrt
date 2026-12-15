@@ -1,7 +1,7 @@
 # OpenWrt 25.12 native package inputs
 
 The **Pinned OpenWrt package-byte checks** workflow offers `native-25-12`.
-It verifies and unpacks the exact official 25.12.6 LuCI and Wi-Fi APKs, then
+It verifies and unpacks four official OpenWrt 25.12.6 APKs, then
 runs the immutable producer and CodeQL pinned in the release lock. Both
 feeds may update under their numbered release URLs. The copies here
 retain the exact archives and signed indexes for reproducible checks.
@@ -22,6 +22,14 @@ both an empty keyring and a substituted archive to check rejection.
 | --- | ---: | ---: | ---: |
 | `luci-base` | 79 | 18 | 8 |
 | `wifi-scripts` | 32 | 17 | 0 |
+| `luci-app-adblock-fast` | 10 | 1 | 0 |
+| `luci-mod-status` | 34 | 1 | 1 |
+
+The adblock APK supplies the extensionless `usr/share/rpcd/ucode/luci.adblock-fast`
+backend. The status APK supplies `usr/share/ucode/luci/template/admin_status/index.ut`.
+Their archive names were also present in the older signed LuCI index. Native
+fetch rejected the current archive bytes against that index. Both accepted
+fixtures use their own matching retained index.
 
 On a successful run, review the `result.json` summary, producer receipts,
 routing JSON and SARIF in the `native-apk-25-12-*` artifact. This covers
