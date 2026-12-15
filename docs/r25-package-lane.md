@@ -1,7 +1,10 @@
-# Consumer R2.5 package-to-stage lane
+# Historical consumer R2.5 package-to-stage lane
 
-The live package step runs in the R3 Linux job when
-`docs/r3-release-lock.json` pins a released producer.
+The pinned IPKs below are historical fixtures. The active OpenWrt 25.12
+package check uses [native APK inputs](../evidence/native-apk-25-12/README.md).
+R3 verifies the historical rule and frozen source corpus independently of
+the package archives. The locks, adapters and offline tests remain available
+for the historical evidence.
 
 ## Decision and contract
 
@@ -10,9 +13,9 @@ fresh installation-shaped stage. It checks the whole archive digest, package
 control identity, exact regular `data.tar.gz` member inventory and each
 member's source-first digest before writing any staged file. It stages only
 regular files named by the pinned oracle and records relative identities in a
-consumer receipt. After the release lock is populated, the R3 job invokes the
-actual bundled `runner/run-installed-stage.py` on those same stage roots with
-the release-locked CodeQL executable and archive. The consumer compares the
+consumer receipt. The retired live step invoked the bundled
+`runner/run-installed-stage.py` on those stages with the release-locked
+CodeQL executable and archive. The historical consumer compared the
 runner's route and successful-file multisets, extraction errors, resolved
 suite, coverage receipt and fresh SARIF bytes.
 
@@ -80,32 +83,24 @@ The already-recorded Ucode-disabled package has a second same-path shell
 control, but this two-package R2.5 runner gate does not scan that separate
 configuration.
 
-## Gate map and output
+## Offline gate and historical output
 
 - Pull requests run `tools.test_r25_package_stage` through the package
   contract test job. These tests cover the source-oracle pins, a valid package
   archive, extensionless/shebang routing identities, archive and path
   rejection, package metadata, exact member multisets, digest mismatch, and
   output alias protection. They do not run CodeQL.
-- In the existing R3 workflow, `lock-state` must report the full immutable
-  release pin as ready. A null release lock skips the complete live job,
-  including this package step. Once ready, the package runner reuses the
-  verified `bundle/`, CodeQL CLI and archive created earlier in that same R3
-  job. It independently compares the CLI archive and executable hashes to
-  the lock, checks the bundled runner against both its manifest and the
-  consumer package lock. It downloads the pinned handoff ZIP, validates
-  each original nested ZIP and the exact IPK before staging, then runs both
-  package stages through the released runner.
+- The retired package step ran only with a ready immutable release lock.
+  It reused the verified R3 bundle and CLI, compared their identities
+  independently, and fetched and validated the pinned archives before staging.
 - Each package is a separate run-owned stage/database/cache/output. The
   package parser is bounded to 4 MiB per compressed IPK/data archive, 2 MiB
   per regular member, 16 MiB total regular member bytes and 512 archive
-  entries. No package build or large source scan is added to R3; the live
-  step performs two package scans using the existing released bundle. The
-  existing R3 Linux job retains its 90-minute cap and GNU-time receipts.
-- The combined R3 artifact retains the downloaded artifact ZIPs and IPKs, stage receipts and
-  exact staged member files, producer `receipt.json`, `commands.json`, raw
-  routing/SARIF/coverage outputs, and phase logs. Database and writable
-  caches remain in the runner workspace rather than the artifact.
+  entries.
+- The historical combined R3 artifact retained the ZIPs, IPKs, stage
+  receipts and exact staged member files, producer receipts, routing, SARIF,
+  coverage outputs and phase logs.
+  [Last combined PR run](https://github.com/lucas-albers-lz4/codeql-openwrt/actions/runs/49472998908)
 
 ## Evidence boundary and limits
 

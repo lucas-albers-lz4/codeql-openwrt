@@ -1,6 +1,6 @@
-# v0.7 packages-feed IPK byte experiment
+# Historical v0.7 packages-feed IPK byte experiment
 
-This manual `codeql-openwrt` workflow measures seven selected Ucode-looking
+This retired manual experiment measures seven selected Ucode-looking
 members across the `adblock-fast` and `uvol` feed package IPKs. Its evidence
 chain is pinned feed source → package install stage → IPK data member. It does
 not establish rootfs/image contents, dependency-complete installation,
@@ -52,12 +52,11 @@ records the stage archive digest.
 
 ## Workflow gate and resources
 
-The pull-request job runs only the offline contract tests, JSON validation,
-and shell syntax check. The expensive job runs only after an explicit
-`workflow_dispatch` on the merged default branch. It has one serialized
-runner group, no write permissions, and checkout credentials are not
-persisted. The run script creates a unique runner-temp root for source
-checkouts, `HOME`, `TMPDIR`, tool caches, logs, receipts, and package outputs.
+The pull-request job runs the offline contract tests, JSON validation and
+shell syntax check. The historical build used a serialized runner and a
+unique runner-temp root for all source, tool and build state. The active
+25.12 package qualification uses the separate native APK gate.
+[Native APK inputs](../../evidence/native-apk-25-12/README.md)
 
 Before bootstrap it requires Linux x86_64, the listed host tools, at least
 **85 × 1024³ free bytes** and **8 × 1024³ available memory bytes**. It records
