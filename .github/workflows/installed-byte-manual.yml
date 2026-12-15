@@ -1,10 +1,25 @@
-name: Manual pinned luci-base IPK byte experiment
+name: Pinned OpenWrt package-byte checks
 on:
   workflow_dispatch:
+    inputs:
+      lane:
+        description: Package check to run
+        type: choice
+        default: native-25-12
+        options:
+          - native-25-12
+          - historical-ipk-experiment
   pull_request:
     paths:
       - '.github/workflows/installed-byte-manual.yml'
       - 'tools/installed-byte/**'
+      - 'docs/r3-release-lock.json'
+      - 'evidence/native-apk-25-12/**'
+      - 'tools/r25_native_apk.py'
+      - 'tools/test_r25_native_apk.py'
+      - 'tools/r25_package_handoff.py'
+      - 'tools/r25_package_stage.py'
+      - 'tools/r3_linux_handoff.py'
 permissions:
   contents: read
 jobs:
@@ -16,8 +31,12 @@ jobs:
         run: |
           python3 -B -m unittest discover -s tools/installed-byte -p 'test_*.py' -v
           bash -n tools/installed-byte/run.sh
+      - name: Verify native fixtures and shared handoff contracts
+        run: >-
+          python3 -B -m unittest -v tools.test_r25_native_apk
+          tools.test_r25_package_handoff tools.test_r25_package_stage
   experiment:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && inputs.lane == 'historical-ipk-experiment'
     needs: contract
     runs-on: ubuntu-24.04
     timeout-minutes: 360
@@ -37,3 +56,55 @@ jobs:
           path: ${{ runner.temp }}/luci-ipk-byte/output/
           if-no-files-found: warn
           retention-days: 14
+
+  native-apk:
+    if: github.event_name == 'workflow_dispatch' && inputs.lane == 'native-25-12'
+    needs: contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    concurrency:
+      group: pinned-openwrt-source-scan
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Build the pinned APK reader
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq meson ninja-build libssl-dev libzstd-dev zlib1g-dev
+          apk_source="$RUNNER_TEMP/apk-tools"
+          apk_commit=b5a31c0d865342ad80be10d68f1bb3d3ad9b0866
+          git init -q "$apk_source"
+          git -C "$apk_source" fetch --depth=1 https://github.com/alpinelinux/apk-tools.git "$apk_commit"
+          git -C "$apk_source" checkout --detach FETCH_HEAD
+          test "$(git -C "$apk_source" rev-parse HEAD)" = "$apk_commit"
+          meson setup "$RUNNER_TEMP/apk-build" "$apk_source" -Durl_backend=wget \
+            -Ddocs=disabled -Dhelp=disabled -Dlua=disabled -Dpython=disabled -Dtests=disabled
+          ninja -C "$RUNNER_TEMP/apk-build" -j 2
+      - name: Verify native APK inputs and run the released producer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -B -m tools.r25_native_apk "$RUNNER_TEMP/apk-build/src/apk" \
+            "$RUNNER_TEMP/native-apk-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - name: Retain native package evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.2.0
+        with:
+          name: native-apk-25-12-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/native-apk-${{ github.run_id }}-${{ github.run_attempt }}/preflight.json
+            ${{ runner.temp }}/native-apk-${{ github.run_id }}-${{ github.run_attempt }}/result.json
+            ${{ runner.temp }}/native-apk-${{ github.run_id }}-${{ github.run_attempt }}/commands.json
+            ${{ runner.temp }}/native-apk-${{ github.run_id }}-${{ github.run_attempt }}/commands/*.stderr
+            ${{ runner.temp }}/native-apk-${{ github.run_id }}-${{ github.run_attempt }}/oracles/*.json
+            ${{ runner.temp }}/native-apk-${{ github.run_id }}-${{ github.run_attempt }}/producer-runs/*/receipt.json
+            ${{ runner.temp }}/native-apk-${{ github.run_id }}-${{ github.run_attempt }}/producer-runs/*/output/*.json
+            ${{ runner.temp }}/native-apk-${{ github.run_id }}-${{ github.run_attempt }}/producer-runs/*/output/*.sarif

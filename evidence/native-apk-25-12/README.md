@@ -1,0 +1,29 @@
+# OpenWrt 25.12 native package inputs
+
+The **Pinned OpenWrt package-byte checks** workflow offers `native-25-12`.
+It verifies and unpacks the exact official 25.12.6 LuCI and Wi-Fi APKs, then
+runs the immutable producer and CodeQL pinned in the release lock. Both
+feeds may update under their numbered release URLs. The copies here
+retain the exact archives and signed indexes for reproducible checks.
+
+The fixture lock records the archive, index, public release key and
+source-derived oracle digests. A native `apk fetch` from each verified
+index binds the archive to its expected package entry. This test stages
+regular APK member bytes and performs no installation. The APK reader
+is built from upstream apk-tools 3.0.5 at
+`b5a31c0d865342ad80be10d68f1bb3d3ad9b0866`.
+
+The key is `apk/openwrt-25.12.pem` from the OpenWrt keyring revision
+`f0670054fd3aa9616bcd8d0d0357a1a15c65b758`. The release feeds and their raw
+archive digests are listed in [lock.json](lock.json). The preflight used
+both an empty keyring and a substituted archive to check rejection.
+
+| Fixture | Regular members | Extraction successes | Markup inconclusive |
+| --- | ---: | ---: | ---: |
+| `luci-base` | 79 | 18 | 8 |
+| `wifi-scripts` | 32 | 17 | 0 |
+
+On a successful run, review the `result.json` summary, producer receipts,
+routing JSON and SARIF in the `native-apk-25-12-*` artifact. This covers
+the pinned package members and resolved suite. The source-only dispatch
+continues to use its own pinned Git profiles.
