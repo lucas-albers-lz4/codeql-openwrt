@@ -27,3 +27,9 @@ On a successful run, review the `result.json` summary, producer receipts,
 routing JSON and SARIF in the `native-apk-25-12-*` artifact. This covers
 the pinned package members and resolved suite. The source-only dispatch
 continues to use its own pinned Git profiles.
+
+The R3 live handoff keeps its historical positive/fix check and frozen
+source corpus. The forced-IPK Wi-Fi, packages-feed, and cb87 LuCI workflows
+keep their offline contracts and previous evidence. Their former live
+experiments specifically forced IPK output from a 25.12 source pin.
+[First hosted native run](https://github.com/lucas-albers-lz4/codeql-openwrt/actions/runs/49472959832)

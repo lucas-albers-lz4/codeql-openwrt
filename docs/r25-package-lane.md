@@ -1,7 +1,10 @@
-# Consumer R2.5 package-to-stage lane
+# Historical consumer R2.5 package-to-stage lane
 
-The live package step runs in the R3 Linux job when
-`docs/r3-release-lock.json` pins a released producer.
+The pinned IPKs below are historical fixtures. The active OpenWrt 25.12
+package check uses [native APK inputs](../evidence/native-apk-25-12/README.md).
+R3 verifies the historical rule and frozen source corpus independently of
+the package archives. The locks, adapters and offline tests remain available
+for the historical evidence.
 
 ## Decision and contract
 

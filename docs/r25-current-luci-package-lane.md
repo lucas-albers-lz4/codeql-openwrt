@@ -1,8 +1,11 @@
-# Current LuCI R2.5 package lane
+# Historical LuCI R2.5 package lane
 
-This lane is a separate, exact three-profile consumer for the cb87 LuCI package
-artifacts. It keeps the existing historical `luci-base`/`wifi-scripts-ucode-y`
-lock unchanged and accepts only these identifiers:
+The 25.12 native APK gate covers LuCI base and Wi-Fi scripts. The historical
+cb87 IPK fixtures retain the narrower adblock and status package evidence
+for their original pins. Their workflow now runs the offline contract.
+[Native APK inputs](../evidence/native-apk-25-12/README.md)
+
+The historical adapter accepts these three identifiers:
 
 - `luci-base-cb87` (OpenWrt `x86_64`)
 - `luci-app-adblock-fast` (`all`)
