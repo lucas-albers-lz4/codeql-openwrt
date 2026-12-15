@@ -6,7 +6,7 @@ on:
       profile:
         description: Pinned source profile
         type: choice
-        default: base
+        default: base-25-12
         options:
           - base
           - mwan3-uvol
@@ -53,6 +53,7 @@ on:
       - 'docs/openwrt-network-25-12-source-manifest.json'
       - 'docs/openwrt-platform-25-12-source-manifest.json'
       - 'docs/openwrt-base-25-12-source-profile.json'
+      - 'docs/openwrt-base-25-12-extras-source-manifest.json'
       - 'docs/openwrt-packages-wave-batch-two-manifest.json'
       - 'docs/openwrt-prometheus-dec06-source-manifest.json'
       - 'docs/r3-release-lock.json'
@@ -139,7 +140,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: ${{ inputs.profile == 'base' && 'base-openwrt-ucode' || 'packages-openwrt-ucode' }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: ${{ (inputs.profile == 'base' || inputs.profile == 'base-25-12') && 'base-openwrt-ucode' || 'packages-openwrt-ucode' }}-${{ github.run_id }}-${{ github.run_attempt }}
           if-no-files-found: error
           retention-days: 30
           path: |

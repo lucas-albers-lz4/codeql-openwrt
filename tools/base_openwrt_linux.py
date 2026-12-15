@@ -40,6 +40,7 @@ PROFILE_MANIFESTS = {
     "platform-25-12": "docs/openwrt-platform-25-12-source-manifest.json",
     "network-25-12": "docs/openwrt-network-25-12-source-manifest.json",
     "wifi-25-12": "docs/openwrt-wifi-25-12-source-manifest.json",
+    "base-extras-25-12": "docs/openwrt-base-25-12-extras-source-manifest.json",
 }
 
 
@@ -132,13 +133,19 @@ PROFILES = {
         "3a310d4ffeaafad808c3cadbd27583454e1feaf4",
         "f39795c2a97f807efc42a1222e4721ff90fcec6eca043e26fb61f33ee842d533",
         "openwrt-packages-source-manifest-v1", 17, 1),
+    "base-extras-25-12": SourceProfile(
+        "openwrt", "https://github.com/openwrt/openwrt.git",
+        "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
+        "3a310d4ffeaafad808c3cadbd27583454e1feaf4",
+        "5deb8e3b007b8f8da2a782b6e410101f379a5e2c394fa836396761d76e36dba3",
+        "openwrt-packages-source-manifest-v1", 4, 0),
     "base-25-12": SourceProfile(
         "openwrt", "https://github.com/openwrt/openwrt.git",
         "3ba977cd0d0f2e1e0ae835c467bbc6f7f8f7b9c5",
         "3a310d4ffeaafad808c3cadbd27583454e1feaf4",
-        "ff3e705cd6d251e7531f3e839edfe4f60835ceeb713d2cb80f247960698981db",
-        "openwrt-source-profile-composition-v1", 41, 4,
-        ("platform-25-12", "network-25-12", "wifi-25-12")),
+        "08733455a360a5db1c38dc016670f95efd918ce07ad03d09d25f2f89a89fe8a0",
+        "openwrt-source-profile-composition-v1", 45, 4,
+        ("platform-25-12", "network-25-12", "wifi-25-12", "base-extras-25-12")),
     "luci-themes-25-12": SourceProfile(
         "luci", "https://github.com/openwrt/luci.git",
         "397a3fe3ec07ed6a9c7860fbd3acaffd7682ef33",

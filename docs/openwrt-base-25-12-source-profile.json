@@ -14,17 +14,23 @@
       "manifest": "docs/openwrt-wifi-25-12-source-manifest.json",
       "profile": "wifi-25-12",
       "sha256": "f39795c2a97f807efc42a1222e4721ff90fcec6eca043e26fb61f33ee842d533"
+    },
+    {
+      "manifest": "docs/openwrt-base-25-12-extras-source-manifest.json",
+      "profile": "base-extras-25-12",
+      "sha256": "5deb8e3b007b8f8da2a782b6e410101f379a5e2c394fa836396761d76e36dba3"
     }
   ],
   "configuration_assumptions": [
     "Select cli, provision, and unetmsg for this source projection.",
     "Select netifd and wpad-basic on OpenWrt 25.12. Stage the tracked ucode installed by those recipes.",
-    "OpenWrt 25.12 wifi-scripts with CONFIG_WIFI_SCRIPTS_UCODE=y and CONFIG_WIFI_SCRIPTS_WPS_BUTTON_DISABLED=n."
+    "OpenWrt 25.12 wifi-scripts with CONFIG_WIFI_SCRIPTS_UCODE=y and CONFIG_WIFI_SCRIPTS_WPS_BUTTON_DISABLED=n.",
+    "Stage these sources when their named packages are selected: uboot-envtools, umdns, unetd, and pkgen. The pkgen script package is distinct from the ucode-mod-pkgen module package; package selection and installed-image membership are not otherwise established."
   ],
   "schema": "openwrt-source-profile-composition-v1",
   "selection": {
     "excluded_count": 4,
-    "selected_count": 41,
+    "selected_count": 45,
     "selection_basis": "union of the listed component manifest rows"
   },
   "source": {
