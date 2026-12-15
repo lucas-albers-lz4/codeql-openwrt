@@ -1,0 +1,50 @@
+{
+  "architecture": "x86_64",
+  "key_sha256": "27d61d827d64ccf2f46dce5f52aec6279404d4a00686dafb22f52f3b4ee675f8",
+  "packages": {
+    "luci-base": {
+      "archive": {
+        "name": "luci-base-26.345.78775~a82301f.apk",
+        "sha256": "1a151d85bbf5e12af685ceec90a2e54912be3e694c95d5aa3510792949a8d9dd"
+      },
+      "expected_default_suite_result_count": 0,
+      "feed_url": "https://downloads.openwrt.org/releases/25.12.6/packages/x86_64/luci/",
+      "index_sha256": "ce9ab6331ae36b5bc2b10b65e781f2760311f3d8d2df845a508e588df455304e",
+      "oracle": {
+        "regular_member_count": 79,
+        "route_counts": {
+          "excluded": 61,
+          "markup": 8,
+          "plain": 10
+        },
+        "sha256": "f9bcb55850e7beea9502063d8e14975920b0fa177e212c99a579192f74f00e23"
+      }
+    },
+    "wifi-scripts": {
+      "archive": {
+        "name": "wifi-scripts-1.0-r1.apk",
+        "sha256": "adc8e7fc25bd3fbbbad68a9f3cf1c37840f9f5afb718ce9cb992eb9944820dbf"
+      },
+      "expected_default_suite_result_count": 0,
+      "feed_url": "https://downloads.openwrt.org/releases/25.12.6/packages/x86_64/base/",
+      "index_sha256": "828bd46ef68eefb6c2946706cf365bbfeda9e146785cc68bdc499e64b6c57e44",
+      "oracle": {
+        "regular_member_count": 32,
+        "route_counts": {
+          "excluded": 15,
+          "markup": 0,
+          "plain": 17
+        },
+        "sha256": "028f3c37a4c4f620c15bcfe9a49daca99d039e72f09e332c67af9e751ca92981"
+      }
+    }
+  },
+  "producer": {
+    "runner": {
+      "path": "runner/run-installed-stage.py",
+      "sha256": "0480553ff6598438bbcaf7d973f8dfef20097728480a94cdcdea0f011b0611fa"
+    }
+  },
+  "reference_release": "25.12.6",
+  "release_series": "25.12"
+}

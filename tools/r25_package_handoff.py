@@ -452,7 +452,7 @@ def verify_coverage(package_id: str, profile: dict, oracle: dict,
         need(package_id in EXPECTED_COUNTS,
              f"historical profile is not independently expected: {package_id}")
         want_profile = EXPECTED_COUNTS[package_id]
-    elif profile_set == "current-luci":
+    elif profile_set in ("current-luci", "native-apk"):
         route_counts = profile.get("oracle", {}).get("route_counts", {})
         want_profile = {"files": profile.get("oracle", {}).get("regular_member_count"),
                         "plain": route_counts.get("plain"), "markup": route_counts.get("markup"),
