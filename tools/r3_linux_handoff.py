@@ -26,6 +26,7 @@ HEX64 = re.compile(r"[0-9a-f]{64}\Z")
 CODEQL_LINUX_ARCHIVES = {
     "2.27.4": "393bf92b66596141ec93baf9b483f4a350f3749916c922fed0dd63c67706047d",
     "2.27.6": "6c79af6d18c48f23a05fc11810f35061a70134b9e143dd40d8e563703af1525a",
+    "2.27.7": "f325d37889af1cc74222b40cf6e2fd4c399dde5b93783ddda8c268165823901f",
 }
 EXPECTED_QUERIES = {
     "m4/DirectRpcShellWord.ql": "ucode/m4/direct-rpc-shell-word",

@@ -8,12 +8,13 @@ import re
 import shutil
 import subprocess
 import sys
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 
 from tools.r25_package_handoff import clean_environment, verify_bundle_inputs
 from tools.r3_linux_handoff import (
-    ROOT, Run, bootstrap_verified_release, digest, need, pinned, write_json,
+    ROOT, Run, bootstrap_verified_release, digest, file_rows, need, pinned, write_json,
 )
 from tools.sarif_accept import EVENT_SCHEMA, RUN_SCHEMA, triage
 
@@ -21,6 +22,8 @@ SOURCE_COMMIT = "1887aaf81978cca4972659635b80b5ce4c227eb5"
 SOURCE_TREE = "06d148f650b642b4620218906d6a87099139100c"
 SOURCE_URL = "https://github.com/openwrt/openwrt.git"
 MANIFEST_DIGEST = "2af75fe89d0584aa06128634d4022391f0c31b4160e040e2b6c45403b99ad8f2"
+UBUS_QUERY = "ql/src/m4/CliUbusSyntax.ql"
+UBUS_ORACLE = ROOT / "docs/openwrt-base-25-12-ubus-oracle.json"
 
 
 @dataclass(frozen=True)
@@ -287,7 +290,81 @@ def stage_profile(profile, repo, stage, env, spec=PROFILES["base"]):
     return files
 
 
-def run_base(lock_path, manifest_path, run_root, run_id, spec=PROFILES["base"]):
+def ubus_query_digest(bundle):
+    manifest = json.loads((bundle / "bundle-manifest.json").read_bytes())
+    entries = [row for row in manifest["files"] if row["path"] == UBUS_QUERY]
+    query = bundle / UBUS_QUERY
+    need(len(entries) == 1 and query.is_file() and not query.is_symlink(),
+         "this release does not include the ubus syntax inventory query")
+    query_digest = digest(query)
+    need(query_digest == entries[0]["sha256"], "ubus inventory query differs from bundle manifest")
+    return query_digest
+
+
+def checked_ubus_sites(decoded, stage, files, oracle):
+    selected = {row["path"] for row in files}
+    identities, sites = set(), []
+    for row in decoded["#select"]["tuples"]:
+        entity, path, line, column, receiver = row
+        identity = entity["id"]
+        need(type(identity) is int and identity not in identities,
+             "ubus inventory repeats or lacks a call entity identity")
+        identities.add(identity)
+        need(path in selected and file_rows([row], stage) == [path]
+             and type(line) is int and type(column) is int
+             and (entity["url"]["startLine"], entity["url"]["startColumn"]) == (line, column),
+             "ubus inventory entity does not match its staged source location")
+        sites.append((path, line, column, receiver))
+    expected = Counter(map(tuple, oracle))
+    observed = Counter(sites)
+    need(observed == expected,
+         f"ubus inventory differs from source oracle: missing={dict(expected - observed)}, "
+         f"unexpected={dict(observed - expected)}")
+    return sorted(sites)
+
+
+def write_ubus_inventory(run, producer_root, codeql, query_digest, lock, spec, files):
+    oracle_bytes = UBUS_ORACLE.read_bytes()
+    oracle = json.loads(oracle_bytes)
+    need(oracle["source_manifest_sha256"] == spec.digest and oracle["source_commit"] == spec.commit,
+         "ubus inventory oracle does not match the source profile")
+    bundle = producer_root / "bundle"
+    query = bundle / UBUS_QUERY
+    need(digest(query) == query_digest, "ubus inventory query changed in the producer run")
+    search_path = ":".join(str(bundle / p) for p in ("extractor-pack", "ql/lib", "ql/src"))
+    env = {**run.env, "HOME": str(producer_root / "home")}
+    bqrs = run.root / "out/ubus-inventory.bqrs"
+    run.call("ubus-inventory-query", [
+        codeql, "query", "run", query, f"--database={producer_root / 'database'}",
+        f"--search-path={search_path}", f"--common-caches={producer_root / 'cache/queries'}",
+        f"--compilation-cache={producer_root / 'cache/compile'}", "--no-default-compilation-cache",
+        "--threads=1", "--ram=2048", f"--output={bqrs}",
+    ], env=env, cwd=bundle)
+    decoded = run.call("ubus-inventory-decode", [
+        codeql, "bqrs", "decode", "--format=json", "--entities=id,url", bqrs,
+    ], env=env, cwd=bundle)
+    sites = checked_ubus_sites(json.loads(decoded), run.root / "stage", files, oracle["rows"])
+    release = lock["release"]
+    write_json(run.root / "out/ubus-inventory.json", {
+        "schema": "ucode-ubus-syntax-inventory-v1",
+        "source_commit": spec.commit,
+        "source_manifest_sha256": spec.digest,
+        "source_oracle_sha256": hashlib.sha256(oracle_bytes).hexdigest(),
+        "producer_tag": release["tag"],
+        "producer_commit": release["commit"],
+        "producer_manifest_sha256": release["manifest_sha256"],
+        "codeql_version": lock["codeql"]["version"],
+        "codeql_archive_sha256": lock["codeql"]["sha256"],
+        "query_path": UBUS_QUERY,
+        "query_sha256": query_digest,
+        "sites": [{"path": path, "line": line, "column": column, "receiver": receiver}
+                  for path, line, column, receiver in sites],
+    })
+
+
+def run_base(lock_path, manifest_path, run_root, run_id, spec=PROFILES["base"], *, ubus_inventory=False):
+    need(not ubus_inventory or spec == PROFILES["base-25-12"],
+         "ubus inventory is available only on the base-25-12 profile")
     profile = read_profile(manifest_path, spec)
     lock = json.loads(lock_path.read_bytes())
     pinned(lock)
@@ -317,12 +394,15 @@ def run_base(lock_path, manifest_path, run_root, run_id, spec=PROFILES["base"]):
     write_json(oracle, {"schema": "ucode-installed-stage-v1", "files": files})
     bootstrap = bootstrap_verified_release(run, lock, release_env=release_env)
     bundle, codeql, cli_archive = verify_bundle_inputs(run.root, lock, package_lock)
+    inventory_digest = ubus_query_digest(bundle) if ubus_inventory else None
     producer_root = run.root / "producer-run"
     run.call("base-producer", [sys.executable, "-B", bundle / "runner/run-installed-stage.py",
         "--bundle", bundle, "--bundle-sha256", lock["release"]["manifest_sha256"],
         "--codeql", codeql, "--codeql-archive", cli_archive, "--stage", run.root / "stage",
         "--oracle", oracle, "--output", producer_root])
     finish(run, profile, files, producer_root, bootstrap, lock, spec)
+    if inventory_digest is not None:
+        write_ubus_inventory(run, producer_root, codeql, inventory_digest, lock, spec, files)
 
 
 def finish(run, profile, files, producer_root, bootstrap, lock, spec):
@@ -383,8 +463,11 @@ def main():
         parser.add_argument(name, type=Path)
     parser.add_argument("run_id")
     parser.add_argument("--profile", choices=PROFILES, default="base")
+    parser.add_argument("--ubus-inventory", action="store_true",
+                        help="write the ubus syntax inventory for base-25-12")
     args = parser.parse_args()
-    run_base(args.lock, args.manifest, args.run_root, args.run_id, PROFILES[args.profile])
+    run_base(args.lock, args.manifest, args.run_root, args.run_id, PROFILES[args.profile],
+             ubus_inventory=args.ubus_inventory)
 
 
 if __name__ == "__main__":

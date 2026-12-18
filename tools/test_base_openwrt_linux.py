@@ -1,14 +1,73 @@
 import hashlib
+import json
 import os
 import tempfile
 import unittest
 from pathlib import Path
 
-from tools.base_openwrt_linux import PROFILES, ROOT, read_profile, safe_path, stage_profile
 from unittest.mock import patch
+from tools.base_openwrt_linux import (
+    PROFILES, ROOT, UBUS_ORACLE, UBUS_QUERY, checked_ubus_sites, read_profile, run_base,
+    safe_path, stage_profile, ubus_query_digest,
+)
 
 
 class BaseOpenWrtTests(unittest.TestCase):
+    def test_ubus_inventory_requires_the_reviewed_profile(self):
+        with self.assertRaisesRegex(RuntimeError, "base-25-12 profile"):
+            run_base(None, None, None, "test", ubus_inventory=True)
+
+    def test_ubus_inventory_requires_query_bytes_from_verified_bundle(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bundle = Path(tmp)
+            manifest = bundle / "bundle-manifest.json"
+            manifest.write_text('{"files": []}')
+            with self.assertRaisesRegex(RuntimeError, "does not include"):
+                ubus_query_digest(bundle)
+            query = bundle / UBUS_QUERY
+            query.parent.mkdir(parents=True)
+            query.write_bytes(b"reviewed query")
+            sha = hashlib.sha256(query.read_bytes()).hexdigest()
+            manifest.write_text(json.dumps({"files": [{"path": UBUS_QUERY, "sha256": sha}]}))
+            self.assertEqual(ubus_query_digest(bundle), sha)
+            query.write_bytes(b"changed query")
+            with self.assertRaisesRegex(RuntimeError, "differs from bundle manifest"):
+                ubus_query_digest(bundle)
+
+    def test_ubus_inventory_checks_location_and_entity_multiplicity(self):
+        spec = PROFILES["base-25-12"]
+        oracle = json.loads(UBUS_ORACLE.read_bytes())
+        self.assertEqual((oracle["source_commit"], oracle["source_manifest_sha256"]),
+                         (spec.commit, spec.digest))
+        profile = read_profile(ROOT / "docs/openwrt-base-25-12-source-profile.json", spec)
+        rows = oracle["rows"]
+        self.assertEqual(len(rows), 36)
+        self.assertEqual(len({tuple(row) for row in rows}), 36)
+        self.assertEqual(sum(row[3] == "ubus" for row in rows), 18)
+        files = [{"path": row["proposed_installed_path"]} for row in profile["selected"]]
+        stage = ROOT / "example stage"
+        tuples = [
+            [{"id": identity, "url": {"uri": (stage / path).as_uri(),
+                                     "startLine": line, "startColumn": column}},
+             path, line, column, receiver]
+            for identity, (path, line, column, receiver) in enumerate(rows)
+        ]
+        decoded = {"#select": {"tuples": tuples}}
+        self.assertEqual(checked_ubus_sites(decoded, stage, files, rows), sorted(map(tuple, rows)))
+        tuples.append(tuples[0])
+        with self.assertRaisesRegex(RuntimeError, "entity identity"):
+            checked_ubus_sites(decoded, stage, files, rows)
+        tuples[-1] = [{**tuples[0][0], "id": len(rows)}, *tuples[0][1:]]
+        with self.assertRaisesRegex(RuntimeError, "differs from source oracle"):
+            checked_ubus_sites(decoded, stage, files, rows)
+        tuples.pop()
+        tuples[0][2] += 1
+        with self.assertRaisesRegex(RuntimeError, "staged source location"):
+            checked_ubus_sites(decoded, stage, files, rows)
+        tuples[0][0]["url"]["startLine"] += 1
+        with self.assertRaisesRegex(RuntimeError, "differs from source oracle"):
+            checked_ubus_sites(decoded, stage, files, rows)
+
     def test_mixed_package_profile_includes_markup_and_excludes_mocks(self):
         manifest = ROOT / "docs/openwrt-adblock-snort-source-manifest.json"
         profile = read_profile(manifest, PROFILES["adblock-snort"])
