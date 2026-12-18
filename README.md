@@ -1,24 +1,89 @@
 # codeql-openwrt
 
-Pipeline repo for static analysis of OpenWrt 25.12 LuCI: corpus lockfile, interchange schema, policy-facts, and evidence reports.
+A **manual CI pilot** for scanning selected OpenWrt 25.12, LuCI and
+packages-feed ucode with a pinned CodeQL release. It gives maintainers
+SARIF findings alongside a record of the exact files, routes and rules
+behind each run.
 
-The ucode CodeQL language pack lives in [codeql-ucode](https://github.com/lucas-albers-lz4/codeql-ucode) (`lucas-albers-lz4/ucode-all`, `lucas-albers-lz4/ucode-queries`).
+## Why we built it
 
-To run the released analyzer on a pinned OpenWrt, LuCI, or packages-feed
-profile, see [Run a pinned ucode scan](docs/base-openwrt-ucode.md).
+OpenWrt package recipes and build settings determine where source files
+appear in an installed tree. A useful scan needs to show which inputs it
+analyzed, especially when a package uses extensionless scripts or LuCI
+templates. This repository defines reviewed source profiles, stages the
+inputs, verifies the analyzer and retains the evidence. The companion
+repository supplies the ucode extractor and query packs.
+[codeql-ucode](https://github.com/lucas-albers-lz4/codeql-ucode)
 
-First slice: `/ubus` → `luci.getFeatures` → `callPackageVersionCheck('netifd')` → named `popen` from `'fs'`. Findings are evidence, not proof.
+## Run the 25.12 base scan
 
-See [docs/pack-contract.md](docs/pack-contract.md), `corpus/lock.json`, and [policy/README.md](policy/README.md) for the M2 `/ubus` luci policy oracle (`getFeatures` plus inventoried exec methods), the cgi-io C oracles (`cgi-backup` `sensitive_backup_read`, conjunctive `cgi-upload` `file_write`, conjunctive `cgi-download` `file_read`, `cgi-exec` session exec read gate, conjunctive cgi-exec `file.exec` of three luci-ssl libexec helpers, conjunctive cgi-exec `file.exec` of luci-mod-status dmesg/firewall commands), conjunctive ubus `file.exec` of luci-mod-status `iptables -Z` and routes `ip` (`policy:ubus-file-exec-v1`), conjunctive ubus `file.exec` of luci-mod-network-config ifup/ifdown/wifi (`policy:ubus-file-exec-ifup-v1`), conjunctive ubus `file.exec` of luci-mod-status-processes `/bin/kill` (`policy:ubus-file-exec-kill-v1`), conjunctive ubus `file.exec` of luci-mod-system-mounts umount/`block mount` (`policy:ubus-file-exec-mounts-v1`), conjunctive ubus `file.exec` of luci-mod-system-flash `sysupgrade --list-backup` (`policy:ubus-file-exec-list-backup-v1`), ubus `system.reboot` of luci-mod-system-reboot (`policy:ubus-system-reboot-v1`), ubus `rc.init` of luci-mod-system-init (`policy:ubus-rc-init-v1`), ubus `rc.list` of luci-mod-system-init (`policy:ubus-rc-list-v1`), ubus `system.board` of luci-mod-status-index (`policy:ubus-system-board-v1`), ubus `system.info` of luci-mod-status-index (`policy:ubus-system-info-v1`), ubus `luci.getVersion` of luci-mod-status-index (`policy:ubus-luci-getversion-v1`), ubus `luci.getUnixtime` of luci-mod-status-index (`policy:ubus-luci-getunixtime-v1`), ubus `luci.getOdhcp6cStats` of luci-mod-status-index (`policy:ubus-luci-getodhcp6cstats-v1`), ubus `luci.getTimezones` of luci-mod-system-config (`policy:ubus-luci-gettimezones-v1`), ubus `luci.getLEDs` of luci-mod-system-config (`policy:ubus-luci-getleds-v1`), ubus `luci.getMountPoints` of luci-mod-status-index-storage (`policy:ubus-luci-getmountpoints-v1`), ubus `luci.getBuiltinEthernetPorts` of luci-mod-status-index-ports (`policy:ubus-luci-getbuiltinethernetports-v1`), ubus `luci.getConntrackHelpers` of luci-app-firewall (`policy:ubus-luci-getconntrackhelpers-v1`), ubus `hostapd.<ifname>.del_client` of luci-mod-network-config-write / luci-mod-status-index-wifi (`policy:ubus-hostapd-del-client-v1`), ubus `hostapd.<ifname>.wps_start` of luci-mod-status-index-wifi (`policy:ubus-hostapd-wps-start-v1`), ubus `hostapd.<ifname>.wps_cancel` of luci-mod-status-index-wifi (`policy:ubus-hostapd-wps-cancel-v1`), ubus `hostapd.<ifname>.wps_status` of luci-mod-status-index-wifi (`policy:ubus-hostapd-wps-status-v1`), and the `luci-ssl-25.12-no-ubusauth` variant (`option no_ubusauth 1` skips `/ubus` `uh_ubus_allowed`).
+Open **Actions → Pinned OpenWrt released ucode scan**, choose **Run
+workflow** on `main`, and select `base-25-12`. If you have permission
+to dispatch workflows in this repository, you can also use GitHub CLI.
 
-Canonical handler effects and grant joins: [reports/handler_effects.md](reports/handler_effects.md).
+```sh
+gh workflow run base-openwrt-ucode.yml \
+  --repo lucas-albers-lz4/codeql-openwrt \
+  --ref main \
+  -f profile=base-25-12
+```
 
-M4 request.args inventory: [reports/m4-request-args.md](reports/m4-request-args.md).
-M4 fixed `/sbin/block` exec and `setLocaltime` sysfixtime: [reports/m4-block-device-exec.md](reports/m4-block-device-exec.md).
-M4 luci.sys status popen: [reports/m4-luci-sys-status-exec.md](reports/m4-luci-sys-status-exec.md). `getConntrackList` / `getProcessList` are fixed argv; QL waits on codeql-ucode#12.
-M4 getFeatures direct helpers: [reports/m4-getfeatures-direct-exec.md](reports/m4-getfeatures-direct-exec.md).
-M4 `shellquote` findings: [reports/m4-shellquote.md](reports/m4-shellquote.md). There is no trusted `shellquote` barrier.
-M4 same-function locals (`getRealtimeStats` `flags`, `setPassword` `u`/`p`): [reports/m4-realtime-password-quoted-locals.md](reports/m4-realtime-password-quoted-locals.md). Source-described quoting is preserved through those locals; their semantics remain unmodeled.
-M4 luci-ssl `files[]` via `luci.mk`: [reports/m4-luci-ssl-files.md](reports/m4-luci-ssl-files.md). Routing inventory only; markup is `markup_not_modeled`; the extractor seven-case gate is not claimed. The three `#!/bin/sh` libexec helpers join cgi-exec file.exec (`policy:cgi-exec-file-v1`). luci-mod-status dmesg/nft/iptables/firewall-init `fs.exec_direct` commands join `policy:cgi-exec-status-v1`. luci-mod-status `iptables -Z` / routes `ip` `fs.exec` commands join `policy:ubus-file-exec-v1`. luci-mod-network-config ifup/ifdown/wifi `fs.exec` commands join `policy:ubus-file-exec-ifup-v1`. luci-mod-status-processes `/bin/kill` `fs.exec` commands join `policy:ubus-file-exec-kill-v1`. luci-mod-system-mounts umount/`block mount` `fs.exec` commands join `policy:ubus-file-exec-mounts-v1`. luci-mod-system-flash `sysupgrade --list-backup` `fs.exec` commands join `policy:ubus-file-exec-list-backup-v1`. luci-mod-system-reboot `system.reboot` joins `policy:ubus-system-reboot-v1`. luci-mod-system-init `rc.init` joins `policy:ubus-rc-init-v1`. luci-mod-system-init `rc.list` joins `policy:ubus-rc-list-v1`. luci-mod-status-index `system.board` joins `policy:ubus-system-board-v1`. luci-mod-status-index `system.info` joins `policy:ubus-system-info-v1`. luci-mod-status-index `luci.getVersion` joins `policy:ubus-luci-getversion-v1`. luci-mod-status-index `luci.getUnixtime` joins `policy:ubus-luci-getunixtime-v1`. luci-mod-status-index `luci.getOdhcp6cStats` joins `policy:ubus-luci-getodhcp6cstats-v1`. luci-mod-system-config `luci.getTimezones` joins `policy:ubus-luci-gettimezones-v1`. luci-mod-system-config `luci.getLEDs` joins `policy:ubus-luci-getleds-v1`. luci-mod-status-index-storage `luci.getMountPoints` joins `policy:ubus-luci-getmountpoints-v1`. luci-mod-status-index-ports `luci.getBuiltinEthernetPorts` joins `policy:ubus-luci-getbuiltinethernetports-v1`. luci-mod-network-config-write / luci-mod-status-index-wifi `hostapd.del_client` joins `policy:ubus-hostapd-del-client-v1`. luci-mod-status-index-wifi `hostapd.wps_start` joins `policy:ubus-hostapd-wps-start-v1`. luci-mod-status-index-wifi `hostapd.wps_cancel` joins `policy:ubus-hostapd-wps-cancel-v1`. luci-mod-status-index-wifi `hostapd.wps_status` joins `policy:ubus-hostapd-wps-status-v1`.
-M4 imported callee: [reports/m4-imported-callee.md](reports/m4-imported-callee.md). `setInitAction` → `luci.sys` `init_action` is `inconclusive` under the M3 extract set (`unresolved_call`).
-M4 luci.sys: [reports/m4-luci-sys-init-action.md](reports/m4-luci-sys-init-action.md). `init_action` reaches builtin `system` with interpolated `name`/`action`; `basename` is not a sanitizer.
+The base profile selects **45 source files** and records four exclusions
+at a pinned OpenWrt revision. The Linux job verifies the immutable
+producer bundle and CLI, stages the reviewed Git blobs at installed-path
+destinations, and checks exact extraction identities. The example run
+uses the immutable `v0.1.0-rc.2` bundle and CodeQL 2.27.6, and the release
+lock records the active pin. The workflow also offers component, LuCI
+and packages-feed profiles.
+[Operator guide](docs/base-openwrt-ucode.md) ·
+[Base profile](docs/openwrt-base-25-12-source-profile.json) ·
+[Release lock](docs/r3-release-lock.json) ·
+[Verified base run](https://github.com/lucas-albers-lz4/codeql-openwrt/actions/runs/49598010727)
+
+## Read the results
+
+For `base-25-12`, open the `base-openwrt-ucode-<run>-<attempt>`
+artifact in the run summary.
+
+| File | What it tells you |
+| --- | --- |
+| `preflight.json` | Which consumer commit, source tree and release lock the run used. |
+| `out/coverage-base-openwrt.json` | Which files were selected or excluded, their staged paths, and how they were routed and extracted. |
+| `producer-run/receipt.json` | Which producer release and CLI ran, exact file hashes, extraction errors and timings. |
+| `producer-run/output/resolved-suite.json` | Which queries ran. |
+| `producer-run/output/default-suite.sarif` | Which results to review at their reported source locations. |
+
+Use the coverage report and resolved suite alongside SARIF. A clean result
+means the enabled rules returned zero alerts on that profile. Some
+successfully parsed templates have an inconclusive markup analysis
+disposition.
+
+## What has been verified
+
+- **Pinned source scan.** The hosted base run matched all 45 expected
+  file identities with zero extraction errors. It covered the reviewed
+  source projection. [Base scan](https://github.com/lucas-albers-lz4/codeql-openwrt/actions/runs/49598010727)
+- **Installed package bytes.** The separate `native-25-12` workflow
+  verified four OpenWrt 25.12.6 APKs against signed feed indexes and
+  matched 37 exact extraction identities. [Package workflow](.github/workflows/installed-byte-manual.yml) ·
+  [Native APK run](https://github.com/lucas-albers-lz4/codeql-openwrt/actions/runs/49594753690)
+- **Detection regression.** The released suite reports one alert on the
+  historical positive and zero on the fixed revision. [Run the controls](docs/r3-released-ucode-handoff.md) ·
+  [Verified control run](https://github.com/lucas-albers-lz4/codeql-openwrt/actions/runs/49578663192)
+
+The pilot uses reviewed pins and manual scans. The scope of each run
+depends on its source profile, package inputs and resolved rules.
+Automatic scans of new upstream revisions remain deferred.
+[Automation status](https://github.com/lucas-albers-lz4/codeql-openwrt/issues/272)
+
+## Review and contribute
+
+To report an extraction or coverage gap, include the run link, profile,
+source commit, staged path and expected result. The interchange contract
+and policy evidence document the wider analysis work.
+[Interchange contract](docs/pack-contract.md) ·
+[Pinned corpus](corpus/lock.json) ·
+[Policy evidence](policy/README.md) ·
+[Analysis reports](reports/) ·
+[Handler effects](reports/handler_effects.md) ·
+[Issues](https://github.com/lucas-albers-lz4/codeql-openwrt/issues)
