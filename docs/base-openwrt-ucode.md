@@ -9,6 +9,12 @@ to reproduce the original base pin. See the
 [workflow](../.github/workflows/base-openwrt-ucode.yml) for all profile
 options and their source manifests.
 
+For the `base-25-12` profile, enable **Include the ubus call syntax
+inventory** to retain `out/ubus-inventory.json` with the usual scan
+artifacts. The report lists direct `ubus.call` and `model.ubus.call`
+sites by staged path and source location. It includes the query,
+source profile, oracle, producer and CLI identities.
+
 ## Read the run artifacts
 
 Open `base-openwrt-ucode-<run>-<attempt>` for `base` and `base-25-12`, or

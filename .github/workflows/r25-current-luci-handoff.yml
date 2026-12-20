@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - '.github/workflows/r25-current-luci-handoff.yml'
+      - 'docs/r3-release-lock.json'
       - 'docs/r25-current-luci-package-lock.json'
       - 'docs/r25-current-luci-oracles/**'
       - 'tools/r25_current_luci_handoff.py'
