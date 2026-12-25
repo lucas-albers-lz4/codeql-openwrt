@@ -27,6 +27,27 @@ Open `base-openwrt-ucode-<run>-<attempt>` for `base` and `base-25-12`, or
 | `producer-run/receipt.json` | Producer release, staged-file hashes, successful-file identities, extraction errors and command timings. |
 | `producer-run/output/resolved-suite.json` and `producer-run/output/default-suite.sarif` | The queries CodeQL resolved and the results available for triage. |
 
+For a downloaded `base-25-12` artifact, run this from the unpacked
+directory to review the coverage summary.
+
+```sh
+jq '{
+  selected: (.selected | length),
+  excluded: (.excluded | length),
+  extracted_once: ([.selected[] | select(.successful_count == 1)] | length),
+  extraction_errors: ([.selected[].extraction_error_count] | add // 0),
+  inconclusive: [.selected[] | select(.route.status == "inconclusive") |
+                 {path: .proposed_installed_path, reason: .route.inconclusive_reason}],
+  results: .sarif.result_count
+}' out/coverage-base-openwrt.json
+```
+
+The [rc.3 base run with the opt-in inventory](https://github.com/lucas-albers-lz4/codeql-openwrt/actions/runs/51834021208)
+reported 45 selected files extracted once each, four exclusions, zero
+errors, an empty inconclusive list and zero SARIF results. The optional
+`out/ubus-inventory.json` contained 36 source sites. Read the resolved
+suite to see the scope of the SARIF result.
+
 A successful job verifies the declared stage, routes and extracted-file
 identities. An empty SARIF result array means the resolved rules emitted
 zero results on that stage. Check for `inconclusive` rows before describing
