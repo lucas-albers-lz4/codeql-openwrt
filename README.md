@@ -31,14 +31,14 @@ gh workflow run base-openwrt-ucode.yml \
 The base profile selects **45 source files** and records four exclusions
 at a pinned OpenWrt revision. The Linux job verifies the immutable
 producer bundle and CLI, stages the reviewed Git blobs at installed-path
-destinations, and checks exact extraction identities. The example run
-uses the immutable `v0.1.0-rc.2` bundle and CodeQL 2.27.6, and the release
-lock records the active pin. The workflow also offers component, LuCI
-and packages-feed profiles.
+destinations, and checks exact extraction identities. The linked run
+uses the immutable `v0.1.0-rc.3` bundle and CodeQL 2.27.7. Check the
+release lock for the active pin before dispatching. The workflow also offers
+component, LuCI and packages-feed profiles.
 [Operator guide](docs/base-openwrt-ucode.md) ·
 [Base profile](docs/openwrt-base-25-12-source-profile.json) ·
 [Release lock](docs/r3-release-lock.json) ·
-[Verified base run](https://github.com/lucas-albers-lz4/codeql-openwrt/actions/runs/49598010727)
+[Verified base run](https://github.com/lucas-albers-lz4/codeql-openwrt/actions/runs/50657740628)
 
 ## Read the results
 
@@ -62,14 +62,14 @@ disposition.
 
 - **Pinned source scan.** The hosted base run matched all 45 expected
   file identities with zero extraction errors. It covered the reviewed
-  source projection. [Base scan](https://github.com/lucas-albers-lz4/codeql-openwrt/actions/runs/49598010727)
+  source projection. [Base scan](https://github.com/lucas-albers-lz4/codeql-openwrt/actions/runs/50657740628)
 - **Installed package bytes.** The separate `native-25-12` workflow
   verified four OpenWrt 25.12.6 APKs against signed feed indexes and
   matched 37 exact extraction identities. [Package workflow](.github/workflows/installed-byte-manual.yml) ·
-  [Native APK run](https://github.com/lucas-albers-lz4/codeql-openwrt/actions/runs/49594753690)
+  [Native APK run](https://github.com/lucas-albers-lz4/codeql-openwrt/actions/runs/50658054336)
 - **Detection regression.** The released suite reports one alert on the
   historical positive and zero on the fixed revision. [Run the controls](docs/r3-released-ucode-handoff.md) ·
-  [Verified control run](https://github.com/lucas-albers-lz4/codeql-openwrt/actions/runs/49578663192)
+  [Verified control run](https://github.com/lucas-albers-lz4/codeql-openwrt/actions/runs/50657743431)
 
 The pilot uses reviewed pins and manual scans. The scope of each run
 depends on its source profile, package inputs and resolved rules.
