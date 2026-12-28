@@ -24,6 +24,9 @@ SOURCE_URL = "https://github.com/openwrt/openwrt.git"
 MANIFEST_DIGEST = "2af75fe89d0584aa06128634d4022391f0c31b4160e040e2b6c45403b99ad8f2"
 UBUS_QUERY = "ql/src/m4/CliUbusSyntax.ql"
 UBUS_ORACLE = ROOT / "docs/openwrt-base-25-12-ubus-oracle.json"
+LUCI_INCLUDE_QUERY = "ql/src/m4/LuciMarkupIncludeTargets.ql"
+LUCI_INCLUDE_ORACLE = ROOT / "docs/openwrt-luci-dec07-include-oracle.json"
+LUCI_TEMPLATE_ROOT = "usr/share/ucode/luci/template/"
 
 
 @dataclass(frozen=True)
@@ -290,15 +293,19 @@ def stage_profile(profile, repo, stage, env, spec=PROFILES["base"]):
     return files
 
 
-def ubus_query_digest(bundle):
+def inventory_query_digest(bundle, query_path, label):
     manifest = json.loads((bundle / "bundle-manifest.json").read_bytes())
-    entries = [row for row in manifest["files"] if row["path"] == UBUS_QUERY]
-    query = bundle / UBUS_QUERY
+    entries = [row for row in manifest["files"] if row["path"] == query_path]
+    query = bundle / query_path
     need(len(entries) == 1 and query.is_file() and not query.is_symlink(),
-         "this release does not include the ubus syntax inventory query")
+         f"this release does not include the {label} query")
     query_digest = digest(query)
-    need(query_digest == entries[0]["sha256"], "ubus inventory query differs from bundle manifest")
+    need(query_digest == entries[0]["sha256"], f"{label} query differs from bundle manifest")
     return query_digest
+
+
+def ubus_query_digest(bundle):
+    return inventory_query_digest(bundle, UBUS_QUERY, "ubus syntax inventory")
 
 
 def checked_ubus_sites(decoded, stage, files, oracle):
@@ -323,27 +330,32 @@ def checked_ubus_sites(decoded, stage, files, oracle):
     return sorted(sites)
 
 
-def write_ubus_inventory(run, producer_root, codeql, query_digest, lock, spec, files):
-    oracle_bytes = UBUS_ORACLE.read_bytes()
-    oracle = json.loads(oracle_bytes)
-    need(oracle["source_manifest_sha256"] == spec.digest and oracle["source_commit"] == spec.commit,
-         "ubus inventory oracle does not match the source profile")
+def run_inventory_query(run, producer_root, codeql, query_path, query_digest, name):
     bundle = producer_root / "bundle"
-    query = bundle / UBUS_QUERY
-    need(digest(query) == query_digest, "ubus inventory query changed in the producer run")
+    query = bundle / query_path
+    need(digest(query) == query_digest, f"{name} query changed in the producer run")
     search_path = ":".join(str(bundle / p) for p in ("extractor-pack", "ql/lib", "ql/src"))
     env = {**run.env, "HOME": str(producer_root / "home")}
-    bqrs = run.root / "out/ubus-inventory.bqrs"
-    run.call("ubus-inventory-query", [
+    bqrs = run.root / "out" / f"{name}.bqrs"
+    run.call(f"{name}-query", [
         codeql, "query", "run", query, f"--database={producer_root / 'database'}",
         f"--search-path={search_path}", f"--common-caches={producer_root / 'cache/queries'}",
         f"--compilation-cache={producer_root / 'cache/compile'}", "--no-default-compilation-cache",
         "--threads=1", "--ram=2048", f"--output={bqrs}",
     ], env=env, cwd=bundle)
-    decoded = run.call("ubus-inventory-decode", [
+    decoded = run.call(f"{name}-decode", [
         codeql, "bqrs", "decode", "--format=json", "--entities=id,url", bqrs,
     ], env=env, cwd=bundle)
-    sites = checked_ubus_sites(json.loads(decoded), run.root / "stage", files, oracle["rows"])
+    return json.loads(decoded)
+
+
+def write_ubus_inventory(run, producer_root, codeql, query_digest, lock, spec, files):
+    oracle_bytes = UBUS_ORACLE.read_bytes()
+    oracle = json.loads(oracle_bytes)
+    need(oracle["source_manifest_sha256"] == spec.digest and oracle["source_commit"] == spec.commit,
+         "ubus inventory oracle does not match the source profile")
+    decoded = run_inventory_query(run, producer_root, codeql, UBUS_QUERY, query_digest, "ubus-inventory")
+    sites = checked_ubus_sites(decoded, run.root / "stage", files, oracle["rows"])
     release = lock["release"]
     write_json(run.root / "out/ubus-inventory.json", {
         "schema": "ucode-ubus-syntax-inventory-v1",
@@ -362,9 +374,73 @@ def write_ubus_inventory(run, producer_root, codeql, query_digest, lock, spec, f
     })
 
 
-def run_base(lock_path, manifest_path, run_root, run_id, spec=PROFILES["base"], *, ubus_inventory=False):
+def checked_luci_include_sites(decoded, stage, files, oracle):
+    markup = {row["path"] for row in files if row["route"]["classification"] == "markup"
+              and row["path"].startswith(LUCI_TEMPLATE_ROOT)}
+    identities, sites = set(), []
+    for row in decoded["#select"]["tuples"]:
+        need(isinstance(row, list) and len(row) == 6, "invalid LuCI include inventory row")
+        entity, path, line, column, disposition, target = row
+        need(isinstance(entity, dict), "invalid LuCI include entity")
+        identity, location = entity.get("id"), entity.get("url")
+        need(type(identity) is int and identity not in identities,
+             "LuCI include inventory repeats or lacks a call entity identity")
+        identities.add(identity)
+        need(isinstance(path, str) and path in markup
+             and type(line) is int and line > 0 and type(column) is int and column > 0
+             and isinstance(location, dict) and location.get("uri") == (stage / path).as_uri()
+             and type(location.get("startLine")) is int and type(location.get("startColumn")) is int
+             and (location["startLine"], location["startColumn"]) == (line, column),
+             "LuCI include entity does not match its staged source location")
+        need(isinstance(target, str) and (
+            (disposition == "resolved" and target in markup)
+            or (disposition in ("literal_unresolved", "nonliteral") and target == "")
+        ), "invalid LuCI include disposition or staged target")
+        sites.append((path, line, column, disposition, target))
+    expected = Counter(map(tuple, oracle))
+    observed = Counter(sites)
+    need(observed == expected,
+         f"LuCI include inventory differs from source oracle: missing={dict(expected - observed)}, "
+         f"unexpected={dict(observed - expected)}")
+    return sorted(sites)
+
+
+def write_luci_include_inventory(run, producer_root, codeql, query_digest, lock, spec, files):
+    oracle_bytes = LUCI_INCLUDE_ORACLE.read_bytes()
+    oracle = json.loads(oracle_bytes)
+    need(oracle["source_manifest_sha256"] == spec.digest
+         and oracle["source"] == {"commit": spec.commit, "tree": spec.tree},
+         "LuCI include inventory oracle does not match the source profile")
+    name = "luci-include-inventory"
+    decoded = run_inventory_query(run, producer_root, codeql, LUCI_INCLUDE_QUERY, query_digest, name)
+    sites = checked_luci_include_sites(decoded, run.root / "stage", files, oracle["rows"])
+    release = lock["release"]
+    with (run.root / "out" / f"{name}.json").open("x", encoding="utf-8") as handle:
+        json.dump({
+            "schema": "ucode-luci-include-inventory-v1",
+            "source_commit": spec.commit,
+            "source_tree": spec.tree,
+            "source_manifest_sha256": spec.digest,
+            "source_oracle_sha256": hashlib.sha256(oracle_bytes).hexdigest(),
+            "producer_tag": release["tag"],
+            "producer_commit": release["commit"],
+            "producer_manifest_sha256": release["manifest_sha256"],
+            "producer_asset_sha256": release["asset_sha256"],
+            "codeql_version": lock["codeql"]["version"],
+            "query_path": LUCI_INCLUDE_QUERY,
+            "query_sha256": query_digest,
+            "sites": [{"path": path, "line": line, "column": column, "disposition": disposition,
+                       "target": target} for path, line, column, disposition, target in sites],
+        }, handle, indent=2, sort_keys=True)
+        handle.write("\n")
+
+
+def run_base(lock_path, manifest_path, run_root, run_id, spec=PROFILES["base"], *,
+             ubus_inventory=False, luci_include_inventory=False):
     need(not ubus_inventory or spec == PROFILES["base-25-12"],
          "ubus inventory is available only on the base-25-12 profile")
+    need(not luci_include_inventory or spec == PROFILES["luci-dec07"],
+         "LuCI include inventory is available only on the luci-dec07 profile")
     profile = read_profile(manifest_path, spec)
     lock = json.loads(lock_path.read_bytes())
     pinned(lock)
@@ -395,6 +471,10 @@ def run_base(lock_path, manifest_path, run_root, run_id, spec=PROFILES["base"], 
     bootstrap = bootstrap_verified_release(run, lock, release_env=release_env)
     bundle, codeql, cli_archive = verify_bundle_inputs(run.root, lock, package_lock)
     inventory_digest = ubus_query_digest(bundle) if ubus_inventory else None
+    include_digest = (
+        inventory_query_digest(bundle, LUCI_INCLUDE_QUERY, "LuCI include inventory")
+        if luci_include_inventory else None
+    )
     producer_root = run.root / "producer-run"
     run.call("base-producer", [sys.executable, "-B", bundle / "runner/run-installed-stage.py",
         "--bundle", bundle, "--bundle-sha256", lock["release"]["manifest_sha256"],
@@ -403,6 +483,8 @@ def run_base(lock_path, manifest_path, run_root, run_id, spec=PROFILES["base"], 
     finish(run, profile, files, producer_root, bootstrap, lock, spec)
     if inventory_digest is not None:
         write_ubus_inventory(run, producer_root, codeql, inventory_digest, lock, spec, files)
+    if include_digest is not None:
+        write_luci_include_inventory(run, producer_root, codeql, include_digest, lock, spec, files)
 
 
 def finish(run, profile, files, producer_root, bootstrap, lock, spec):
@@ -465,9 +547,11 @@ def main():
     parser.add_argument("--profile", choices=PROFILES, default="base")
     parser.add_argument("--ubus-inventory", action="store_true",
                         help="write the ubus syntax inventory for base-25-12")
+    parser.add_argument("--luci-include-inventory", action="store_true",
+                        help="write the include inventory for luci-dec07 with a compatible release")
     args = parser.parse_args()
     run_base(args.lock, args.manifest, args.run_root, args.run_id, PROFILES[args.profile],
-             ubus_inventory=args.ubus_inventory)
+             ubus_inventory=args.ubus_inventory, luci_include_inventory=args.luci_include_inventory)
 
 
 if __name__ == "__main__":
