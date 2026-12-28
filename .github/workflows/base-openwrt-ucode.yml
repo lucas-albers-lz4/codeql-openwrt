@@ -50,6 +50,7 @@ on:
       - 'docs/openwrt-base-dec06-source-manifest.json'
       - 'docs/openwrt-luci-dec06-source-manifest.json'
       - 'docs/openwrt-luci-dec07-source-manifest.json'
+      - 'docs/openwrt-luci-dec07-include-oracle.json'
       - 'docs/openwrt-uvol-25-12-source-manifest.json'
       - 'docs/openwrt-luci-themes-25-12-source-manifest.json'
       - 'docs/openwrt-wifi-25-12-source-manifest.json'
